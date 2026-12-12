@@ -54,6 +54,7 @@ jobs:
           Get-ChildItem "C:\Program Files\Unity\Hub\Editor" -ErrorAction SilentlyContinue | Select-Object Name
 
       - name: 全系统简体中文 + 自动登录（每台 VM / 接力机都执行）
+        continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Continue'
@@ -61,6 +62,8 @@ jobs:
           New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
           & "$root\scripts\win-chinese.ps1"
           & "$root\scripts\win-autologon.ps1"
+          # native 命令可能留下非零 LASTEXITCODE，显式归零，别让本 step 拖垮后续
+          $global:LASTEXITCODE = 0
 
       - name: 起 VNC + noVNC + 快照 + 接力 + 隧道
         shell: pwsh
