@@ -1,0 +1,19 @@
+== tfa 页提示文本 ==
+  HIT code :  Unity ID Account Login | Security check Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue B
+  HIT verify : gning in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Settings Do Not Sell or Share My Personal Informa
+  HIT device : to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Setti
+  HIT Enter : y check Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery
+  HIT sent :  Unity ID Account Login | Security check Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device
+  HIT confirm : l label checkbox label label checkbox label label Clear checkbox label label Apply Cancel Confirm my choices Reject All Allow all 
+  TEXT_HEAD:  Unity ID Account Login | Security check Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Settings Do Not Sell or Share My Personal Information English This website uses cookies or similar technologies to enhance user experience and to analyze performance and traffic on our website. We also share information about your use of our site with our social medi
+  INPUT <input aria-invalid="false" autocomplete="one-time-code" autofocus="" id="code" placeholder="Authentication code" required="" type="text" class="MuiInputBase-input MuiOutlinedInput-input mui-1eyojem" name="code" style=""
+  INPUT <input type="checkbox" data-indeterminate="false" aria-label="Remember this device for 30 days" class="PrivateSwitchBase-input mui-j8yymo" style="">
+  INPUT <input type="checkbox" name="ot-group-id-C0003" id="ot-group-id-C0003" role="switch" class="category-switch-handler" data-optanongroupid="C0003" checked="" aria-labelledby="ot-header-id-C0003" style="">
+  INPUT <input type="checkbox" name="ot-group-id-C0002" id="ot-group-id-C0002" role="switch" class="category-switch-handler" data-optanongroupid="C0002" checked="" aria-labelledby="ot-header-id-C0002" style="">
+  INPUT <input type="checkbox" name="ot-group-id-BG240" id="ot-group-id-BG240" role="switch" class="category-switch-handler" data-optanongroupid="BG240" checked="" aria-labelledby="ot-header-id-BG240" style="">
+  INPUT <input type="checkbox" name="switch" id="ot-sub-group-id-C0004" role="switch" data-optanongroupid="C0004" class="cookie-subgroup-handler" aria-label="Targeting Cookies" aria-hidden="true" style="">
+  INPUT <input id="vendor-search-handler" type="text" name="vendor-search-handler" placeholder="Search…" aria-label="Cookie list search" style="">
+  INPUT <input id="select-all-hosts-groups-handler" type="checkbox" style="">
+  INPUT <input id="select-all-vendor-groups-handler" type="checkbox" style="">
+  INPUT <input id="select-all-vendor-leg-handler" type="checkbox" style="">
+  INPUT <input id="chkbox-id" type="checkbox" class="category-filter-handler" style="">
