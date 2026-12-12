@@ -68,7 +68,11 @@
 websockify 连本机真实网卡 IP（源地址非 loopback，双保险）；
 自检重写成完整 RFB 3.8 协商，必须读到 security-types > 0 才算通过。
 
-另外预置了一个已知 VNC 密码 `bbcr2026`（DES 值写进注册表），
-防止 `UseVncAuthentication=0` 仍未生效时卡在密码框。
-带密码的入口：
-https://windows-actions.rainbowcrrsys.de5.net/vnc.html?password=bbcr2026&autoconnect=1&resize=scale
+**最终确认（公网侧完整自检）**：`security-types = [1, 16]`，含 1=None（认证已关），
+`SecurityResult = 0`，全链路握手 + 认证通过。不需要密码。
+
+手机入口（带参数防缓存）：
+https://windows-actions.rainbowcrrsys.de5.net/vnc.html?autoconnect=1&resize=scale&v=2
+
+精简页：
+https://windows-actions.rainbowcrrsys.de5.net/vnc_lite.html?path=websockify&autoconnect=1&resize=scale&v=2
