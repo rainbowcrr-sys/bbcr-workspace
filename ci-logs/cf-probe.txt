@@ -1,0 +1,22 @@
+===== token verify =====
+success= False status= None errors= ['Invalid API Token']
+===== accounts =====
+success= True errors= []
+  account 760487cc3d80a69a4b553b280df17f8b 3369220892@qq.com's Account
+===== zones =====
+success= True errors= []
+  zone openref.de5.net d3db83dee31c96c1e6e2f6b0c706603b active
+  zone rainbowcrr.de5.net c3699907dc4f30fcdbb9f4092cfef4ad active
+  zone rainbowcrrsys.de5.net a982eb1e2711eac5e01dbad248abaf9e active
+选用 zone: rainbowcrrsys.de5.net a982eb1e2711eac5e01dbad248abaf9e
+===== 建 Cloudflare Tunnel =====
+success= True id= 4dc8908c-dab8-413b-9fa4-203f33a725d3 errors= []
+===== 配 tunnel ingress =====
+success= True errors= []
+===== 绑 Worker 路由 =====
+success= False errors= ['Cannot configure a route for a Worker which does not exist. Please ensure this Worker exists and try again.']
+===== DNS CNAME -> 隧道 =====
+success= True errors= []
+TUNNEL_TOKEN 写 Secret: ok===== 上传 Worker =====
+worker success= False errors= ['multipart uploads must contain a readable body_part, main_module, or assets']
+已 dispatch Windows 桌面
