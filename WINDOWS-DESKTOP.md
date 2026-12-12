@@ -146,3 +146,17 @@ step 加 `continue-on-error: true` 且末尾 `$LASTEXITCODE=0`。
 Windows 规定要**重新登录/重启**才切。所以：新账户 vmdesktop 首次登录会拿到
 HKU\.DEFAULT 里写好的中文默认，当前会话里新开的应用用 UI 覆盖，
 语言包由后台脚本补齐。别再手动在系统设置里改语言/注销。
+
+## 手动 `git pull` 报 "cannot pull with rebase: You have unstaged changes"
+
+起因：快照脚本设了 `git config pull.rebase true`，而 Unity 每时每刻都在写
+`ProjectSettings/*.asset` 和 `ci-logs/*.txt`，工作区几乎永远有未暂存改动，
+所以 `git pull` 必被拒。快照脚本自己的 `git pull --rebase` 也因此长期失败
+（日志里每 5 分钟一条 `Please commit or stash them`），导致远程补丁拉不下来。
+
+修法：`git -c rebase.autoStash=true pull --rebase origin main`——Git 自动把
+未暂存改动 stash 起来，rebase 完再放回。快照与接力脚本均已改用它。
+注意：已经跑起来的 VM 加载的是旧脚本内存副本，当前这台仍需手动执行一次上面那行；
+之后 3h45m 接力出的新 VM 会自动用新版。
+
+VM 上工程路径固定为 `D:\a\bbcr-workspace\bbcr-workspace`（两层同名目录）。
