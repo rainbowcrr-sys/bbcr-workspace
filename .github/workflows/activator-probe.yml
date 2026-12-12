@@ -1,0 +1,31 @@
+name: activator help probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉镜像并打印帮助
+        run: |
+          set +e
+          mkdir -p ci-logs/activator
+          IMG="ghcr.io/whileloop99/unity-license-activator:latest"
+          docker pull "$IMG" 2>&1 | tee ci-logs/activator/pull.log
+          echo "== --help ==" | tee -a ci-logs/activator/help.log
+          docker run --rm "$IMG" --help 2>&1 | tee -a ci-logs/activator/help.log
+          echo "== 无参运行 ==" | tee -a ci-logs/activator/help.log
+          docker run --rm "$IMG" 2>&1 | head -40 | tee -a ci-logs/activator/help.log
+          echo "== 镜像内文件 ==" | tee -a ci-logs/activator/help.log
+          docker run --rm --entrypoint ls "$IMG" -la / 2>&1 | head -40 | tee -a ci-logs/activator/help.log
+      - name: 回传
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/activator/ || true
+          git commit -m "activator help [skip ci]" || true
+          git push
