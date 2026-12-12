@@ -54,15 +54,20 @@ jobs:
             -e UNITY_EMAIL="$UE" -e UNITY_PASSWORD="$UP" \
             "unityci/editor:$UNITY_IMAGE_TAG" \
             bash -lc '
-              set -x
               echo "== step1: Named User Licensing 在线激活 =="
-              xvfb-run -a unity-editor -batchmode -nographics -quit \
+              ACT="unity-editor"
+              if command -v xvfb-run >/dev/null 2>&1; then ACT="xvfb-run -a unity-editor"; fi
+              $ACT -batchmode -nographics -quit \
                 -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" \
                 -logFile /dev/stdout 2>&1
+              echo "== step1 结束，检查许可文件 =="
+              ls -la /root/.local/share/unity3d/Unity/ 2>/dev/null || true
               echo "== step2: 打开工程导入资源并编译 646 个脚本 =="
               unity-editor -batchmode -nographics -quit \
                 -projectPath /project -logFile /dev/stdout 2>&1
             ' 2>&1 | tee ci-logs/import.log
+          # 脱敏：防止任何环节把密码写进仓库日志
+          sed -i "s|$UP|[REDACTED]|g" ci-logs/import.log || true
           echo "== 编译错误摘要 ==" | tee -a ci-logs/import.log
           grep -iE "error CS|Compilation failed|License|entitlement|activation" ci-logs/import.log | head -40 | tee -a ci-logs/import.log || true
       - name: 回传日志并上传 artifact
