@@ -1,1 +1,36 @@
-Error response from daemon: failed to resolve reference "ghcr.io/whileloop99/unity-license-activator:latest": ghcr.io/whileloop99/unity-license-activator:latest: not found
+main: Pulling from whileloop99/unity-license-activator
+44136fa355b3: Already exists
+bdfd7f7e5bf6: Pulling fs layer
+aa7d2dc3bf74: Pulling fs layer
+dc0fb75e565a: Pulling fs layer
+3107f7916fef: Pulling fs layer
+da0854101556: Pulling fs layer
+e0d0105625ad: Pulling fs layer
+c0984df7acf3: Pulling fs layer
+52673c5b93c3: Pulling fs layer
+cfefda3882e7: Pulling fs layer
+235c3625d753: Pulling fs layer
+235c3625d753: Already exists
+dc0fb75e565a: Already exists
+bdfd7f7e5bf6: Download complete
+6fb03f715f3e: Download complete
+bdfd7f7e5bf6: Pull complete
+e0d0105625ad: Download complete
+aa7d2dc3bf74: Download complete
+da0854101556: Download complete
+3107f7916fef: Download complete
+cfefda3882e7: Download complete
+235c3625d753: Pull complete
+dc0fb75e565a: Pull complete
+da0854101556: Pull complete
+52673c5b93c3: Download complete
+c0984df7acf3: Download complete
+c0984df7acf3: Pull complete
+52673c5b93c3: Pull complete
+cfefda3882e7: Pull complete
+e0d0105625ad: Pull complete
+aa7d2dc3bf74: Pull complete
+3107f7916fef: Pull complete
+Digest: sha256:29c592d8d88cbeb24e4d3501f2d82537ffb759bd4e5dbfcef1a1b9bf83247f43
+Status: Downloaded newer image for ghcr.io/whileloop99/unity-license-activator:main
+ghcr.io/whileloop99/unity-license-activator:main

@@ -1,7 +1,12 @@
-Unable to find image 'ghcr.io/whileloop99/unity-license-activator:latest' locally
-docker: Error response from daemon: failed to resolve reference "ghcr.io/whileloop99/unity-license-activator:latest": ghcr.io/whileloop99/unity-license-activator:latest: not found
-
-Run 'docker run --help' for more information
+2026/12/12 02:09:47 [INFO] Loading license page...
+2026/12/12 02:09:49 [INFO] Uploading ALF...
+2026/12/12 02:09:50 [INFO] session-expired: redirected to https://login.unity.com/en/sign-in after ALF commit — re-logging in and retrying...
+2026/12/12 02:09:51 [INFO] Filling email...
+2026/12/12 02:09:51 [INFO] Filling password...
+2026/12/12 02:09:53 [INFO] Post-login URL: https://login.unity.com/en/sign-in/tfa
+2026/12/12 02:09:53 [ERROR] re-login after session expiry: 2FA required but no --totp key provided
 == 输出目录 ==
 license-out/:
-total 0
+total 376K
+-rw-r--r-- 1 root root 333K Dec 12 02:09 error.html
+-rw-r--r-- 1 root root  39K Dec 12 02:09 error.png
