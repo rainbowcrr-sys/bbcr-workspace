@@ -1,0 +1,10 @@
+2026-12-12T08:57:09.0980396+00:00 自动登录专用账户=bbcr 计算机=runnervm97w80
+2026-12-12T08:57:09.2357199+00:00 net user /add: The password does not meet the password policy requirements. Check the minimum password length, password complexity and password history requirements.
+
+More help is available by typing NET HELPMSG 2245.
+2026-12-12T08:57:09.2640643+00:00 加入管理员组: There is no such global user or group: bbcr.
+
+More help is available by typing NET HELPMSG 3783.
+2026-12-12T08:57:09.3561111+00:00 !! 新建账户失败，自动登录未配置（注销后需重开 VM）
+2026-12-12T08:57:09.3616992+00:00 NoLockScreen=1
+2026-12-12T08:57:09.3623394+00:00 ===== 自动登录配置完成 =====
