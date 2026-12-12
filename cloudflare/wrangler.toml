@@ -1,0 +1,8 @@
+name = "bbcr-windows-actions-proxy"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+workers_dev = false
+
+routes = [
+  { pattern = "rainbowcrrsys.de5.net/windows-actions/*", zone_name = "rainbowcrrsys.de5.net" }
+]
