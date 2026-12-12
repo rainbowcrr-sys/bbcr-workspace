@@ -114,15 +114,30 @@ public class InputManager : Singleton<InputManager>
 		}
 		// 反编译导出的 Rewired 配置里只有 System(9999999) 与 Player1(1)，
 		// 原版 GetPlayer(0) 在此会返回 null，导致每帧 GetDigitalInput 空引用。
-		reInput = ReInput.players.GetPlayer(0);
-		if (reInput == null)
+		GetReInput();
+	}
+
+	// 反编译导出的 Rewired 配置只有 System(9999999) 与 Player1(1)，没有 id=0 玩家；
+	// 且 Rewired 可能晚于本单例 Awake 才初始化，故惰性获取，避免一次取不到就永远 null。
+	private Player GetReInput()
+	{
+		if (reInput != null)
 		{
-			reInput = ReInput.players.GetPlayer(1);
+			return reInput;
 		}
-		if (reInput == null)
+		try
 		{
-			Debug.LogError("Rewired Player 未找到，输入暂不可用（不会刷屏报错）。");
+			reInput = ReInput.players.GetPlayer(0);
+			if (reInput == null)
+			{
+				reInput = ReInput.players.GetPlayer(1);
+			}
 		}
+		catch (Exception)
+		{
+			reInput = null;
+		}
+		return reInput;
 	}
 
 	private void Start()
@@ -132,11 +147,16 @@ public class InputManager : Singleton<InputManager>
 
 	public void CheckMouseMap()
 	{
+		Player player = GetReInput();
+		if (player == null)
+		{
+			return;
+		}
 		List<ActionElementMap> results = new List<ActionElementMap>();
-		if (reInput.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorXDelta", skipDisabledMaps: false, results) <= 0 || reInput.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorYDelta", skipDisabledMaps: false, results) <= 0 || reInput.controllers.maps.GetButtonMapsWithAction(ControllerType.Mouse, "MouseSubmit", skipDisabledMaps: false, results) <= 0 || reInput.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorX", skipDisabledMaps: false, results) > 0 || reInput.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorY", skipDisabledMaps: false, results) > 0 || reInput.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CameraX", skipDisabledMaps: false, results) > 0 || reInput.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CameraY", skipDisabledMaps: false, results) > 0)
+		if (player.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorXDelta", skipDisabledMaps: false, results) <= 0 || player.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorYDelta", skipDisabledMaps: false, results) <= 0 || player.controllers.maps.GetButtonMapsWithAction(ControllerType.Mouse, "MouseSubmit", skipDisabledMaps: false, results) <= 0 || player.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorX", skipDisabledMaps: false, results) > 0 || player.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CursorY", skipDisabledMaps: false, results) > 0 || player.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CameraX", skipDisabledMaps: false, results) > 0 || player.controllers.maps.GetAxisMapsWithAction(ControllerType.Mouse, "CameraY", skipDisabledMaps: false, results) > 0)
 		{
 			Debug.LogWarning("Bad mouse map detected! Resetting mouse to default mappings.");
-			reInput.controllers.maps.LoadDefaultMaps(ControllerType.Mouse);
+			player.controllers.maps.LoadDefaultMaps(ControllerType.Mouse);
 		}
 	}
 
@@ -216,15 +236,16 @@ public class InputManager : Singleton<InputManager>
 					}
 				}
 			}
-			if (reInput == null)
+			Player player = GetReInput();
+			if (player == null)
 			{
 				return false;
 			}
 			if (onDown)
 			{
-				return reInput.GetButtonDown(id);
+				return player.GetButtonDown(id);
 			}
-			return reInput.GetButton(id);
+			return player.GetButton(id);
 		}
 		return false;
 	}
@@ -283,15 +304,19 @@ public class InputManager : Singleton<InputManager>
 					}
 				}
 			}
-			if (inputData.xAnalogId.Length > 0)
+			Player player = GetReInput();
+			if (player != null)
 			{
-				_analogOut.x += reInput.GetAxis(inputData.xAnalogId);
-				_analogOut.y += reInput.GetAxis(inputData.yAnalogId);
-			}
-			if (inputData.xDeltaId.Length > 0)
-			{
-				_deltaOut.x += reInput.GetAxis(inputData.xDeltaId);
-				_deltaOut.y += reInput.GetAxis(inputData.yDeltaId);
+				if (inputData.xAnalogId.Length > 0)
+				{
+					_analogOut.x += player.GetAxis(inputData.xAnalogId);
+					_analogOut.y += player.GetAxis(inputData.yAnalogId);
+				}
+				if (inputData.xDeltaId.Length > 0)
+				{
+					_deltaOut.x += player.GetAxis(inputData.xDeltaId);
+					_deltaOut.y += player.GetAxis(inputData.yDeltaId);
+				}
 			}
 			if (_analogOut.magnitude > 1f)
 			{
@@ -318,7 +343,7 @@ public class InputManager : Singleton<InputManager>
 		ControllerType[] array = typeOrder;
 		foreach (ControllerType controllerType in array)
 		{
-			foreach (ActionElementMap item in reInput.controllers.maps.ButtonMapsWithAction(id, skipDisabledMaps: true))
+			foreach (ActionElementMap item in GetReInput()?.controllers.maps.ButtonMapsWithAction(id, skipDisabledMaps: true))
 			{
 				if (item.controllerMap.controllerType == controllerType)
 				{
@@ -326,7 +351,12 @@ public class InputManager : Singleton<InputManager>
 				}
 			}
 		}
-		return reInput.controllers.maps.GetFirstElementMapWithAction(id, skipDisabledMaps: true).elementIdentifierName;
+		Player player = GetReInput();
+		if (player == null)
+		{
+			return string.Empty;
+		}
+		return player.controllers.maps.GetFirstElementMapWithAction(id, skipDisabledMaps: true).elementIdentifierName;
 	}
 
 	public void ActivateActionSet(string id)
@@ -378,8 +408,12 @@ public class InputManager : Singleton<InputManager>
 		}
 		else
 		{
-			reInput.SetVibration(0, speed * leftStrength, duration);
-			reInput.SetVibration(1, speed * rightStrength, duration);
+			Player player = GetReInput();
+			if (player != null)
+			{
+				player.SetVibration(0, speed * leftStrength, duration);
+				player.SetVibration(1, speed * rightStrength, duration);
+			}
 		}
 	}
 
@@ -425,9 +459,14 @@ public class InputManager : Singleton<InputManager>
 
 	public void ResetControlMaps()
 	{
-		reInput.controllers.maps.LoadDefaultMaps(ControllerType.Joystick);
-		reInput.controllers.maps.LoadDefaultMaps(ControllerType.Keyboard);
-		reInput.controllers.maps.LoadDefaultMaps(ControllerType.Mouse);
+		Player player = GetReInput();
+		if (player == null)
+		{
+			return;
+		}
+		player.controllers.maps.LoadDefaultMaps(ControllerType.Joystick);
+		player.controllers.maps.LoadDefaultMaps(ControllerType.Keyboard);
+		player.controllers.maps.LoadDefaultMaps(ControllerType.Mouse);
 	}
 
 	private void LateUpdate()
