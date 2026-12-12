@@ -28,7 +28,7 @@ jobs:
           UP: ${{ secrets.UNITY_PASSWORD }}
         run: |
           set +e
-          IMG="ghcr.io/whileloop99/unity-license-activator:latest"
+          IMG="ghcr.io/whileloop99/unity-license-activator:main"
           docker pull "$IMG" 2>&1 | tee ci-logs/pull.log
           docker run --rm \
             -v "${{ github.workspace }}/activation:/alf:ro" \
