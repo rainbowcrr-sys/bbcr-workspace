@@ -148,9 +148,11 @@ def main():
 
         # resend 模式：直接去登录页触发短信
         if RESEND:
-            page.goto("https://login.unity.com/en/sign-in", wait_until="domcontentloaded", timeout=60000)
+            page.goto(MANUAL, wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(1500)
             dismiss_cookies(page)
             snap(page, "01-start.png")
+            log("重发模式起始 URL:", page.url)
             rc = do_login(page)
             ctx.close()
             return rc
