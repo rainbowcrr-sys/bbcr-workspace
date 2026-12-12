@@ -1,0 +1,33 @@
+name: licensing client probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 探 Unity.Licensing.Client 命令
+        run: |
+          set +e
+          mkdir -p ci-logs
+          IMG="unityci/editor:ubuntu-2020.3.38f1-base-1"
+          docker pull "$IMG" >/dev/null 2>&1
+          for C in "--help" "help" "--acquire-personal --help" "--showEntitlements"; do
+            echo "===== $C =====" | tee -a ci-logs/licensing-client.log
+            docker run --rm --entrypoint bash "$IMG" -lc \
+              'find / -name "Unity.Licensing.Client*" 2>/dev/null | head -5; D=$(find / -type d -path "*Licensing/Client" 2>/dev/null | head -1); echo DIR=$D; if [ -n "$D" ]; then cd "$D"; ./Unity.Licensing.Client '"$C"' 2>&1 | head -60; fi' \
+              | tee -a ci-logs/licensing-client.log
+          done
+          echo "== 镜像里有无 unityhub ==" | tee -a ci-logs/licensing-client.log
+          docker run --rm --entrypoint bash "$IMG" -lc 'command -v unityhub || echo no-hub; ls /opt/unity 2>/dev/null | head' | tee -a ci-logs/licensing-client.log
+      - name: 回传
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/licensing-client.log || true
+          git commit -m "licensing client probe [skip ci]" || true
+          git push
