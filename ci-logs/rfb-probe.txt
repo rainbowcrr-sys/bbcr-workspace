@@ -1,9 +1,15 @@
 WS 握手: HTTP/1.1 101 Switching Protocols
 1) banner: 'RFB 003.008'
 2) 已回送客户端 banner: 003.008
-3) security 帧长度: 2 首字节: 02
-3) security-types count = 2 types = [2]
+3) security 帧长度: 1 首字节: 02
+3) security-types count = 2 types = []
 OK 走到 Security 协商且有可用认证类型，不再是 loopback 拒绝
-4) 选用 security type: 2
-   challenge: 10 长度 1
-RC=0
+Traceback (most recent call last):
+  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/probe_rfb.py", line 177, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/probe_rfb.py", line 138, in main
+    choice = 1 if 1 in types else (2 if 2 in types else types[0])
+                                                        ~~~~~^^^
+IndexError: list index out of range
+RC=1
