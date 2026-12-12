@@ -1,13 +1,20 @@
-
 [notice] A new release of pip is available: 24.3.1 -> 26.3.1
 [notice] To update, run: python -m pip install --upgrade pip
-[02:23:33] 重发模式起始 URL: https://login.unity.com/en/sign-in
-[02:23:33] 登录：填邮箱
-[02:23:35] 登录：填密码
-[02:23:38] 安全校验: Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Settings Do Not Sell or Share My Personal Information Engl
-[02:23:38] 重发命中: a:has-text('Resend authentication code')
+[02:41:14] 打开手动激活页
+[02:41:17] 起始 URL: https://login.unity.com/en/sign-in
+[02:41:17] 登录：填邮箱
+[02:41:19] 登录：填密码
+[02:41:22] 安全校验: Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Settings Do Not Sell or Share My Personal Information Engl
+[02:41:22] 已到安全校验页，短信已发出；等待验证码注入（最多 10 分钟）
+[02:46:33] 拿到验证码，继续
+[02:46:34] 中转文件已清理
+[02:46:34] 填验证码
+[02:46:34] 已勾选记住设备 30 天
+[02:46:38] 过校验后: https://login.unity.com/en/sign-in/tfa
+[02:46:38] !! 验证码未通过（可能过期或输错）
+LOGIN_RC=3
 license-out/:
-total 140K
--rw-r--r-- 1 root root 42K Dec 12 02:23 01-start.png
--rw-r--r-- 1 root root 47K Dec 12 02:23 02-after-password.png
--rw-r--r-- 1 root root 46K Dec 12 02:23 03-resend.png
+total 148K
+-rw-r--r-- 1 root root 41K Dec 12 02:41 01-start.png
+-rw-r--r-- 1 root root 47K Dec 12 02:41 02-after-password.png
+-rw-r--r-- 1 root root 53K Dec 12 02:46 03-after-code.png
