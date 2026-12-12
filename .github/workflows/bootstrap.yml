@@ -1,0 +1,28 @@
+name: bootstrap
+# 一次性：把 bbcr-decompiled 代码归档仓的完整工程复制进本工作仓
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉取代码归档仓
+        run: git clone --quiet https://github.com/rainbowcrr-sys/bbcr-decompiled.git /tmp/src
+      - name: 复制完整工程（保留本仓 .github 的 CI）
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          rsync -a --exclude='.git' --exclude='.github' /tmp/src/ ./
+          echo "文件数: $(find . -type f -not -path './.git/*' | wc -l)"
+          test -f ProjectSettings/ProjectVersion.txt
+          cat ProjectSettings/ProjectVersion.txt
+      - name: 提交
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add -A
+          git commit -m "复制 BBCR 1.1a 反编译工程到工作仓 [skip ci]" || true
+          git push origin HEAD:main
