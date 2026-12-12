@@ -1,21 +1,9 @@
 
 [notice] A new release of pip is available: 24.3.1 -> 26.3.1
 [notice] To update, run: python -m pip install --upgrade pip
-[02:19:02] 打开手动激活页
-[02:19:04] 会话复用，跳过登录
-[02:19:04] 上传 .alf
-[02:19:08] 选 Personal
-[02:19:08] Personal 命中: None
-[02:19:08] 页面选项: []
-[02:19:11] 下载 .ulf
-[02:19:41] !! 下载失败 Timeout 30000ms exceeded while waiting for event "download"
-=========================== logs ===========================
-waiting for event "download"
-==================================================
+[02:22:05] 登录：填邮箱
+[02:22:05] !! 找不到邮箱框 https://login.unity.com/en/sign-up
 license-out/:
-total 532K
--rw-r--r-- 1 root root  37K Dec 12 02:19 01-start.png
--rw-r--r-- 1 root root  61K Dec 12 02:19 04-after-upload.png
--rw-r--r-- 1 root root  42K Dec 12 02:19 05-after-license-type.png
--rw-r--r-- 1 root root  42K Dec 12 02:19 err-download.png
--rw-r--r-- 1 root root 337K Dec 12 02:19 error.html
+total 96K
+-rw-r--r-- 1 root root 47K Dec 12 02:22 01-start.png
+-rw-r--r-- 1 root root 47K Dec 12 02:22 err-no-email.png
