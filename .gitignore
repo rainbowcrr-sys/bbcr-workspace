@@ -24,3 +24,7 @@
 .vscode/
 *.log
 sysinfo.txt
+
+# CI 日志要能读回仓库
+!ci-logs/
+!ci-logs/*.log
