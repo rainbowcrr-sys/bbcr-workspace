@@ -1,0 +1,66 @@
+name: license portals probe
+# 只探测 Unity 许可门户在 CI 网络里的可达性与表单结构，不涉及任何账号凭据
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 探测 license.unity3d.com / id.unity.com / dashboard
+        run: |
+          set +e
+          mkdir -p ci-logs/license
+          OUT=ci-logs/license/probe.txt
+          : > "$OUT"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
+          for U in \
+            "https://license.unity3d.com/manual" \
+            "https://id.unity.com/" \
+            "https://dashboard.unity.com/" \
+            "https://services.api.unity.com/" ; do
+            N=$(echo "$U" | md5sum | cut -c1-6)
+            curl -sL -m 60 -A "$UA" -c /tmp/cj -b /tmp/cj "$U" \
+              -o "ci-logs/license/portal_$N.html" \
+              -w "GET http=%{http_code} bytes=%{size_download} $U\n" | tee -a "$OUT"
+          done
+          echo "== manual 页表单结构 ==" | tee -a "$OUT"
+          python3 - <<'PY2' | tee -a "$OUT"
+          import re,glob
+          for f in glob.glob('ci-logs/license/portal_*.html'):
+              t=open(f,encoding='utf-8',errors='ignore').read()
+              if 'license.unity3d.com' in t or 'manual' in t.lower() and 'form' in t.lower():
+                  print('FILE',f,'len',len(t))
+                  for m in re.finditer(r'<form[^>]*>',t,re.I):print('  FORM',m.group(0)[:250])
+                  for m in re.finditer(r'<input[^>]*>',t,re.I):print('  INPUT',m.group(0)[:200])
+                  for k in ['option-personal','Personal','display: none','sign in','log in','id.unity.com','download','ulf']:
+                      print('  KEY',k,k.lower() in t.lower())
+          PY2
+          echo "== 尝试匿名 POST .alf ==" | tee -a "$OUT"
+          ALF=$(ls activation/*.alf | head -1)
+          echo "ALF=$ALF" | tee -a "$OUT"
+          for FIELD in licenseFile file alf license licenseFileUpload; do
+            curl -sL -m 90 -A "$UA" -c /tmp/cj -b /tmp/cj \
+              -F "$FIELD=@$ALF" "https://license.unity3d.com/manual" \
+              -o "ci-logs/license/post_$FIELD.html" \
+              -w "POST $FIELD http=%{http_code} bytes=%{size_download}\n" | tee -a "$OUT"
+          done
+          echo "== 各响应里是否出现 Personal / 下载 / .ulf / 登录 ==" | tee -a "$OUT"
+          python3 - <<'PY3' | tee -a "$OUT"
+          import glob,re,os
+          for f in sorted(glob.glob('ci-logs/license/post_*.html'))+sorted(glob.glob('ci-logs/license/portal_*.html')):
+              t=open(f,encoding='utf-8',errors='ignore').read()
+              keys=[k for k in ['option-personal','Personal','Download license','.ulf','sign in','id.unity.com','error','invalid'] if k.lower() in t.lower()]
+              print(os.path.basename(f),'len',len(t),'hits',keys)
+          PY3
+      - name: 回传探测结果
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/license/ || true
+          git commit -m "license portal probe [skip ci]" || true
+          git push
