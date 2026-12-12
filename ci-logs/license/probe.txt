@@ -1,0 +1,33 @@
+GET http=200 bytes=1575 https://license.unity3d.com/manual
+GET http=200 bytes=143132 https://id.unity.com/
+GET http=200 bytes=1262 https://dashboard.unity.com/
+GET http=200 bytes=2 https://services.api.unity.com/
+== manual 页表单结构 ==
+FILE ci-logs/license/portal_9ef4a0.html len 143097
+  FORM <form noValidate="" data-sentry-element="FormContainer" data-sentry-component="FormStepInitial" data-sentry-source-file="form-step-initial.tsx" class="mui-18mctc4">
+  INPUT <input aria-invalid="false" autoComplete="email" autofocus="" id="email" placeholder="Email" required="" type="email" class="MuiInputBase-input MuiOutlinedInput-input mui-1eyojem" name="email" value="
+  KEY option-personal False
+  KEY Personal True
+  KEY display: none False
+  KEY sign in True
+  KEY log in False
+  KEY id.unity.com False
+  KEY download False
+  KEY ulf False
+== 尝试匿名 POST .alf ==
+ALF=activation/Unity_v2020.3.38f1.alf
+POST licenseFile http=405 bytes=18
+POST file http=405 bytes=18
+POST alf http=405 bytes=18
+POST license http=405 bytes=18
+POST licenseFileUpload http=405 bytes=18
+== 各响应里是否出现 Personal / 下载 / .ulf / 登录 ==
+post_alf.html len 18 hits []
+post_file.html len 18 hits []
+post_license.html len 18 hits []
+post_licenseFile.html len 18 hits []
+post_licenseFileUpload.html len 18 hits []
+portal_0dd9ae.html len 1575 hits []
+portal_1c75b8.html len 2 hits []
+portal_96bced.html len 1262 hits ['sign in']
+portal_9ef4a0.html len 143097 hits ['Personal', 'sign in', 'error', 'invalid']
