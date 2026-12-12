@@ -1,0 +1,106 @@
+name: 免许可证编译验证
+# 不启动 Unity 编辑器，因此不需要登录 / 短信 / .ulf / .alf。
+# 把 Unity 2020.3.38f1 容器当 dll 仓库，用它自带的 mono/Roslyn 编译 646 个 .cs，
+# 引用 Managed/*.dll + Assets/Plugins/*.dll，真验 CS 编译错误。
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉 Unity 镜像但不跑编辑器，直接编译脚本
+        run: |
+          set +e
+          IMG="unityci/editor:ubuntu-2020.3.38f1-base-1"
+          docker pull "$IMG" 2>&1 | tail -2
+          mkdir -p ci-logs
+          docker run --rm -v "${{ github.workspace }}:/project" "$IMG" bash -lc '
+            set +e
+            echo "===== 探测 Unity 安装 ====="
+            find / -maxdepth 8 -type f -name "UnityEngine.dll" 2>/dev/null | head -5
+            MANAGED=$(dirname "$(find / -type f -path "*Data/Managed/UnityEngine.dll" 2>/dev/null | head -1)")
+            echo "MANAGED=$MANAGED"
+            echo "===== 探测编译器 ====="
+            MONO=$(find / -type f -name mono -path "*MonoBleedingEdge*" 2>/dev/null | head -1)
+            MCS=$(find / -type f -name "mcs.exe" 2>/dev/null | head -1)
+            CSC=$(find / -type f -name "csc.exe" -path "*Roslyn*" 2>/dev/null | head -1)
+            echo "MONO=$MONO"; echo "MCS=$MCS"; echo "CSC=$CSC"
+            echo "===== 引用集 ====="
+            REFS=""
+            for d in "$MANAGED"/*.dll /project/Assets/Plugins/*.dll; do
+              [ -f "$d" ] && REFS="$REFS -r:$d"
+            done
+            echo "引用 dll 数: $(echo $REFS | wc -w)"
+            find /project/Assets/Scripts -name "*.cs" -type f | sort > /tmp/srcs.txt
+            echo "源码数: $(wc -l < /tmp/srcs.txt)"
+            echo "===== mcs 编译 ====="
+            if [ -n "$MONO" ] && [ -n "$MCS" ]; then
+              "$MONO" "$MCS" -target:library -unsafe -langversion:latest \
+                -out:/tmp/Assembly-CSharp.dll $REFS @/tmp/srcs.txt \
+                2>&1 | tee /project/ci-logs/compile-mcs.log
+              echo "MCS_RC=${PIPESTATUS[0]}" | tee -a /project/ci-logs/compile-mcs.log
+            else
+              echo "无 mcs，跳过" | tee /project/ci-logs/compile-mcs.log
+            fi
+            echo "===== Roslyn csc 编译 ====="
+            if [ -n "$MONO" ] && [ -n "$CSC" ]; then
+              STD=""
+              for d in "$MANAGED"/mscorlib.dll "$MANAGED"/System.dll "$MANAGED"/System.Core.dll; do
+                [ -f "$d" ] && STD="$STD -r:$d"
+              done
+              "$MONO" "$CSC" -noconfig -nostdlib+ -target:library -unsafe \
+                -out:/tmp/Assembly-CSharp-Roslyn.dll $STD $REFS @/tmp/srcs.txt \
+                2>&1 | tee /project/ci-logs/compile-csc.log
+              echo "CSC_RC=${PIPESTATUS[0]}" | tee -a /project/ci-logs/compile-csc.log
+            else
+              echo "无 csc，跳过" | tee /project/ci-logs/compile-csc.log
+            fi
+            echo "===== 静态校验（GUID / meta / 引用）====="
+            python3 - <<"PY2" | tee /project/ci-logs/static.log
+import os,re,json
+root="/project"
+metas={}
+for r,d,fs in os.walk(root):
+    if ".git" in r: continue
+    for f in fs:
+        if f.endswith(".meta"):
+            t=open(os.path.join(r,f),encoding="utf-8",errors="ignore").read(300)
+            m=re.search(r"^guid: ([0-9a-fA-F]{32})",t,re.M)
+            if m: metas[m.group(1).lower()]=os.path.join(r,f)
+cs=[x for x in os.popen("find /project/Assets/Scripts -name \"*.cs\"").read().splitlines()]
+csm=[x+".meta" for x in cs]
+print("cs",len(cs),"缺 meta",sum(1 for x in csm if not os.path.exists(x)))
+guidrefs=set(); missing=0
+for r,d,fs in os.walk("/project/Assets"):
+    for f in fs:
+        if not f.rsplit(".",1)[-1].lower() in ("unity","prefab","asset","mat","controller","anim","mixer"):continue
+        t=open(os.path.join(r,f),encoding="utf-8",errors="ignore").read()
+        for g in re.findall(r"guid: ([0-9a-fA-F]{32})",t):
+            guidrefs.add(g.lower())
+            if g.lower() not in metas: missing+=1
+print("guid 引用种类",len(guidrefs),"未命中实例",missing)
+PY2
+          ' 2>&1 | tee ci-logs/verify-raw.log
+      - name: 汇总
+        run: |
+          echo "== mcs 错误数 =="; grep -c "error CS" ci-logs/compile-mcs.log 2>/dev/null || true
+          echo "== csc 错误数 =="; grep -c "error CS" ci-logs/compile-csc.log 2>/dev/null || true
+          echo "== mcs 前 30 条 =="; grep "error CS" ci-logs/compile-mcs.log 2>/dev/null | head -30 || true
+          echo "== 静态校验 =="; cat ci-logs/static.log 2>/dev/null || true
+      - name: 回传日志
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/ || true
+          git commit -m "免许可证编译验证日志 [skip ci]" || true
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Verify_Logs
+          path: ci-logs/
