@@ -168,3 +168,438 @@
 2026-12-12T11:22:21.3643188+00:00 pull: error: Please commit or stash them.
 2026-12-12T11:22:22.8554811+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-12T11:22:22.8571492+00:00 push:    dcc5030..3745690  HEAD -> main
+2026-12-12T11:27:23.1670350+00:00 add: warning: in the working copy of 'Assets/AnimatorController/Canvas_0.controller', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1738959+00:00 add: warning: in the working copy of 'Assets/AudioMixerController/Master.mixer', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1758181+00:00 add: warning: in the working copy of 'Assets/AudioMixerController/Music.mixer', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1773682+00:00 add: warning: in the working copy of 'Assets/AudioMixerController/Sounds.mixer', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1789013+00:00 add: warning: in the working copy of 'Assets/Material/COMIC_18_Pro Material_0.mat', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1801898+00:00 add: warning: in the working copy of 'Assets/Material/COMIC_36_Pro Material_0.mat', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1815757+00:00 add: warning: in the working copy of 'Assets/Material/COMIC_Pro Material_0.mat', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1832276+00:00 add: warning: in the working copy of 'Assets/Material/TextMeshPro_Sprite.mat', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1844424+00:00 add: warning: in the working copy of 'Assets/Material/TextMeshPro_Sprite_0.mat', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1859043+00:00 add: warning: in the working copy of 'Assets/MonoBehaviour/ClassicBasement_0.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1873704+00:00 add: warning: in the working copy of 'Assets/MonoBehaviour/ClassicFinale_0.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1888901+00:00 add: warning: in the working copy of 'Assets/MonoBehaviour/ClassicMusicRoom_0.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1904086+00:00 add: warning: in the working copy of 'Assets/MonoBehaviour/NoSquee_0.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1920674+00:00 add: warning: in the working copy of 'Assets/Resources/Logo_MPTK.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1935833+00:00 add: warning: in the working copy of 'Assets/Texture2D/01.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1950526+00:00 add: warning: in the working copy of 'Assets/Texture2D/02.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1964913+00:00 add: warning: in the working copy of 'Assets/Texture2D/03.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1984201+00:00 add: warning: in the working copy of 'Assets/Texture2D/04.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.1998950+00:00 add: warning: in the working copy of 'Assets/Texture2D/05.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2012975+00:00 add: warning: in the working copy of 'Assets/Texture2D/06.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2028800+00:00 add: warning: in the working copy of 'Assets/Texture2D/07.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2045602+00:00 add: warning: in the working copy of 'Assets/Texture2D/08.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2059215+00:00 add: warning: in the working copy of 'Assets/Texture2D/09.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2071549+00:00 add: warning: in the working copy of 'Assets/Texture2D/10.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2084367+00:00 add: warning: in the working copy of 'Assets/Texture2D/11.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2094893+00:00 add: warning: in the working copy of 'Assets/Texture2D/12.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2111175+00:00 add: warning: in the working copy of 'Assets/Texture2D/13.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2126413+00:00 add: warning: in the working copy of 'Assets/Texture2D/14.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2141751+00:00 add: warning: in the working copy of 'Assets/Texture2D/15.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2157132+00:00 add: warning: in the working copy of 'Assets/Texture2D/16.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2171725+00:00 add: warning: in the working copy of 'Assets/Texture2D/17.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2186236+00:00 add: warning: in the working copy of 'Assets/Texture2D/18.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2210187+00:00 add: warning: in the working copy of 'Assets/Texture2D/19.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2234247+00:00 add: warning: in the working copy of 'Assets/Texture2D/20.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2250769+00:00 add: warning: in the working copy of 'Assets/Texture2D/21.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2264461+00:00 add: warning: in the working copy of 'Assets/Texture2D/22.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2276800+00:00 add: warning: in the working copy of 'Assets/Texture2D/23.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2290413+00:00 add: warning: in the working copy of 'Assets/Texture2D/24.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2303958+00:00 add: warning: in the working copy of 'Assets/Texture2D/AlarmClockDrop.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2317212+00:00 add: warning: in the working copy of 'Assets/Texture2D/AlarmClockIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2330303+00:00 add: warning: in the working copy of 'Assets/Texture2D/AlarmClockIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2342754+00:00 add: warning: in the working copy of 'Assets/Texture2D/AncientPhoto.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2355998+00:00 add: warning: in the working copy of 'Assets/Texture2D/AppleIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2368980+00:00 add: warning: in the working copy of 'Assets/Texture2D/AppleIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2381043+00:00 add: warning: in the working copy of 'Assets/Texture2D/AppleSprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2396648+00:00 add: warning: in the working copy of 'Assets/Texture2D/AuthenticBorder.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2411030+00:00 add: warning: in the working copy of 'Assets/Texture2D/BAL_SmileIdle.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2424108+00:00 add: warning: in the working copy of 'Assets/Texture2D/BSODA_Spray.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2438423+00:00 add: warning: in the working copy of 'Assets/Texture2D/BadliHead.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2456637+00:00 add: warning: in the working copy of 'Assets/Texture2D/BaldiHead.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2473411+00:00 add: warning: in the working copy of 'Assets/Texture2D/BaldiMenuTalk.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2486682+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Exploded_Sprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2502605+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0000.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2515609+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0001.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2527461+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0003.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2538824+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0005.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2552828+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0007.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2566223+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0009.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2577972+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0011.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2590226+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0013.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2604181+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0015.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2617615+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0017.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2633065+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0019.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2652575+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0021.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2668017+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0023.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2687193+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0025.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2701693+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0027.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2720838+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0029.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2737510+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0031.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2750657+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0033.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2764204+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0035.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2780002+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0037.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2797336+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0039.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2814333+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0041.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2827815+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0043.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2842317+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0045.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2857423+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0047.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2871024+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0049.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2884423+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0051.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2895888+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0053.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2907202+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0055.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2918555+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0057.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2932525+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0059.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2944339+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0061.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2959038+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0063.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.2975163+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0065.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3106406+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0067.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3125256+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0069.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3144456+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0071.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3160180+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0073.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3181097+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0075.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3195641+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0077.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3212281+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0079.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3231105+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0081.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3246518+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0083.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3381447+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0085.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3401719+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0087.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3422614+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0089.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3439454+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0091.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3577506+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0093.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3600016+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0095.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3618954+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0097.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3640355+00:00 add: warning: in the working copy of 'Assets/Texture2D/Baldi_Wave0099.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3657827+00:00 add: warning: in the working copy of 'Assets/Texture2D/BaldloonBlue.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3673677+00:00 add: warning: in the working copy of 'Assets/Texture2D/BaldloonGreen_0.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3691473+00:00 add: warning: in the working copy of 'Assets/Texture2D/BaldloonOrange_0.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3709845+00:00 add: warning: in the working copy of 'Assets/Texture2D/BaldloonPurple.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3862239+00:00 add: warning: in the working copy of 'Assets/Texture2D/BaldloonRed.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3880823+00:00 add: warning: in the working copy of 'Assets/Texture2D/Banana.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.3899417+00:00 add: warning: in the working copy of 'Assets/Texture2D/Bladder.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4044205+00:00 add: warning: in the working copy of 'Assets/Texture2D/Blue.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4066725+00:00 add: warning: in the working copy of 'Assets/Texture2D/BootsIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4085400+00:00 add: warning: in the working copy of 'Assets/Texture2D/BootsIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4106424+00:00 add: warning: in the working copy of 'Assets/Texture2D/BsodaIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4123931+00:00 add: warning: in the working copy of 'Assets/Texture2D/BsodaIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4147993+00:00 add: warning: in the working copy of 'Assets/Texture2D/BullyFaceSprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4170173+00:00 add: warning: in the working copy of 'Assets/Texture2D/ButtonClicked.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4190238+00:00 add: warning: in the working copy of 'Assets/Texture2D/ButtonDisabled.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4211850+00:00 add: warning: in the working copy of 'Assets/Texture2D/ButtonDisabledHighlighted.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4224718+00:00 add: warning: in the working copy of 'Assets/Texture2D/ButtonHighlighted.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4238174+00:00 add: warning: in the working copy of 'Assets/Texture2D/ButtonNormal.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4255352+00:00 add: warning: in the working copy of 'Assets/Texture2D/CandleFlame.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4271068+00:00 add: warning: in the working copy of 'Assets/Texture2D/ChalkBlank128_16c.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4287428+00:00 add: warning: in the working copy of 'Assets/Texture2D/ChalkEraserIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4301884+00:00 add: warning: in the working copy of 'Assets/Texture2D/ChalkEraserIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4316489+00:00 add: warning: in the working copy of 'Assets/Texture2D/ChalkFace.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4330783+00:00 add: warning: in the working copy of 'Assets/Texture2D/ChalkSilhouette.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4351785+00:00 add: warning: in the working copy of 'Assets/Texture2D/ChalkWMath480_256c.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4366872+00:00 add: warning: in the working copy of 'Assets/Texture2D/ChalkZoomedNormal_High.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4386729+00:00 add: warning: in the working copy of 'Assets/Texture2D/CheckBox.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4408117+00:00 add: warning: in the working copy of 'Assets/Texture2D/ClassicErrorScreen.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4428331+00:00 add: warning: in the working copy of 'Assets/Texture2D/ClassicLaunhcerImage.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4451132+00:00 add: warning: in the working copy of 'Assets/Texture2D/ClipSmallCheckBox.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4469458+00:00 add: warning: in the working copy of 'Assets/Texture2D/ClipboardSmall.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4492730+00:00 add: warning: in the working copy of 'Assets/Texture2D/CloudyCopter.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4511055+00:00 add: warning: in the working copy of 'Assets/Texture2D/CollegeHatSprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4532405+00:00 add: warning: in the working copy of 'Assets/Texture2D/ComputerCursor.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4551928+00:00 add: warning: in the working copy of 'Assets/Texture2D/CordedHangingLight.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4577115+00:00 add: warning: in the working copy of 'Assets/Texture2D/CursorSprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4725990+00:00 add: warning: in the working copy of 'Assets/Texture2D/ErrorChunks.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4750938+00:00 add: warning: in the working copy of 'Assets/Texture2D/ExitSignSprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4769791+00:00 add: warning: in the working copy of 'Assets/Texture2D/FountainSpout.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4789118+00:00 add: warning: in the working copy of 'Assets/Texture2D/GUITestGrid.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4807656+00:00 add: warning: in the working copy of 'Assets/Texture2D/Globe.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4824078+00:00 add: warning: in the working copy of 'Assets/Texture2D/Gotta Sweep Sprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4842757+00:00 add: warning: in the working copy of 'Assets/Texture2D/GrappleCracks.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4859271+00:00 add: warning: in the working copy of 'Assets/Texture2D/GrapplingHookIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4883998+00:00 add: warning: in the working copy of 'Assets/Texture2D/GrapplingHookIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4903409+00:00 add: warning: in the working copy of 'Assets/Texture2D/GrapplingHookSprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4927292+00:00 add: warning: in the working copy of 'Assets/Texture2D/Green.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4946131+00:00 add: warning: in the working copy of 'Assets/Texture2D/HangingLightFan.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4961534+00:00 add: warning: in the working copy of 'Assets/Texture2D/HatchSprite.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.4983281+00:00 add: warning: in the working copy of 'Assets/Texture2D/HatchSpriteCeiling.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5000484+00:00 add: warning: in the working copy of 'Assets/Texture2D/Head.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5018176+00:00 add: warning: in the working copy of 'Assets/Texture2D/Icon_Item.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5034328+00:00 add: warning: in the working copy of 'Assets/Texture2D/Icon_Notebook.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5049883+00:00 add: warning: in the working copy of 'Assets/Texture2D/InsideLocker.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5070676+00:00 add: warning: in the working copy of 'Assets/Texture2D/ItemSlot5.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5088803+00:00 add: warning: in the working copy of 'Assets/Texture2D/JohnnyBase.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5105177+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_0.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5120829+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_1.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5140211+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_2.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5158471+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_3.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5178380+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_4.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5196103+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_5.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5220335+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_6.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5240177+00:00 add: warning: in the working copy of 'Assets/Texture2D/JumpRope_None.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5262717+00:00 add: warning: in the working copy of 'Assets/Texture2D/KeyIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5276241+00:00 add: warning: in the working copy of 'Assets/Texture2D/KeyIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5294236+00:00 add: warning: in the working copy of 'Assets/Texture2D/Lake0.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5309627+00:00 add: warning: in the working copy of 'Assets/Texture2D/Lake1.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5322216+00:00 add: warning: in the working copy of 'Assets/Texture2D/MapperBG.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5336842+00:00 add: warning: in the working copy of 'Assets/Texture2D/Me.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5350271+00:00 add: warning: in the working copy of 'Assets/Texture2D/NametagIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5364609+00:00 add: warning: in the working copy of 'Assets/Texture2D/NametagIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5378123+00:00 add: warning: in the working copy of 'Assets/Texture2D/NoSqueeIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5391581+00:00 add: warning: in the working copy of 'Assets/Texture2D/NoSqueeIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5404387+00:00 add: warning: in the working copy of 'Assets/Texture2D/NotebookPile.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5416657+00:00 add: warning: in the working copy of 'Assets/Texture2D/Notebooks.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5430875+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_0.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5442706+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_1.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5455925+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_2.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5469178+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_3.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5482858+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_4.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5495254+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_5.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5506659+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_6.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5520582+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_7.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5532577+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_8.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5545267+00:00 add: warning: in the working copy of 'Assets/Texture2D/NumBall_9.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5559857+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_01.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5573243+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_02.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5584922+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_03.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5597508+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_04.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5609142+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_05.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5622123+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_06.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5636169+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_07.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5651330+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_08.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5663423+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_09.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5676003+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_10.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5688113+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_11.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5699013+00:00 add: warning: in the working copy of 'Assets/Texture2D/Num_12.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5714016+00:00 add: warning: in the working copy of 'Assets/Texture2D/OptionsClipboard.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5727403+00:00 add: warning: in the working copy of 'Assets/Texture2D/Orange.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5741417+00:00 add: warning: in the working copy of 'Assets/Texture2D/Phoneog.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5753506+00:00 add: warning: in the working copy of 'Assets/Texture2D/PlaceFace.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5766272+00:00 add: warning: in the working copy of 'Assets/Texture2D/PlaceHolder.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5780282+00:00 add: warning: in the working copy of 'Assets/Texture2D/Plant.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5793017+00:00 add: warning: in the working copy of 'Assets/Texture2D/PlusLogo.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5807490+00:00 add: warning: in the working copy of 'Assets/Texture2D/PortalPosterIcon_Larger.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5818253+00:00 add: warning: in the working copy of 'Assets/Texture2D/PortalPosterIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5831746+00:00 add: warning: in the working copy of 'Assets/Texture2D/PresentIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5845788+00:00 add: warning: in the working copy of 'Assets/Texture2D/Principal.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5858971+00:00 add: warning: in the working copy of 'Assets/Texture2D/Purple.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5872753+00:00 add: warning: in the working copy of 'Assets/Texture2D/QuarterIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5884947+00:00 add: warning: in the working copy of 'Assets/Texture2D/QuarterIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5899028+00:00 add: warning: in the working copy of 'Assets/Texture2D/Reticle.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5912012+00:00 add: warning: in the working copy of 'Assets/Texture2D/SafetyScissorsIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5925339+00:00 add: warning: in the working copy of 'Assets/Texture2D/SafetyScissorsIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5938661+00:00 add: warning: in the working copy of 'Assets/Texture2D/Square.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5951437+00:00 add: warning: in the working copy of 'Assets/Texture2D/StandardHangingLight.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5965767+00:00 add: warning: in the working copy of 'Assets/Texture2D/StoreBGV3_Transparent.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5979702+00:00 add: warning: in the working copy of 'Assets/Texture2D/StyleClassic.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.5994219+00:00 add: warning: in the working copy of 'Assets/Texture2D/StyleDemo.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6006785+00:00 add: warning: in the working copy of 'Assets/Texture2D/StyleParty.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6019290+00:00 add: warning: in the working copy of 'Assets/Texture2D/StyleShut.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6032977+00:00 add: warning: in the working copy of 'Assets/Texture2D/SwingingDoorLockIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6046345+00:00 add: warning: in the working copy of 'Assets/Texture2D/SwingingDoorLockIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6060346+00:00 add: warning: in the working copy of 'Assets/Texture2D/TapeIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6072809+00:00 add: warning: in the working copy of 'Assets/Texture2D/TapeIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6085656+00:00 add: warning: in the working copy of 'Assets/Texture2D/TapePlayerClosed.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6100171+00:00 add: warning: in the working copy of 'Assets/Texture2D/TapePlayerOpen.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6112873+00:00 add: warning: in the working copy of 'Assets/Texture2D/TeleporterIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6126314+00:00 add: warning: in the working copy of 'Assets/Texture2D/TeleporterIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6139788+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Corner_ES.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6153166+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Corner_NE.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6166545+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Corner_NW.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6179215+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Corner_SW.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6192323+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_End_ESW.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6208187+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_End_NES.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6222414+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_End_NEW.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6234959+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_End_NSW.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6246998+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Full.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6259876+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Open.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6273332+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Single_E.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6287083+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Single_N.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6300696+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Single_S.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6314632+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Single_W.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6327222+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Straight_EW.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6340718+00:00 add: warning: in the working copy of 'Assets/Texture2D/Tile_Straight_NS.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6354049+00:00 add: warning: in the working copy of 'Assets/Texture2D/Title_Remastered.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6368280+00:00 add: warning: in the working copy of 'Assets/Texture2D/TooltipBG.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6381736+00:00 add: warning: in the working copy of 'Assets/Texture2D/Transparent_0.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6395402+00:00 add: warning: in the working copy of 'Assets/Texture2D/TvBg.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6409046+00:00 add: warning: in the working copy of 'Assets/Texture2D/UICheckMark.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6424050+00:00 add: warning: in the working copy of 'Assets/Texture2D/UIElement8px.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6437173+00:00 add: warning: in the working copy of 'Assets/Texture2D/UIFoldoutClosed.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6450249+00:00 add: warning: in the working copy of 'Assets/Texture2D/UIFoldoutOpened.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6672577+00:00 add: warning: in the working copy of 'Assets/Texture2D/WhistleIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6686866+00:00 add: warning: in the working copy of 'Assets/Texture2D/WhistleIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6700925+00:00 add: warning: in the working copy of 'Assets/Texture2D/White1px.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6713766+00:00 add: warning: in the working copy of 'Assets/Texture2D/WhiteDitherCover.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6726241+00:00 add: warning: in the working copy of 'Assets/Texture2D/WinClassic.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6742131+00:00 add: warning: in the working copy of 'Assets/Texture2D/YCTP_Base.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6754372+00:00 add: warning: in the working copy of 'Assets/Texture2D/ZestyBarIcon_Large.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6766884+00:00 add: warning: in the working copy of 'Assets/Texture2D/ZestyBarIcon_Small.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6778815+00:00 add: warning: in the working copy of 'Assets/Texture2D/_nbGreen.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6792645+00:00 add: warning: in the working copy of 'Assets/Texture2D/beans_enemywad.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6803358+00:00 add: warning: in the working copy of 'Assets/Texture2D/beans_gumwad.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6815471+00:00 add: warning: in the working copy of 'Assets/Texture2D/beans_overlay.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6827683+00:00 add: warning: in the working copy of 'Assets/Texture2D/boots.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6842403+00:00 add: warning: in the working copy of 'Assets/Texture2D/bully_final.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6856563+00:00 add: warning: in the working copy of 'Assets/Texture2D/bully_party.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6867103+00:00 add: warning: in the working copy of 'Assets/Texture2D/daB.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6879946+00:00 add: warning: in the working copy of 'Assets/Texture2D/exit.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6893359+00:00 add: warning: in the working copy of 'Assets/Texture2D/exit_transparent.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6906104+00:00 add: warning: in the working copy of 'Assets/Texture2D/food.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6917497+00:00 add: warning: in the working copy of 'Assets/Texture2D/funny.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6931353+00:00 add: warning: in the working copy of 'Assets/Texture2D/n.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6942793+00:00 add: warning: in the working copy of 'Assets/Texture2D/papers.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6953233+00:00 add: warning: in the working copy of 'Assets/Texture2D/pencils.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6966647+00:00 add: warning: in the working copy of 'Assets/Texture2D/principal_party.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6977549+00:00 add: warning: in the working copy of 'Assets/Texture2D/sweep_party.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.6990160+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0000.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7006262+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0001.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7020178+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0002.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7032264+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0003.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7043444+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0004.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7054873+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0005.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7066259+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0006.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7078439+00:00 add: warning: in the working copy of 'Assets/Texture2D/tag0007.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7089274+00:00 add: warning: in the working copy of 'Assets/Texture2D/ull.png.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7102310+00:00 add: warning: in the working copy of 'ProjectSettings/ProjectSettings.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7114406+00:00 add: warning: in the working copy of 'ProjectSettings/ProjectVersion.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7126267+00:00 add: warning: in the working copy of 'Assets/AnimationClip.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7137553+00:00 add: warning: in the working copy of 'Assets/AnimatorController.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7150914+00:00 add: warning: in the working copy of 'Assets/AnimatorOverrideController.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7163362+00:00 add: warning: in the working copy of 'Assets/AudioClip.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7175686+00:00 add: warning: in the working copy of 'Assets/AudioMixerController.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7187311+00:00 add: warning: in the working copy of 'Assets/Cubemap.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7198550+00:00 add: warning: in the working copy of 'Assets/Editor.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7210683+00:00 add: warning: in the working copy of 'Assets/Editor/AssetRipperPatches.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7221678+00:00 add: warning: in the working copy of 'Assets/Editor/AssetRipperPatches/AudioMixerPostprocessor.cs.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7233190+00:00 add: warning: in the working copy of 'Assets/Font.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7245425+00:00 add: warning: in the working copy of 'Assets/GameObject.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7256108+00:00 add: warning: in the working copy of 'Assets/LightingSettings.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7267884+00:00 add: warning: in the working copy of 'Assets/Material.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7278640+00:00 add: warning: in the working copy of 'Assets/Mesh.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7289512+00:00 add: warning: in the working copy of 'Assets/MonoBehaviour.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7300041+00:00 add: warning: in the working copy of 'Assets/Plugins.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7310770+00:00 add: warning: in the working copy of 'Assets/RenderTexture.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7322192+00:00 add: warning: in the working copy of 'Assets/Resources.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7333398+00:00 add: warning: in the working copy of 'Assets/Resources/fonts & materials.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7344546+00:00 add: warning: in the working copy of 'Assets/Resources/generatortemplate.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7355912+00:00 add: warning: in the working copy of 'Assets/Resources/materials.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7367494+00:00 add: warning: in the working copy of 'Assets/Resources/mididb.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7379542+00:00 add: warning: in the working copy of 'Assets/Resources/shaders.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7390778+00:00 add: warning: in the working copy of 'Assets/Resources/soundfontsdb.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7401439+00:00 add: warning: in the working copy of 'Assets/Resources/soundfontsdb/gmgsx_unmodified.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7413327+00:00 add: warning: in the working copy of 'Assets/Resources/soundfontsdb/gmgsx_unmodified/wave.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7424021+00:00 add: warning: in the working copy of 'Assets/Resources/sprite assets.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7435428+00:00 add: warning: in the working copy of 'Assets/Resources/style sheets.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7446373+00:00 add: warning: in the working copy of 'Assets/Scenes.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7457403+00:00 add: warning: in the working copy of 'Assets/Scenes/ClassicLauncher.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7468335+00:00 add: warning: in the working copy of 'Assets/Scenes/Game.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7479737+00:00 add: warning: in the working copy of 'Assets/Scenes/Logo.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7491027+00:00 add: warning: in the working copy of 'Assets/Scenes/MainMenu.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7502623+00:00 add: warning: in the working copy of 'Assets/Scenes/Warnings.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7513628+00:00 add: warning: in the working copy of 'Assets/Scripts.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7525337+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7535951+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/AClockworkBerry.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7546890+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/MEC.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7558861+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/MPTK.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7569565+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/MPTK/NAudio.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7581355+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7592407+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Utils.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7603810+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/MidiPlayerTK.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7614543+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Properties.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7625180+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7637902+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/Data.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7649522+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/Demos.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7661250+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7672625+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/Integration.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7684219+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/Integration/UnityUI.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7695403+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/Internal.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7708104+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/UI.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7721388+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7733531+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/Rewired/Utils.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7747467+00:00 add: warning: in the working copy of 'Assets/Scripts/Assembly-CSharp/UnityCipher.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7760307+00:00 add: warning: in the working copy of 'Assets/Shader.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7772726+00:00 add: warning: in the working copy of 'Assets/Sprite.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7785427+00:00 add: warning: in the working copy of 'Assets/StreamingAssets.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7798386+00:00 add: warning: in the working copy of 'Assets/StreamingAssets/Subtitles_En.json.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7811969+00:00 add: warning: in the working copy of 'Assets/StreamingAssets/Subtitles_Fr.json.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7823264+00:00 add: warning: in the working copy of 'Assets/StreamingAssets/licenses.txt.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7834208+00:00 add: warning: in the working copy of 'Assets/Texture2D.meta', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7845381+00:00 add: warning: in the working copy of 'Packages/packages-lock.json', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7857157+00:00 add: warning: in the working copy of 'ProjectSettings/ClusterInputManager.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7868377+00:00 add: warning: in the working copy of 'ProjectSettings/PackageManagerSettings.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7880724+00:00 add: warning: in the working copy of 'ProjectSettings/PresetManager.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7892109+00:00 add: warning: in the working copy of 'ProjectSettings/UnityConnectSettings.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:23.7903001+00:00 add: warning: in the working copy of 'ProjectSettings/VersionControlSettings.asset', LF will be replaced by CRLF the next time Git touches it
+2026-12-12T11:27:24.0179158+00:00 commit: [main 9d45947] auto snapshot 2026-12-12T11:27:23.8662502+00:00 [skip ci]
+2026-12-12T11:27:24.0195192+00:00 commit:  367 files changed, 9835 insertions(+), 9258 deletions(-)
+2026-12-12T11:27:24.0209461+00:00 commit:  create mode 100644 Assets/AnimationClip.meta
+2026-12-12T11:27:24.0221929+00:00 commit:  create mode 100644 Assets/AnimatorController.meta
+2026-12-12T11:27:24.0235149+00:00 commit:  create mode 100644 Assets/AnimatorOverrideController.meta
+2026-12-12T11:27:24.0247753+00:00 commit:  create mode 100644 Assets/AudioClip.meta
+2026-12-12T11:27:24.0259359+00:00 commit:  create mode 100644 Assets/AudioMixerController.meta
+2026-12-12T11:27:24.0271071+00:00 commit:  create mode 100644 Assets/Cubemap.meta
+2026-12-12T11:27:24.0282181+00:00 commit:  create mode 100644 Assets/Editor.meta
+2026-12-12T11:27:24.0293388+00:00 commit:  create mode 100644 Assets/Editor/AssetRipperPatches.meta
+2026-12-12T11:27:24.0305008+00:00 commit:  create mode 100644 Assets/Editor/AssetRipperPatches/AudioMixerPostprocessor.cs.meta
+2026-12-12T11:27:24.0317691+00:00 commit:  create mode 100644 Assets/Font.meta
+2026-12-12T11:27:24.0328737+00:00 commit:  create mode 100644 Assets/GameObject.meta
+2026-12-12T11:27:24.0339622+00:00 commit:  create mode 100644 Assets/LightingSettings.meta
+2026-12-12T11:27:24.0351315+00:00 commit:  create mode 100644 Assets/Material.meta
+2026-12-12T11:27:24.0362284+00:00 commit:  create mode 100644 Assets/Mesh.meta
+2026-12-12T11:27:24.0373686+00:00 commit:  create mode 100644 Assets/MonoBehaviour.meta
+2026-12-12T11:27:24.0386410+00:00 commit:  create mode 100644 Assets/Plugins.meta
+2026-12-12T11:27:24.0398644+00:00 commit:  create mode 100644 Assets/RenderTexture.meta
+2026-12-12T11:27:24.0410981+00:00 commit:  create mode 100644 Assets/Resources.meta
+2026-12-12T11:27:24.0422044+00:00 commit:  create mode 100644 Assets/Resources/fonts & materials.meta
+2026-12-12T11:27:24.0433264+00:00 commit:  create mode 100644 Assets/Resources/generatortemplate.meta
+2026-12-12T11:27:24.0443409+00:00 commit:  create mode 100644 Assets/Resources/materials.meta
+2026-12-12T11:27:24.0454844+00:00 commit:  create mode 100644 Assets/Resources/mididb.meta
+2026-12-12T11:27:24.0466931+00:00 commit:  create mode 100644 Assets/Resources/shaders.meta
+2026-12-12T11:27:24.0478285+00:00 commit:  create mode 100644 Assets/Resources/soundfontsdb.meta
+2026-12-12T11:27:24.0489640+00:00 commit:  create mode 100644 Assets/Resources/soundfontsdb/gmgsx_unmodified.meta
+2026-12-12T11:27:24.0500860+00:00 commit:  create mode 100644 Assets/Resources/soundfontsdb/gmgsx_unmodified/wave.meta
+2026-12-12T11:27:24.0513241+00:00 commit:  create mode 100644 Assets/Resources/sprite assets.meta
+2026-12-12T11:27:24.0525623+00:00 commit:  create mode 100644 Assets/Resources/style sheets.meta
+2026-12-12T11:27:24.0537266+00:00 commit:  create mode 100644 Assets/Scenes.meta
+2026-12-12T11:27:24.0547372+00:00 commit:  create mode 100644 Assets/Scenes/ClassicLauncher.meta
+2026-12-12T11:27:24.0559456+00:00 commit:  create mode 100644 Assets/Scenes/Game.meta
+2026-12-12T11:27:24.0571032+00:00 commit:  create mode 100644 Assets/Scenes/Logo.meta
+2026-12-12T11:27:24.0582616+00:00 commit:  create mode 100644 Assets/Scenes/MainMenu.meta
+2026-12-12T11:27:24.0593844+00:00 commit:  create mode 100644 Assets/Scenes/Warnings.meta
+2026-12-12T11:27:24.0605326+00:00 commit:  create mode 100644 Assets/Scripts.meta
+2026-12-12T11:27:24.0616737+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp.meta
+2026-12-12T11:27:24.0628366+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/AClockworkBerry.meta
+2026-12-12T11:27:24.0639743+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/MEC.meta
+2026-12-12T11:27:24.0652014+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/MPTK.meta
+2026-12-12T11:27:24.0662810+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/MPTK/NAudio.meta
+2026-12-12T11:27:24.0673803+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi.meta
+2026-12-12T11:27:24.0685240+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Utils.meta
+2026-12-12T11:27:24.0696887+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/MidiPlayerTK.meta
+2026-12-12T11:27:24.0708098+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Properties.meta
+2026-12-12T11:27:24.0719275+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired.meta
+2026-12-12T11:27:24.0731094+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/Data.meta
+2026-12-12T11:27:24.0742969+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/Demos.meta
+2026-12-12T11:27:24.0753944+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI.meta
+2026-12-12T11:27:24.0765415+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/Integration.meta
+2026-12-12T11:27:24.0776197+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/Integration/UnityUI.meta
+2026-12-12T11:27:24.0788728+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/Internal.meta
+2026-12-12T11:27:24.0800945+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/UI.meta
+2026-12-12T11:27:24.0812931+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper.meta
+2026-12-12T11:27:24.0824545+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/Rewired/Utils.meta
+2026-12-12T11:27:24.0835516+00:00 commit:  create mode 100644 Assets/Scripts/Assembly-CSharp/UnityCipher.meta
+2026-12-12T11:27:24.0847199+00:00 commit:  create mode 100644 Assets/Shader.meta
+2026-12-12T11:27:24.0857990+00:00 commit:  create mode 100644 Assets/Sprite.meta
+2026-12-12T11:27:24.0872564+00:00 commit:  create mode 100644 Assets/StreamingAssets.meta
+2026-12-12T11:27:24.0885645+00:00 commit:  create mode 100644 Assets/StreamingAssets/Subtitles_En.json.meta
+2026-12-12T11:27:24.0897756+00:00 commit:  create mode 100644 Assets/StreamingAssets/Subtitles_Fr.json.meta
+2026-12-12T11:27:24.1140432+00:00 commit:  create mode 100644 Assets/StreamingAssets/licenses.txt.meta
+2026-12-12T11:27:24.1155620+00:00 commit:  create mode 100644 Assets/Texture2D.meta
+2026-12-12T11:27:24.1168136+00:00 commit:  create mode 100644 Packages/packages-lock.json
+2026-12-12T11:27:24.1179801+00:00 commit:  create mode 100644 ProjectSettings/ClusterInputManager.asset
+2026-12-12T11:27:24.1197221+00:00 commit:  create mode 100644 ProjectSettings/PackageManagerSettings.asset
+2026-12-12T11:27:24.1209931+00:00 commit:  create mode 100644 ProjectSettings/PresetManager.asset
+2026-12-12T11:27:24.1221585+00:00 commit:  create mode 100644 ProjectSettings/UnityConnectSettings.asset
+2026-12-12T11:27:24.1233131+00:00 commit:  create mode 100644 ProjectSettings/VersionControlSettings.asset
+2026-12-12T11:27:24.1767925+00:00 pull: error: cannot pull with rebase: You have unstaged changes.
+2026-12-12T11:27:24.1786398+00:00 pull: error: Please commit or stash them.
+2026-12-12T11:27:26.5754323+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-12T11:27:26.5773247+00:00 push:    3745690..9d45947  HEAD -> main
