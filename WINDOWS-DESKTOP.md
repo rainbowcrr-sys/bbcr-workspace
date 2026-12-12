@@ -117,3 +117,15 @@ Set-WinHomeLocation` 全部 zh-CN → `Copy-UserInternationalSettingsToSystem` +
 **边界**：`Library/`（导入缓存，太大）和 `UserSettings/`（编辑器个人偏好）按 Unity
 惯例不进版本库；新 VM 首次打开工程会重建 Library，慢几分钟。
 Unity 里没 Ctrl+S 的内容不进 git。**切机前保存**。新旧机重叠时可能有 3–8 分钟中断。
+
+## 补充：为什么中文脚本拆成两段
+
+第一次把语言包安装放在前台 step 时，step 卡住 9 分钟不结束：
+`Install-Language` / `Add-WindowsCapability` 从 Windows Update 下载，且
+`Start-Process explorer.exe` 会继承 GitHub Actions 的日志管道句柄，让 step 永不退出。
+现拆为：
+- `win-chinese.ps1`（前台，秒级）：区域 / UI / 欢迎屏 / 新用户默认全部 zh-CN，
+  只杀 explorer 让 Windows 自己拉起，不启任何子进程；
+- `win-language-pack.ps1`（后台）：慢慢下载 zh-CN 语言包与功能，日志
+  `ci-logs/language-pack.txt` 由快照回传。
+桌面因此能很快进去用，语言包在后台补齐。
