@@ -84,6 +84,8 @@ public class InputManager : Singleton<InputManager>
 	{
 		base.AwakeFunction();
 		Debug.Log("Initializing input management.");
+		try
+		{
 		if (SteamManager.Initialized)
 		{
 			SteamInput.Init(bExplicitlyCallRunFrame: true);
@@ -105,7 +107,22 @@ public class InputManager : Singleton<InputManager>
 		{
 			Debug.Log("Steam Input was not initialized because SteamManager was not initialized.");
 		}
+		}
+		catch (Exception ex)
+		{
+			Debug.LogWarning("Steam Input init skipped: " + ex.Message);
+		}
+		// 反编译导出的 Rewired 配置里只有 System(9999999) 与 Player1(1)，
+		// 原版 GetPlayer(0) 在此会返回 null，导致每帧 GetDigitalInput 空引用。
 		reInput = ReInput.players.GetPlayer(0);
+		if (reInput == null)
+		{
+			reInput = ReInput.players.GetPlayer(1);
+		}
+		if (reInput == null)
+		{
+			Debug.LogError("Rewired Player 未找到，输入暂不可用（不会刷屏报错）。");
+		}
 	}
 
 	private void Start()
@@ -198,6 +215,10 @@ public class InputManager : Singleton<InputManager>
 						Debug.LogWarning("SteamInput handle for ID " + id + " was not found.");
 					}
 				}
+			}
+			if (reInput == null)
+			{
+				return false;
 			}
 			if (onDown)
 			{
