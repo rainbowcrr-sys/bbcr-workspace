@@ -1,25 +1,13 @@
-# Unity 2020 许可证与 CI 三步
+# CI 设置（现行）
 
-Linux runner 里跑 Unity 2020 需要 Personal 许可证文件 `.ulf`，存在仓库 secret `UNITY_LICENSE` 里。没有它 `-batchmode` 会直接退出。
+Unity Personal 已不支持手动 `.alf -> .ulf` 离线激活，只能 Named User Licensing 在线登录。完整说明见 **`LICENSE-AUTO.md`**。
 
-## 第一步（已配置，无需本地装 Unity）
+最小流程：
 
-本仓 Actions → **Unity 2020 CI** → Run workflow → task 选 `activation`。
-workflow 自动探测镜像 tag，**已确认为 `unityci/editor:ubuntu-2020.3.38f1-base-1`**（见 `ci-logs/image-tag.txt`），用 `-createManualActivationFile` 生成 `Unity_v2020.3.38f1.alf`，提交到 `activation/`，日志写进 `ci-logs/activation.log`，并上传为 artifact `Unity_Activation_File`。
+1. 发我 Unity ID 邮箱 + 密码（2FA 开着就临时关一次，或给 TOTP secret）。
+2. 我写进本仓 Secrets：`UNITY_EMAIL` / `UNITY_PASSWORD`。
+3. 我 dispatch `Unity 2020 CI` → `task=nul`，容器在线激活后直接导入工程、编译 646 个脚本，日志回传 `ci-logs/import.log`。
 
-## 第二步（需要你操作一次）
+不需要下载 Unity Hub、不需要下载或粘贴 `.ulf`、不需要开网页。
 
-1. 从仓库 `activation/` 下载 `.alf`（或 Actions 的 artifact `Unity_Activation_File`）。
-2. 打开 https://license.unity3d.com/manual ，上传 `.alf`，选 Unity Personal，下载生成的 `Unity_v2020.x.ulf`。
-3. 把 `.ulf` 的**全文文本**发给我，我写进本仓 Settings → Secrets and variables → Actions → `UNITY_LICENSE`。不需要本地装 Unity，也不需要 Unity 账号密码。
-
-## 第三步（我来跑）
-
-Actions → **Unity 2020 CI** → Run workflow → task 选 `import`。
-workflow 拉同版本 Unity 容器，挂载许可证，执行 `-batchmode -nographics -quit -projectPath /project`。Unity 重建 Library、导入全部 7750 个资源、编译 646 个脚本。日志上传为 artifact `Unity_Import_Log`。编译报错我在这个仓库里改，不动归档仓。
-
-## 备注
-
-- 导入生成的 `Library/` / `Temp/` / `Logs/` 已被 `.gitignore` 排除。
-- 工程自带 TMP Essential Resources 与 23 个第三方 dll，CI 里不需要联网拉 UPM 包。
-- `.alf` 不是许可证，可以公开；`.ulf` 才是许可证，**不要**提交进仓库，只能存 Secret。
+`activation/Unity_v2020.3.38f1.alf` 与 `ci-logs/license/` 是探测留档，不再作为主流程。
