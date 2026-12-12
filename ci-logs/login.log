@@ -1,9 +1,13 @@
 
 [notice] A new release of pip is available: 24.3.1 -> 26.3.1
 [notice] To update, run: python -m pip install --upgrade pip
-[02:22:05] 登录：填邮箱
-[02:22:05] !! 找不到邮箱框 https://login.unity.com/en/sign-up
+[02:23:33] 重发模式起始 URL: https://login.unity.com/en/sign-in
+[02:23:33] 登录：填邮箱
+[02:23:35] 登录：填密码
+[02:23:38] 安全校验: Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Settings Do Not Sell or Share My Personal Information Engl
+[02:23:38] 重发命中: a:has-text('Resend authentication code')
 license-out/:
-total 96K
--rw-r--r-- 1 root root 47K Dec 12 02:22 01-start.png
--rw-r--r-- 1 root root 47K Dec 12 02:22 err-no-email.png
+total 140K
+-rw-r--r-- 1 root root 42K Dec 12 02:23 01-start.png
+-rw-r--r-- 1 root root 47K Dec 12 02:23 02-after-password.png
+-rw-r--r-- 1 root root 46K Dec 12 02:23 03-resend.png
