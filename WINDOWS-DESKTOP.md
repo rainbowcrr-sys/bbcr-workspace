@@ -76,3 +76,44 @@ https://windows-actions.rainbowcrrsys.de5.net/vnc.html?autoconnect=1&resize=scal
 
 精简页：
 https://windows-actions.rainbowcrrsys.de5.net/vnc_lite.html?path=websockify&autoconnect=1&resize=scale&v=2
+
+## 简体中文（每台 VM 自动执行）
+
+`scripts/win-chinese.ps1` 在工作流里作为独立 step，**首台和每台 3h45m 接力机都跑**：
+安装 zh-CN 语言包/功能（`Install-Language`，失败自动退到 `Add-WindowsCapability`）→
+`Set-WinUserLanguageList / Set-Culture / Set-WinSystemLocale / Set-WinUILanguageOverride /
+Set-WinHomeLocation` 全部 zh-CN → `Copy-UserInternationalSettingsToSystem` + 写
+`HKU\.DEFAULT\Control Panel\International` + 系统 MUI 首选语言（覆盖欢迎屏和新用户）→
+重启 explorer 刷新当前桌面。自检结果写 `ci-logs/chinese-setup.txt`。
+
+**限制（如实说）**：部分系统内置组件/欢迎屏要重启才 100% 切中文，GitHub 托管 runner
+不能重启；但桌面、资源管理器、Unity、新开的应用都是简体中文，且每台新 VM 开机都重跑一遍。
+所以**不要再在系统设置里手动改语言**——Windows 会要求注销，那就是上次断连的原因。
+
+## 自动登录与看门狗
+
+`scripts/win-autologon.ps1`：配置 Winlogon `AutoAdminLogon=1`（含默认账户/密码）、
+关锁屏。以后万一又注销，系统自动回到桌面，VNC 不会停在登录屏。
+`scripts/win-watchdog.ps1`：每 30 秒检查 5900 监听和 explorer，掉了自动重启 VNC 服务。
+
+## 文件持久化：原理 + 之前的故障
+
+**原理**：每台 VM 跑 `scripts/win-snapshot.ps1`，每 5 分钟把
+`Assets / ProjectSettings / Packages / ci-logs` 提交并 push 到本仓 main 分支（
+`[skip ci]` 防触发其它工作流）；3h45m 时 `win-handoff.ps1` 做最终提交，再
+`gh workflow run ... -f role=shadow` 拉起下一台。新 VM 用 `actions/checkout` 拿到
+仓库最新快照，复用同一个 Tunnel Token / DNS / 域名，于是接着开发。每台都再拉下一台，
+形成无限链。
+
+**之前没跑通（必须承认）**：查过最近 30 条提交，`auto snapshot` 数量 **0**，
+`ci-logs/vnc-setup.txt` 等也没回传。两个原因：
+1. 快照脚本没配 `git config user.name/user.email`，`git commit` 直接报
+   Author identity unknown 失败，错误还被 `2>$null` 吞了；
+2. `.gitignore` 只放行 `!ci-logs/*.log`，`.txt` 诊断日志被忽略。
+本版修法：快照脚本显式配置身份、写 `ci-logs/snapshot.log`、用 `git add -A -f`、
+启动即刻先提交一次证明链路通、并发时 `git pull --rebase` 再 push；
+`.gitignore` 改成 `!ci-logs/*`。
+
+**边界**：`Library/`（导入缓存，太大）和 `UserSettings/`（编辑器个人偏好）按 Unity
+惯例不进版本库；新 VM 首次打开工程会重建 Library，慢几分钟。
+Unity 里没 Ctrl+S 的内容不进 git。**切机前保存**。新旧机重叠时可能有 3–8 分钟中断。
