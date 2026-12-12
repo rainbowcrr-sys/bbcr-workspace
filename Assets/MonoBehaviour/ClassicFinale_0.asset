@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6468d63277c8867f94d52f4592a60251, type: 3}
-  m_Name: ClassicFinale
-  m_EditorClassIdentifier:
-  manager: {fileID: 114243736805655561, guid: 12ba49b4cecab5240a548490609c5ef3, type: 2}
+  m_Name: ClassicFinale_0
+  m_EditorClassIdentifier: 
+  manager: {fileID: 114243736805655561, guid: 12ba49b4cecab5240a548490609c5ef3, type: 3}
   levelObject: {fileID: 0}
   levelAsset: {fileID: 11400000, guid: b49f9d13ce11b2442a0003c32a892ea0, type: 2}
   extraAsset: {fileID: 0}

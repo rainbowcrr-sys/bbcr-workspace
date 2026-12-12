@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6468d63277c8867f94d52f4592a60251, type: 3}
-  m_Name: ClassicMusicRoom
-  m_EditorClassIdentifier:
-  manager: {fileID: 114703437598541787, guid: 8de4aa2672d98f640be628a06b3dfa1f, type: 2}
+  m_Name: ClassicMusicRoom_0
+  m_EditorClassIdentifier: 
+  manager: {fileID: 114703437598541787, guid: 8de4aa2672d98f640be628a06b3dfa1f, type: 3}
   levelObject: {fileID: 0}
   levelAsset: {fileID: 11400000, guid: c0a59b15e470c8c4a9386cee69548882, type: 2}
   extraAsset: {fileID: 0}

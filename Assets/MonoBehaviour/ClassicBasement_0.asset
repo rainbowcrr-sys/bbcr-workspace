@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6468d63277c8867f94d52f4592a60251, type: 3}
-  m_Name: ClassicBasement
-  m_EditorClassIdentifier:
-  manager: {fileID: 114985305603660343, guid: 2c6e4a089480a6142a95e5f66ea5f607, type: 2}
+  m_Name: ClassicBasement_0
+  m_EditorClassIdentifier: 
+  manager: {fileID: 114985305603660343, guid: 2c6e4a089480a6142a95e5f66ea5f607, type: 3}
   levelObject: {fileID: 0}
   levelAsset: {fileID: 11400000, guid: 4c67cecb76d51a04285a34e05a3548f7, type: 2}
   extraAsset: {fileID: 0}

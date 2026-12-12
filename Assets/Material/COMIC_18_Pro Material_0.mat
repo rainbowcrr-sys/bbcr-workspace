@@ -7,9 +7,9 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: COMIC_18_Pro Material
+  m_Name: COMIC_18_Pro Material_0
   m_Shader: {fileID: 4800000, guid: 3f2d23e103a471a48a8db114487d021e, type: 3}
-  m_ShaderKeywords:
+  m_ShaderKeywords: 
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -19,37 +19,37 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-      _MainTex:
+    - _MainTex:
         m_Texture: {fileID: 2800000, guid: 3ad701f21c463c14eb0844b3b1af5ac2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      unity_Lightmaps:
+    - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      unity_LightmapsInd:
+    - unity_LightmapsInd:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      unity_ShadowMasks:
+    - unity_ShadowMasks:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-      Vector1_5106fc50c6d64990a4d3490a26fae366: 1
-      Vector1_650c0b6160364b5797b55c7d87aaf469: 0.003
-      _ColorMask: 15
-      _MaskSoftnessX: 0
-      _MaskSoftnessY: 0
-      _MaxIntensity: 0.003
-      _Stencil: 0
-      _StencilComp: 8
-      _StencilOp: 0
-      _StencilReadMask: 255
-      _StencilWriteMask: 255
-      _VertexOffsetX: 0
-      _VertexOffsetY: 0
+    - Vector1_5106fc50c6d64990a4d3490a26fae366: 1
+    - Vector1_650c0b6160364b5797b55c7d87aaf469: 0.003
+    - _ColorMask: 15
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _MaxIntensity: 0.003
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
     m_Colors:
-      _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
-      _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

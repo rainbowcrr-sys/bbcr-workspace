@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e3add3ca74f2ed53ea60d41744f548f, type: 3}
-  m_Name: NoSquee
-  m_EditorClassIdentifier:
-  item: {fileID: 114724804207875695, guid: 55971cadf47f29848bfaf30d91995b97, type: 2}
+  m_Name: NoSquee_0
+  m_EditorClassIdentifier: 
+  item: {fileID: 114724804207875695, guid: 55971cadf47f29848bfaf30d91995b97, type: 3}
   itemType: 8
   itemSpriteSmall: {fileID: 21300000, guid: f8135faf2854d0048b6e6a330ae75c36, type: 2}
   itemSpriteLarge: {fileID: 21300000, guid: 4d96f2c949116f44a805f58c11b24ab6, type: 2}
