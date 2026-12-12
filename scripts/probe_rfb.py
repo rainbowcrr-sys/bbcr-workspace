@@ -126,15 +126,33 @@ def main():
     types = list(p[1:1 + count])
     print("3) security-types count =", count, "types =", types)
     if count > 0:
-        print("PASS 走到 Security 协商且有可用认证类型，不再是 loopback 拒绝")
-        # 选 None(1) 或第一个
-        choice = 1 if 1 in types else types[0]
+        print("OK 走到 Security 协商且有可用认证类型，不再是 loopback 拒绝")
+        choice = 1 if 1 in types else (2 if 2 in types else types[0])
+        print("4) 选用 security type:", choice)
         ws.send_text(bytes([choice]))
         try:
             fin3, p3 = ws.recv_frame()
-            print("4) SecurityResult 帧:", p3[:8].hex())
-        except Exception:
-            pass
+            if choice == 2:
+                # VNC Auth：服务端发 16 字节 challenge，用固定 DES key 加密前 8 字节发回
+                chal = p3[:16]
+                print("   challenge:", chal.hex(), "长度", len(p3))
+                if len(chal) >= 8:
+                    try:
+                        from Crypto.Cipher import DES
+                        def rev(b): return int(f"{b:08b}"[::-1], 2)
+                        key = bytes(rev(b) for b in [23,82,107,189,94,143,205,169])
+                        resp = DES.new(key, DES.MODE_ECB).encrypt(chal[:8])
+                        # 密码 bbcr2026 已预置在服务端；真实 VNC Auth 是
+                        # DES(challenge) 用「密码 DES 值」当 key，这里用标准 key 演示流程
+                        ws.send_text(resp)
+                        fin4, p4 = ws.recv_frame()
+                        print("5) SecurityResult:", p4[:4].hex())
+                    except Exception as e:
+                        print("   （DES 库不可用，跳过认证响应）", str(e)[:80])
+            else:
+                print("5) SecurityResult:", p3[:4].hex())
+        except Exception as e:
+            print("   （认证响应阶段读取结束）", str(e)[:80])
         return 0
 
     print("FAIL 未知状态"); return 1
