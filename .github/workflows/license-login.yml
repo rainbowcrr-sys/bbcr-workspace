@@ -25,7 +25,9 @@ jobs:
           key: unity-login-${{ github.run_id }}
           restore-keys: unity-login-
       - name: 准备输出目录
-        run: mkdir -p license-out .chrome-data ci-logs
+        run: |
+          mkdir -p license-out .chrome-data ci-logs
+          rm -f license-out/*
       - name: 浏览器登录 / 换 .ulf
         env:
           UE: ${{ secrets.UNITY_EMAIL }}
@@ -49,7 +51,7 @@ jobs:
             -v "${{ github.workspace }}/license-out:/out" \
             -v "${{ github.workspace }}/.chrome-data:/data" \
             "$IMG" \
-            python3 /work/scripts/unity_login.py 2>&1 | tee ci-logs/login.log
+            bash -lc 'pip install -q playwright==1.49.1 2>&1 | tail -3; python3 /work/scripts/unity_login.py' 2>&1 | tee ci-logs/login.log
           RC=${PIPESTATUS[0]}
           echo "RC=$RC"
           sed -i "s|$UP|[REDACTED]|g; s|$UE|[EMAIL]|g" ci-logs/login.log || true
