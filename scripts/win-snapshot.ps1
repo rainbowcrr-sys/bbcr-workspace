@@ -22,7 +22,7 @@ function Do-Snapshot {
   if (-not $dirty) { W "无变更，跳过提交"; return }
   git commit -m "auto snapshot $(Get-Date -Format o) [skip ci]" 2>&1 | ForEach-Object { W "commit: $_" }
   # 多机并发接力时先 rebase，降低 non-fast-forward 概率
-  git -c rebase.autoStash=true pull --rebase origin main 2>&1 | ForEach-Object { W "pull: $_" }
+  git pull --rebase origin main 2>&1 | ForEach-Object { W "pull: $_" }
   git push origin HEAD:main 2>&1 | ForEach-Object { W "push: $_" }
 }
 
