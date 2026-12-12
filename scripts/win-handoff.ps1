@@ -7,6 +7,6 @@ git config user.name  "bbcr-vm"
 git config pull.rebase true
 git add -A -f -- Assets ProjectSettings Packages ci-logs 2>$null
 git commit -m 'final handoff snapshot [skip ci]' 2>$null
-git pull --rebase origin main 2>$null
+git -c rebase.autoStash=true pull --rebase origin main 2>$null
 git push origin HEAD:main 2>$null
 gh workflow run windows-unity-desktop.yml --repo rainbowcrr-sys/bbcr-workspace -f role=shadow
