@@ -1,0 +1,99 @@
+name: Unity 登录取许可证
+# Unity 账号的安全校验是「短信发 6 位码到手机」，不是 TOTP、不需要开网页。
+# mode=resend: 让 CI 点一次重发，给你手机发新短信（不用翻旧短信）
+# mode=activate: 用 UNITY_LOGIN_CODE 自动填码 -> 拿 .ulf -> 写进 Secret -> Unity 导入编译
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "resend=重发短信；activate=填码并全自动完成"
+        required: true
+        default: resend
+        type: choice
+        options: [resend, activate]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .chrome-data
+          key: unity-login-${{ github.run_id }}
+          restore-keys: unity-login-
+      - name: 准备输出目录
+        run: mkdir -p license-out .chrome-data ci-logs
+      - name: 浏览器登录 / 换 .ulf
+        env:
+          UE: ${{ secrets.UNITY_EMAIL }}
+          UP: ${{ secrets.UNITY_PASSWORD }}
+          CODE: ${{ secrets.UNITY_LOGIN_CODE }}
+          TOTP: ${{ secrets.UNITY_TOTP }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set +e
+          IMG="mcr.microsoft.com/playwright/python:v1.49.1-jammy"
+          docker pull "$IMG" 2>&1 | tail -3
+          ARGS="-e UNITY_EMAIL=$UE -e UNITY_PASSWORD=$UP -e UNITY_ALF=/work/activation/Unity_v2020.3.38f1.alf -e UNITY_OUTPUT=/out -e UNITY_DATA_DIR=/data"
+          if [ "$MODE" = "resend" ]; then ARGS="$ARGS -e UNITY_RESEND=1"; fi
+          if [ "$MODE" = "activate" ]; then
+            ARGS="$ARGS -e UNITY_LOGIN_CODE=$CODE"
+            if [ -n "$TOTP" ]; then ARGS="$ARGS -e UNITY_TOTP=$TOTP"; fi
+          fi
+          docker run --rm \
+            $ARGS \
+            -v "${{ github.workspace }}:/work" \
+            -v "${{ github.workspace }}/license-out:/out" \
+            -v "${{ github.workspace }}/.chrome-data:/data" \
+            "$IMG" \
+            python3 /work/scripts/unity_login.py 2>&1 | tee ci-logs/login.log
+          RC=${PIPESTATUS[0]}
+          echo "RC=$RC"
+          sed -i "s|$UP|[REDACTED]|g; s|$UE|[EMAIL]|g" ci-logs/login.log || true
+          [ -n "$CODE" ] && sed -i "s|$CODE|[CODE]|g" ci-logs/login.log || true
+          ls -lhR license-out/ | tee -a ci-logs/login.log
+          echo "LOGIN_RC=$RC" >> "$GITHUB_ENV"
+          if [ "$MODE" = "activate" ] && [ -f license-out/unity.ulf ]; then echo "GOT_ULF=1" >> "$GITHUB_ENV"; fi
+      - name: 写入 UNITY_LICENSE Secret
+        if: env.GOT_ULF == '1'
+        env:
+          PP: ${{ secrets.PUSH_PAT }}
+        run: |
+          echo "$PP" | gh auth login --with-token
+          gh secret set UNITY_LICENSE --repo rainbowcrr-sys/bbcr-workspace < license-out/unity.ulf
+          echo "UNITY_LICENSE 已写入（.ulf 不进仓库）"
+      - name: Unity 2020.3.38f1 导入并编译
+        if: env.GOT_ULF == '1'
+        run: |
+          set +e
+          TAG=""
+          for T in ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2; do
+            docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1 && { TAG=$T; break; }
+          done
+          [ -z "$TAG" ] && { echo "镜像未找到"; exit 1; }
+          cp license-out/unity.ulf /tmp/Unity_lic.ulf
+          docker run --rm \
+            -v "${{ github.workspace }}:/project" \
+            -v /tmp/Unity_lic.ulf:/root/.local/share/unity3d/Unity/Unity_lic.ulf:ro \
+            "unityci/editor:$TAG" \
+            bash -lc 'unity-editor -batchmode -nographics -quit -projectPath /project -logFile /dev/stdout' \
+            2>&1 | tee ci-logs/import.log
+          echo "== 编译错误摘要 ==" | tee -a ci-logs/import.log
+          grep -iE "error CS|Compilation failed|Aborting batchmode" ci-logs/import.log | head -40 | tee -a ci-logs/import.log || true
+      - name: 回传日志（.ulf 不入库）
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/ || true
+          git add license-out/*.png license-out/error.html 2>/dev/null || true
+          git commit -m "Unity 登录诊断 [skip ci]" || true
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Unity_Login_Logs
+          path: ci-logs/
