@@ -340,21 +340,21 @@ public class InputManager : Singleton<InputManager>
 				}
 			}
 		}
+		Player player = GetReInput();
+		if (player == null)
+		{
+			return string.Empty;
+		}
 		ControllerType[] array = typeOrder;
 		foreach (ControllerType controllerType in array)
 		{
-			foreach (ActionElementMap item in GetReInput()?.controllers.maps.ButtonMapsWithAction(id, skipDisabledMaps: true))
+			foreach (ActionElementMap item in player.controllers.maps.ButtonMapsWithAction(id, skipDisabledMaps: true))
 			{
 				if (item.controllerMap.controllerType == controllerType)
 				{
 					return item.elementIdentifierName;
 				}
 			}
-		}
-		Player player = GetReInput();
-		if (player == null)
-		{
-			return string.Empty;
 		}
 		return player.controllers.maps.GetFirstElementMapWithAction(id, skipDisabledMaps: true).elementIdentifierName;
 	}
