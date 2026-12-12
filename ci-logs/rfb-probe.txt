@@ -1,4 +1,8 @@
 WS 握手: HTTP/1.1 101 Switching Protocols
-首个 WS 帧: 'RFB 003.008'
-PASS 全链路 VNC 握手成功（RFB banner 已到达）
+1) banner: 'RFB 003.008'
+2) 已回送客户端 banner: 003.008
+3) security 帧长度: 3 首字节: 02
+3) security-types count = 2 types = [2, 16]
+PASS 走到 Security 协商且有可用认证类型，不再是 loopback 拒绝
+4) SecurityResult 帧: adadc54f7a67213e
 RC=0
