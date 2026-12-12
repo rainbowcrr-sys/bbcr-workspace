@@ -1,8 +1,34 @@
-$ErrorActionPreference = 'SilentlyContinue'
-Set-Location $env:GITHUB_WORKSPACE
+$ErrorActionPreference = 'Continue'
+# 持久化核心：把 Unity 工程改动 + 诊断日志推回仓库，接力机 checkout 即恢复。
+# 上一版 0 提交的原因：没配 git user.name/email，git commit 直接失败且错误被吞。
+$root = $env:GITHUB_WORKSPACE
+Set-Location $root
+$log = "$root\ci-logs\snapshot.log"
+function W($s) {
+  $line = "$(Get-Date -Format o) $s"
+  $line | Tee-Object -FilePath $log -Append
+  Write-Host $line
+}
+
+git config user.email "bbcr-vm@users.noreply.github.com"
+git config user.name  "bbcr-vm"
+git config pull.rebase true
+W "snapshot 启动 workspace=$root"
+
+function Do-Snapshot {
+  # -f 覆盖 .gitignore 对 ci-logs 的忽略，保证诊断日志能回传
+  git add -A -f -- Assets ProjectSettings Packages ci-logs 2>&1 | ForEach-Object { W "add: $_" }
+  $dirty = git status --porcelain
+  if (-not $dirty) { W "无变更，跳过提交"; return }
+  git commit -m "auto snapshot $(Get-Date -Format o) [skip ci]" 2>&1 | ForEach-Object { W "commit: $_" }
+  # 多机并发接力时先 rebase，降低 non-fast-forward 概率
+  git pull --rebase origin main 2>&1 | ForEach-Object { W "pull: $_" }
+  git push origin HEAD:main 2>&1 | ForEach-Object { W "push: $_" }
+}
+
+# 立刻做一次，证明链路是通的（也把中文/自动登录的日志带回去）
+Do-Snapshot
 while ($true) {
   Start-Sleep -Seconds 300
-  git add Assets ProjectSettings Packages UserSettings ci-logs 2>$null
-  git commit -m "auto snapshot $(Get-Date -Format o) [skip ci]" 2>$null
-  git push 2>$null
+  Do-Snapshot
 }
