@@ -2,3 +2,22 @@
 2026-12-12T08:57:36.7170277+00:00 尝试 Install-Language zh-CN
 2026-12-12T09:05:02.5587105+00:00 ===== 后台安装简体中文语言包 =====
 2026-12-12T09:05:02.8227488+00:00 尝试 Install-Language zh-CN
+2026-12-12T09:35:46.3038198+00:00   Microsoft.LanguagePackManagement.Powershell.Commands.InstalledLanguage
+2026-12-12T09:35:46.3065350+00:00 Install-Language 返回
+2026-12-12T09:35:46.3076960+00:00 安装 Language.Basic~~~zh-CN~0.0.1.0
+2026-12-12T09:35:50.1969168+00:00   Microsoft.Dism.Commands.ImageObject
+2026-12-12T09:35:50.1980855+00:00 Language.Basic~~~zh-CN~0.0.1.0 完成
+2026-12-12T09:35:50.1988507+00:00 安装 Language.OCR~~~zh-CN~0.0.1.0
+2026-12-12T09:35:53.7723274+00:00   Microsoft.Dism.Commands.ImageObject
+2026-12-12T09:35:53.7735897+00:00 Language.OCR~~~zh-CN~0.0.1.0 完成
+2026-12-12T09:35:53.7743625+00:00 安装 Language.Handwriting~~~zh-CN~0.0.1.0
+2026-12-12T09:35:57.2675201+00:00   Microsoft.Dism.Commands.ImageObject
+2026-12-12T09:35:57.2684438+00:00 Language.Handwriting~~~zh-CN~0.0.1.0 完成
+2026-12-12T09:35:57.2690145+00:00 安装 Language.TextToSpeech~~~zh-CN~0.0.1.0
+2026-12-12T09:36:02.2908247+00:00   Microsoft.Dism.Commands.ImageObject
+2026-12-12T09:36:02.2920224+00:00 Language.TextToSpeech~~~zh-CN~0.0.1.0 完成
+2026-12-12T09:36:02.2928137+00:00 安装 Language.Speech~~~zh-CN~0.0.1.0
+2026-12-12T09:36:08.4271293+00:00   Microsoft.Dism.Commands.ImageObject
+2026-12-12T09:36:08.4283949+00:00 Language.Speech~~~zh-CN~0.0.1.0 完成
+2026-12-12T09:36:13.0795630+00:00 已装 zh-CN 能力 = Language.Basic~~~zh-CN~0.0.1.0,Language.Handwriting~~~zh-CN~0.0.1.0,Language.OCR~~~zh-CN~0.0.1.0,Language.Speech~~~zh-CN~0.0.1.0,Language.TextToSpeech~~~zh-CN~0.0.1.0
+2026-12-12T09:36:13.0803270+00:00 ===== 后台语言包安装结束 =====
