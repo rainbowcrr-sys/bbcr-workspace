@@ -1,8 +1,21 @@
-Traceback (most recent call last):
-  File "/work/scripts/unity_login.py", line 6, in <module>
-    from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
-ModuleNotFoundError: No module named 'playwright'
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+[02:19:02] 打开手动激活页
+[02:19:04] 会话复用，跳过登录
+[02:19:04] 上传 .alf
+[02:19:08] 选 Personal
+[02:19:08] Personal 命中: None
+[02:19:08] 页面选项: []
+[02:19:11] 下载 .ulf
+[02:19:41] !! 下载失败 Timeout 30000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+==================================================
 license-out/:
-total 376K
--rw-r--r-- 1 runner runner 334K Dec 12 02:17 error.html
--rw-r--r-- 1 runner runner  39K Dec 12 02:17 error.png
+total 532K
+-rw-r--r-- 1 root root  37K Dec 12 02:19 01-start.png
+-rw-r--r-- 1 root root  61K Dec 12 02:19 04-after-upload.png
+-rw-r--r-- 1 root root  42K Dec 12 02:19 05-after-license-type.png
+-rw-r--r-- 1 root root  42K Dec 12 02:19 err-download.png
+-rw-r--r-- 1 root root 337K Dec 12 02:19 error.html
