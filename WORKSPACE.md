@@ -8,6 +8,6 @@
 
 ## CI 机制
 
-GitHub Actions 不会把 Unity 编辑器二进制塞进仓库（几 GB，超 GitHub 单文件 100MB 限制）。做法是 runner 拉 `unityci/editor:ubuntu-2020.3.38f1-base-1` 容器镜像，以 `-batchmode -nographics -quit -projectPath` 打开工程，完成资源导入与脚本编译。仓库里存的是工程 + workflow + 配置。
+GitHub Actions 不会把 Unity 编辑器二进制塞进仓库（几 GB，超 GitHub 单文件 100MB 限制）。做法是 runner 拉 `unityci/editor:ubuntu-2020.3.38f1-*` 容器镜像，以 `-batchmode -nographics -quit -projectPath` 打开工程，完成资源导入与脚本编译。仓库里存的是工程 + workflow + 配置。镜像 tag 由 workflow 自动探测，实际值写在 `ci-logs/image-tag.txt`。
 
 详见 `CI-SETUP.md`。
