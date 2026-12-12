@@ -5,7 +5,7 @@ Linux runner 里跑 Unity 2020 需要 Personal 许可证文件 `.ulf`，存在�
 ## 第一步（已配置，无需本地装 Unity）
 
 本仓 Actions → **Unity 2020 CI** → Run workflow → task 选 `activation`。
-workflow 自动探测 `unityci/editor:ubuntu-2020.3.38f1-*` 镜像 tag，用 `-createManualActivationFile` 生成 `Unity_v2020.3.38f1.alf`，提交到 `activation/`，日志写进 `ci-logs/activation.log`，并上传为 artifact `Unity_Activation_File`。
+workflow 自动探测镜像 tag，**已确认为 `unityci/editor:ubuntu-2020.3.38f1-base-1`**（见 `ci-logs/image-tag.txt`），用 `-createManualActivationFile` 生成 `Unity_v2020.3.38f1.alf`，提交到 `activation/`，日志写进 `ci-logs/activation.log`，并上传为 artifact `Unity_Activation_File`。
 
 ## 第二步（需要你操作一次）
 
