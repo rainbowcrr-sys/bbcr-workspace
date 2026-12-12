@@ -1,0 +1,4 @@
+WS 握手: HTTP/1.1 101 Switching Protocols
+首个 WS 帧: 'RFB 003.008'
+PASS 全链路 VNC 握手成功（RFB banner 已到达）
+RC=0
