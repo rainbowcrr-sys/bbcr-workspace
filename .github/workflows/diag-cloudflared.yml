@@ -40,7 +40,7 @@ jobs:
 
             W "===== 起隧道 25 秒，抓输出 ====="
             $out = "C:\run-cf-out.txt"; $err = "C:\run-cf-err.txt"
-            $p = Start-Process $exe -ArgumentList 'tunnel','run','--token',$env:TUNNEL_TOKEN,'--no-autoupdate' `
+            $p = Start-Process $exe -ArgumentList 'tunnel','run','--token',$env:TUNNEL_TOKEN' `
                    -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -WindowStyle Hidden
             Start-Sleep -Seconds 25
             W ("进程退出=" + $p.HasExited)
