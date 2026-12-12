@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/work/scripts/unity_login.py", line 6, in <module>
+    from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+ModuleNotFoundError: No module named 'playwright'
+license-out/:
+total 376K
+-rw-r--r-- 1 runner runner 334K Dec 12 02:17 error.html
+-rw-r--r-- 1 runner runner  39K Dec 12 02:17 error.png
