@@ -91,6 +91,8 @@ jobs:
 
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-snapshot.ps1" -WindowStyle Hidden
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-watchdog.ps1" -WindowStyle Hidden
+          # 语言包下载放后台，不阻塞桌面；该 step 本来由 cloudflared 前台保持存活
+          Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-language-pack.ps1" -WindowStyle Hidden
           # 每台都在 3h45m 时拉起下一台，形成无限接力链
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-handoff.ps1" -WindowStyle Hidden
           Write-Host "ROLE=$env:ROLE"
