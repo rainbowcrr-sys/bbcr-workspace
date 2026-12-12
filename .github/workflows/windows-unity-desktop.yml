@@ -53,6 +53,15 @@ jobs:
           }
           Get-ChildItem "C:\Program Files\Unity\Hub\Editor" -ErrorAction SilentlyContinue | Select-Object Name
 
+      - name: 全系统简体中文 + 自动登录（每台 VM / 接力机都执行）
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $root = $env:GITHUB_WORKSPACE
+          New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
+          & "$root\scripts\win-chinese.ps1"
+          & "$root\scripts\win-autologon.ps1"
+
       - name: 起 VNC + noVNC + 快照 + 接力 + 隧道
         shell: pwsh
         run: |
@@ -81,6 +90,7 @@ jobs:
           Remove-Item Env:RFB_HOST,Env:RFB_PORT,Env:RFB_TLS -ErrorAction SilentlyContinue
 
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-snapshot.ps1" -WindowStyle Hidden
+          Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-watchdog.ps1" -WindowStyle Hidden
           # 每台都在 3h45m 时拉起下一台，形成无限接力链
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-handoff.ps1" -WindowStyle Hidden
           Write-Host "ROLE=$env:ROLE"
