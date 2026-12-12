@@ -9,6 +9,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: 准备
+        run: pip install -q pycryptodome
       - name: 真实 WebSocket + RFB 握手
         run: |
           set +e
