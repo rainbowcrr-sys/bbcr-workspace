@@ -1,0 +1,49 @@
+===== 子域直连（noVNC）=====
+http=530 size=17 time=0.133823
+error code: 1033
+
+===== 路径代理 =====
+http=530 size=7719 time=0.339654
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en-US">
+  
+===== DNS 解析 =====
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	windows-actions.rainbowcrrsys.de5.net
+Address: 172.67.133.168
+Name:	windows-actions.rainbowcrrsys.de5.net
+Address: 104.21.5.171
+Name:	windows-actions.rainbowcrrsys.de5.net
+Address: 2606:4700:3030::6815:5ab
+Name:	windows-actions.rainbowcrrsys.de5.net
+Address: 2606:4700:3034::ac43:85a8
+===== Tunnel connector =====
+tunnel success= True
+connectors= 0
+tunnel errors= []
+dns records:
+dns errors= []
+worker routes:
+routes errors= []
+===== Worker 路由 =====
+tunnel success= True
+connectors= 0
+tunnel errors= []
+dns records:
+dns errors= []
+worker routes:
+   rainbowcrrsys.de5.net/* -> site-edge
+   rainbowcrrsys.de5.net/api/weekly.json -> community-weekly
+   terminal.rainbowcrrsys.de5.net/* -> panel-edge
+   framework.rainbowcrrsys.de5.net/* -> fw-site-edge
+   fwterminal.rainbowcrrsys.de5.net/* -> fw-panel-edge
+   openclawterminal.rainbowcrrsys.de5.net/* -> oc-panel-edge
+   rainbowcrrsys.de5.net/windows-actions/* -> bbcr-windows-actions-proxy
+routes errors= []
