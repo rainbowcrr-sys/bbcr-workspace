@@ -40,36 +40,14 @@ jobs:
           curl -s -m 30 -H "Authorization: Bearer $CF_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/accounts/$ACC/cfd_tunnel/$TID/connections" \
             -o /tmp/conn.json
-          python3 -c "
-import json
-d=json.load(open('/tmp/conn.json'))
-print('success=',d.get('success'))
-r=d.get('result') or []
-print('connectors=',len(r) if isinstance(r,list) else r)
-if isinstance(r,list):
-    for c in r[:5]:print('  ',c.get('id'),c.get('is_pending_reconnect'),c.get('origin_ip'),c.get('colo_name'))
-print('errors=',[e.get('message') for e in d.get('errors',[])])
-" | tee -a ci-logs/entry-probe.txt
-
-          log "===== DNS 记录 ====="
-          curl -s -m 30 -H "Authorization: Bearer $CF_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/zones/a982eb1e2711eac5e01dbad248abaf9e/dns_records?name=windows-actions.rainbowcrrsys.de5.net" \
-            -o /tmp/dns.json
-          python3 -c "
-import json
-d=json.load(open('/tmp/dns.json'))
-for r in d.get('result',[]):print(' ',r['type'],r['name'],r['content'],'proxied=',r.get('proxied'))
-" | tee -a ci-logs/entry-probe.txt
+          python3 scripts/cf_report.py | tee -a ci-logs/entry-probe.txt
 
           log "===== Worker 路由 ====="
           curl -s -m 30 -H "Authorization: Bearer $CF_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/zones/a982eb1e2711eac5e01dbad248abaf9e/workers/routes" \
             -o /tmp/routes.json
-          python3 -c "
-import json
-d=json.load(open('/tmp/routes.json'))
-for r in d.get('result',[]):print(' ',r.get('pattern'),'->',r.get('script'))
-" | tee -a ci-logs/entry-probe.txt
+          python3 scripts/cf_report.py | tee -a ci-logs/entry-probe.txt
+
       - name: 回传
         if: always()
         run: |
