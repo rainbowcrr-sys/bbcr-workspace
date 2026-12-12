@@ -1,0 +1,113 @@
+name: Windows Unity 2020 图形桌面（4h + 影子接力）
+# GitHub-hosted Windows runner 无公网入站，靠 cloudflared 出站隧道暴露 noVNC。
+# 工作区改动每 5 分钟提交回本仓；3h45m 时拉起影子机并做最终提交；
+# 新旧 runner 复用同一 Tunnel Token（多 connector 高可用），域名/DNS 不变，用户接着开发。
+on:
+  workflow_dispatch:
+    inputs:
+      role:
+        description: "primary=首台；shadow=预热接力机"
+        required: true
+        default: primary
+        type: choice
+        options: [primary, shadow]
+permissions:
+  contents: write
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ secrets.PUSH_PAT }}
+      TUNNEL_TOKEN: ${{ secrets.TUNNEL_TOKEN }}
+      ROLE: ${{ inputs.role }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 装运行时（VNC / noVNC / cloudflared / Unity Hub）
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Host "===== Chocolatey 安装 ====="
+          choco install -y --no-progress tightvnc python3 git cloudflared 2>&1 | Select-Object -Last 20
+          Write-Host "===== Unity Hub ====="
+          choco install -y --no-progress unity-hub 2>&1 | Select-Object -Last 20
+          Write-Host "===== noVNC + websockify ====="
+          git clone --depth 1 https://github.com/novnc/noVNC.git C:\novnc 2>&1 | Select-Object -Last 5
+          python -m pip install -q websockify 2>&1 | Select-Object -Last 5
+          Write-Host "===== 版本确认 ====="
+          python --version
+          cloudflared --version
+          Get-ChildItem "C:\Program Files\Unity Hub" -ErrorAction SilentlyContinue | Select-Object -First 5 Name
+
+      - name: 装 Unity 2020.3.38f1 编辑器
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $hub = "C:\Program Files\Unity Hub\Unity Hub.exe"
+          if (Test-Path $hub) {
+            Write-Host "Hub CLI headless install 2020.3.38f1 ..."
+            & $hub -- --headless install --version 2020.3.38f1 2>&1 | Select-Object -Last 30
+          } else {
+            Write-Host "!! 未找到 Unity Hub，桌面里可手动安装"
+          }
+          Write-Host "===== 已装编辑器 ====="
+          Get-ChildItem "C:\Program Files\Unity\Hub\Editor" -ErrorAction SilentlyContinue | Select-Object Name
+
+      - name: 起 VNC + noVNC + 隧道
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force C:\run | Out-Null
+
+          # TightVNC：仅 loopback + 关认证（公网入口只有 cloudflared/6080）
+          New-Item -Path "HKLM:\SOFTWARE\TightVNC\Server" -Force | Out-Null
+          Set-ItemProperty "HKLM:\SOFTWARE\TightVNC\Server" -Name "UseVncAuthentication" -Value 0 -Type DWord
+          Set-ItemProperty "HKLM:\SOFTWARE\TightVNC\Server" -Name "LoopbackOnly" -Value 1 -Type DWord
+          $tvn = "C:\Program Files\TightVNC\tvnserver.exe"
+          if (Test-Path $tvn) { Start-Process $tvn -ArgumentList "-start" -WindowStyle Hidden }
+          Start-Sleep 5
+
+          # noVNC：websockify 6080 -> 本地 5900，网页根指向 noVNC
+          $ws = @"
+          Start-Process python -ArgumentList '-m','websockify','6080','localhost:5900','--web','C:\novnc' -WindowStyle Hidden
+          "@
+          Set-Content C:\run\start-novnc.ps1 $ws
+          Start-Process pwsh -ArgumentList '-NoProfile','-File','C:\run\start-novnc.ps1' -WindowStyle Hidden
+          Start-Sleep 6
+          Write-Host "===== 本地 6080 探测 ====="
+          try { (Invoke-WebRequest http://localhost:6080/vnc.html -UseBasicParsing -TimeoutSec 10).StatusCode } catch { Write-Host "6080 未就绪: $_" }
+
+          # 快照循环：每 5 分钟把 Unity 工程改动提交回仓库（不含 Library）
+          @'
+          $ErrorActionPreference='SilentlyContinue'
+          cd $env:GITHUB_WORKSPACE
+          while($true){
+            Start-Sleep 300
+            git add Assets ProjectSettings Packages UserSettings 2>$null
+            git commit -m "auto snapshot $(Get-Date -Format o) [skip ci]" 2>$null
+            git push 2>$null
+          }
+          '@ | Set-Content C:\run\snapshot.ps1
+          Start-Process pwsh -ArgumentList '-NoProfile','-File','C:\run\snapshot.ps1' -WindowStyle Hidden
+
+          # 接力定时器：3h45m 时拉起影子机 + 最终提交
+          @"
+          `$ErrorActionPreference='SilentlyContinue'
+          Start-Sleep 13500
+          cd `$env:GITHUB_WORKSPACE
+          git add Assets ProjectSettings Packages UserSettings 2>`$null
+          git commit -m 'final handoff snapshot [skip ci]'
+          git push
+          gh workflow run windows-unity-desktop.yml --repo rainbowcrr-sys/bbcr-workspace -f role=shadow
+          "@ | Set-Content C:\run\handoff.ps1
+          if ($env:ROLE -eq 'primary') {
+            Start-Process pwsh -ArgumentList '-NoProfile','-File','C:\run\handoff.ps1' -WindowStyle Hidden
+          }
+          Write-Host "ROLE=$env:ROLE"
+
+          # 前台跑隧道，保持 job 存活；多 connector 同 token 由 CF 自动负载
+          Write-Host "===== cloudflared tunnel run ====="
+          cloudflared tunnel run --token $env:TUNNEL_TOKEN --no-autoupdate 2>&1
