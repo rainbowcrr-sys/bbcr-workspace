@@ -60,30 +60,7 @@ jobs:
               echo "无 csc，跳过" | tee /project/ci-logs/compile-csc.log
             fi
             echo "===== 静态校验（GUID / meta / 引用）====="
-            python3 - <<"PY2" | tee /project/ci-logs/static.log
-import os,re,json
-root="/project"
-metas={}
-for r,d,fs in os.walk(root):
-    if ".git" in r: continue
-    for f in fs:
-        if f.endswith(".meta"):
-            t=open(os.path.join(r,f),encoding="utf-8",errors="ignore").read(300)
-            m=re.search(r"^guid: ([0-9a-fA-F]{32})",t,re.M)
-            if m: metas[m.group(1).lower()]=os.path.join(r,f)
-cs=[x for x in os.popen("find /project/Assets/Scripts -name \"*.cs\"").read().splitlines()]
-csm=[x+".meta" for x in cs]
-print("cs",len(cs),"缺 meta",sum(1 for x in csm if not os.path.exists(x)))
-guidrefs=set(); missing=0
-for r,d,fs in os.walk("/project/Assets"):
-    for f in fs:
-        if not f.rsplit(".",1)[-1].lower() in ("unity","prefab","asset","mat","controller","anim","mixer"):continue
-        t=open(os.path.join(r,f),encoding="utf-8",errors="ignore").read()
-        for g in re.findall(r"guid: ([0-9a-fA-F]{32})",t):
-            guidrefs.add(g.lower())
-            if g.lower() not in metas: missing+=1
-print("guid 引用种类",len(guidrefs),"未命中实例",missing)
-PY2
+            python3 /project/scripts/static_check.py 2>&1 | tee /project/ci-logs/static.log
           ' 2>&1 | tee ci-logs/verify-raw.log
       - name: 汇总
         run: |
