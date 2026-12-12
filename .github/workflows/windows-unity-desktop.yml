@@ -61,16 +61,29 @@ jobs:
           New-Item -ItemType Directory -Force C:\run | Out-Null
           New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
 
-          New-Item -Path "HKLM:\SOFTWARE\TightVNC\Server" -Force | Out-Null
-          Set-ItemProperty "HKLM:\SOFTWARE\TightVNC\Server" -Name "UseVncAuthentication" -Value 0 -Type DWord
-          Set-ItemProperty "HKLM:\SOFTWARE\TightVNC\Server" -Name "LoopbackOnly" -Value 1 -Type DWord
+          # TightVNC 默认禁止 loopback 连接 -> noVNC 报
+          # "Sorry, loopback connections are not enabled"。必须显式允许。
+          $key = "HKLM:\SOFTWARE\TightVNC\Server"
+          New-Item -Path $key -Force | Out-Null
+          Set-ItemProperty $key -Name "UseVncAuthentication" -Value 0 -Type DWord
+          Set-ItemProperty $key -Name "AllowLoopback" -Value 1 -Type DWord
+          Set-ItemProperty $key -Name "AllowLoopbackConnections" -Value 1 -Type DWord
+          Set-ItemProperty $key -Name "AcceptRfbConnections" -Value 1 -Type DWord
+          Set-ItemProperty $key -Name "QueryAccept" -Value 0 -Type DWord
+          Set-ItemProperty $key -Name "LoopbackOnly" -Value 0 -Type DWord
           $tvn = "C:\Program Files\TightVNC\tvnserver.exe"
           if (Test-Path $tvn) { Start-Process $tvn -ArgumentList "-start" -WindowStyle Hidden }
           Start-Sleep -Seconds 5
 
+          # 手机 WebView 全屏兜底
+          & "$root\scripts\novnc-patch.ps1"
+
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-start-novnc.ps1" -WindowStyle Hidden
           Start-Sleep -Seconds 6
           try { $s=(Invoke-WebRequest http://localhost:6080/vnc.html -UseBasicParsing -TimeoutSec 10).StatusCode; "6080=$s" | Out-File "$root\ci-logs\startup.txt" -Append } catch { "6080=FAIL $_" | Out-File "$root\ci-logs\startup.txt" -Append; Write-Host "6080 未就绪: $_" }
+
+          # 真实 RFB 握手自检：确认不再是 loopback 被拒
+          python "$root\scripts\win-vnc-check.py" 2>&1 | Tee-Object -FilePath "$root\ci-logs\vnc-check.txt"
 
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-snapshot.ps1" -WindowStyle Hidden
           # 每台都在 3h45m 时拉起下一台，形成无限接力链
