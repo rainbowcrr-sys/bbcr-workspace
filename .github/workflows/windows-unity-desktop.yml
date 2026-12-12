@@ -67,6 +67,9 @@ jobs:
 
           # 手机 WebView 全屏兜底
           & "$root\scripts\novnc-patch.ps1"
+          # 新机器不保留 Unity Hub 登录态：直接把 Hub 开好停在登录页
+          $hub = "C:\Program Files\Unity Hub\Unity Hub.exe"
+          if (Test-Path $hub) { Start-Process $hub -WindowStyle Hidden; Write-Host "Unity Hub 已打开（登录页）" }
 
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-start-novnc.ps1" -WindowStyle Hidden
           Start-Sleep -Seconds 8
