@@ -76,13 +76,35 @@ jobs:
             2>&1 | tee -a ci-logs/import.log
           echo "== 编译错误摘要 ==" | tee -a ci-logs/import.log
           grep -iE "error CS|Compilation failed|License|Aborting batchmode" ci-logs/import.log | head -40 | tee -a ci-logs/import.log || true
-      - name: 回传日志
+      - name: 判明 tfa 页到底要什么
+        if: always()
+        run: |
+          set +e
+          echo "== tfa 页提示文本 ==" | tee ci-logs/tfa-page.txt
+          python3 - <<'PY2' | tee -a ci-logs/tfa-page.txt
+          import re,html,os
+          p='license-out/error.html'
+          if not os.path.exists(p):print('no error.html');raise SystemExit
+          t=open(p,encoding='utf-8',errors='ignore').read()
+          t=re.sub(r'<script.*?</script>','',t,flags=re.S|re.I)
+          t=re.sub(r'<style.*?</style>','',t,flags=re.S|re.I)
+          txt=html.unescape(re.sub(r'<[^>]+>',' ',t))
+          txt=re.sub(r'\s+',' ',txt)
+          for kw in ['authenticator','code','email','verify','two-factor','2FA','security key','SMS','device','Enter','sent','confirm','identity']:
+              for m in re.finditer(kw,txt,re.I):
+                  s=max(0,m.start()-90);print('  HIT',kw,':',txt[s:m.start()+140]);break
+          print('  TEXT_HEAD:',txt[:600])
+          for m in re.finditer(r'<input[^>]*>',open(p,encoding='utf-8',errors='ignore').read(),re.I):
+              print('  INPUT',m.group(0)[:220])
+          PY2
+      - name: 回传日志与 tfa 页（不回传 .ulf）
         if: always()
         run: |
           git config user.email "bbcr-bot@users.noreply.github.com"
           git config user.name "bbcr-bot"
           git add ci-logs/ || true
-          git commit -m "自动许可与导入日志 [skip ci]" || true
+          git add license-out/error.html license-out/error.png 2>/dev/null || true
+          git commit -m "自动许可与 tfa 页诊断 [skip ci]" || true
           git push
       - uses: actions/upload-artifact@v4
         if: always()
