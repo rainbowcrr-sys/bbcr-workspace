@@ -16,35 +16,57 @@ jobs:
   generate-alf:
     if: ${{ inputs.task == 'activation' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: 请求手动激活文件
-        id: alf
-        uses: game-ci/unity-request-activation-file@v2
-        with:
-          unityVersion: 2020.3.38f1
-      - name: 把 .alf 提交进仓库
-        env:
-          ALFPATH: ${{ steps.alf.outputs.filePath }}
+      - name: 探测镜像 tag 并生成 .alf
         run: |
-          mkdir -p activation
-          cp "$ALFPATH" activation/
+          set +e
+          mkdir -p activation ci-logs
+          : > ci-logs/activation.log
+          CAND="ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2 ubuntu-2020.3.38f1-base-3 ubuntu-2020.3.38f1-base-1.0.0 ubuntu-2020.3.38f1-linux-il2cpp-1"
+          TAG=""
+          for T in $CAND; do
+            echo "probe $T" | tee -a ci-logs/activation.log
+            if docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1; then TAG="$T"; break; fi
+          done
+          if [ -z "$TAG" ]; then
+            echo "精确 tag 未命中，列出 Docker Hub 上 2020.3 开头的所有 tag" | tee -a ci-logs/activation.log
+            curl -sL "https://hub.docker.com/v2/repositories/unityci/editor/tags/?page_size=100&name=2020.3" \
+              | python3 -c "import sys,json;d=json.load(sys.stdin);print('\n'.join(x['name'] for x in d.get('results',[])))" \
+              | tee -a ci-logs/activation.log
+            echo "NO_TAG=1" >> "$GITHUB_ENV"
+            echo "TAG=none" > ci-logs/image-tag.txt
+          else
+            echo "UNITY_IMAGE_TAG=$TAG" >> "$GITHUB_ENV"
+            echo "TAG=$TAG" > ci-logs/image-tag.txt
+            echo "找到镜像 $TAG，开始生成 .alf" | tee -a ci-logs/activation.log
+            docker run --rm -v "${{ github.workspace }}/activation:/out" \
+              "unityci/editor:$TAG" \
+              bash -lc 'cd /out && (command -v unity-editor || echo /opt/unity/Editor/Unity) && unity-editor -batchmode -nographics -quit -createManualActivationFile -logFile /dev/stdout' \
+              2>&1 | tee -a ci-logs/activation.log
+            ls -lh activation/ | tee -a ci-logs/activation.log
+          fi
+      - name: 提交 .alf 与日志
+        if: always()
+        run: |
           git config user.email "bbcr-bot@users.noreply.github.com"
           git config user.name "bbcr-bot"
-          git add activation/
-          git commit -m "Add Unity 2020.3.38f1 manual activation file [skip ci]" || true
+          git add activation/ ci-logs/ || true
+          git commit -m "Add Unity activation file / CI log [skip ci]" || true
           git push
-          echo "ALF=$ALFPATH"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Unity_Activation_File
-          path: ${{ steps.alf.outputs.filePath }}
+          path: |
+            activation/*.alf
+            ci-logs/*
 
   import-and-compile:
     if: ${{ inputs.task == 'import' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: 检查 UNITY_LICENSE
@@ -58,17 +80,27 @@ jobs:
           echo "UNITY_LICENSE 已配置，长度 ${#ULF}"
           mkdir -p "$RUNNER_TEMP/ulf"
           printf '%s' "$ULF" > "$RUNNER_TEMP/ulf/Unity_lic.ulf"
+      - name: 探测镜像 tag
+        run: |
+          set -e
+          for T in ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2 ubuntu-2020.3.38f1-base-3; do
+            if docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1; then
+              echo "UNITY_IMAGE_TAG=$T" >> "$GITHUB_ENV"; echo "镜像=$T"; exit 0
+            fi
+          done
+          echo "::error::找不到 Unity 2020.3.38f1 镜像 tag"; exit 1
       - name: Unity 2020.3.38f1 批量导入 + 脚本编译
         run: |
+          mkdir -p ci-logs
           docker run --rm \
             -v "${{ github.workspace }}:/project" \
             -v "$RUNNER_TEMP/ulf/Unity_lic.ulf:/root/.local/share/unity3d/Unity/Unity_lic.ulf:ro" \
-            unityci/editor:ubuntu-2020.3.38f1-base-1 \
-            unity-editor -batchmode -nographics -quit \
-              -projectPath /project -logFile /dev/stdout 2>&1 | tee unity-import.log
+            "unityci/editor:$UNITY_IMAGE_TAG" \
+            bash -lc 'unity-editor -batchmode -nographics -quit -projectPath /project -logFile /dev/stdout' \
+            2>&1 | tee ci-logs/import.log
       - name: 上传导入日志
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Unity_Import_Log
-          path: unity-import.log
+          path: ci-logs/import.log
