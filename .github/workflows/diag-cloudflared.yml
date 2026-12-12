@@ -1,0 +1,62 @@
+name: 诊断 Windows cloudflared
+# 另起一台短命 Windows runner，单独验证 cloudflared 安装与隧道连接，不动 4h 主桌面。
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      TUNNEL_TOKEN: ${{ secrets.TUNNEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 探测
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force ci-logs | Out-Null
+          $log = "ci-logs/cloudflared-diag.txt"
+          function W($s){ $s | Tee-Object -FilePath $log -Append }
+
+          W "===== Secret 检查 ====="
+          W ("TUNNEL_TOKEN 长度=" + ($env:TUNNEL_TOKEN | Measure-Object -Character).Characters)
+
+          W "===== choco 安装 cloudflared ====="
+          choco install -y --no-progress cloudflared 2>&1 | Select-Object -Last 15 | Tee-Object -FilePath $log -Append
+
+          W "===== 找可执行文件 ====="
+          $exe = (Get-Command cloudflared -ErrorAction SilentlyContinue).Source
+          W ("cloudflared path=" + $exe)
+          if (-not $exe) {
+            Get-ChildItem "C:\ProgramData\chocolatey\bin","C:\Program Files\cloudflared" -ErrorAction SilentlyContinue |
+              Select-Object -First 10 FullName | Tee-Object -FilePath $log -Append
+          }
+
+          if ($exe) {
+            W "===== version ====="
+            & $exe --version 2>&1 | Tee-Object -FilePath $log -Append
+
+            W "===== 起隧道 25 秒，抓输出 ====="
+            $out = "C:\run-cf-out.txt"; $err = "C:\run-cf-err.txt"
+            $p = Start-Process $exe -ArgumentList 'tunnel','run','--token',$env:TUNNEL_TOKEN,'--no-autoupdate' `
+                   -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -WindowStyle Hidden
+            Start-Sleep -Seconds 25
+            W ("进程退出=" + $p.HasExited)
+            W "---- stdout ----"
+            Get-Content $out -ErrorAction SilentlyContinue | Select-Object -First 40 | Tee-Object -FilePath $log -Append
+            W "---- stderr ----"
+            Get-Content $err -ErrorAction SilentlyContinue | Select-Object -First 40 | Tee-Object -FilePath $log -Append
+            if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+          }
+
+          W "===== 完成 ====="
+      - name: 回传
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/cloudflared-diag.txt || true
+          git commit -m "cloudflared 诊断 [skip ci]" || true
+          git push
