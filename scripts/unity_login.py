@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unity ID 登录（邮箱/密码/短信 6 位码）→ 上传 .alf → 选 Personal → 下载 .ulf。
-会话存 UNITY_DATA_DIR，勾选「记住设备 30 天」后续可免登录。
+WAIT 模式：登录到安全校验页后，轮询私有中转仓里的 6 位码，拿到即继续，全流程不中断。
 """
-import os, sys, re, time, pathlib, struct, hmac, hashlib, base64
+import os, sys, re, time, pathlib, struct, hmac, hashlib, base64, json, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
 
 EMAIL = os.environ["UNITY_EMAIL"]
@@ -13,6 +13,10 @@ ALF = os.environ["UNITY_ALF"]
 OUT = os.environ.get("UNITY_OUTPUT", "/out")
 DATA = os.environ.get("UNITY_DATA_DIR", "/chrome-data")
 RESEND = os.environ.get("UNITY_RESEND", "") == "1"
+WAIT = os.environ.get("UNITY_WAIT_CODE", "") == "1"
+POLL_TOKEN = os.environ.get("CODE_POLL_TOKEN", "")
+POLL_REPO = "rainbowcrr-sys/bbcr-build-cache"
+POLL_URL = f"https://api.github.com/repos/{POLL_REPO}/contents/login-code.txt"
 MANUAL = "https://license.unity3d.com/manual"
 
 pathlib.Path(OUT).mkdir(parents=True, exist_ok=True)
@@ -74,8 +78,37 @@ def totp_code(key):
     return "%06d" % ((struct.unpack(">I", h[o:o + 4])[0] & 0x7FFFFFFF) % 1000000)
 
 
+def poll_code(timeout_sec=600):
+    """轮询私有中转仓，拿到 6 位短信码并立即删除文件。日志不打印码。"""
+    deadline = time.time() + timeout_sec
+    log("已到安全校验页，短信已发出；等待验证码注入（最多 10 分钟）")
+    hdr = {"Authorization": "Bearer " + POLL_TOKEN,
+           "User-Agent": "bbcr", "Accept": "application/vnd.github+json",
+           "Content-Type": "application/json"}
+    while time.time() < deadline:
+        try:
+            req = urllib.request.Request(POLL_URL, headers=hdr)
+            o = json.load(urllib.request.urlopen(req, timeout=20))
+            c = base64.b64decode(o["content"]).decode().strip()
+            if re.fullmatch(r"\d{6}", c):
+                log("拿到验证码，继续")
+                try:
+                    d = json.dumps({"message": "consume login code", "sha": o["sha"],
+                                    "branch": "main"}).encode()
+                    r = urllib.request.Request(POLL_URL, data=d, headers=hdr, method="DELETE")
+                    urllib.request.urlopen(r, timeout=20)
+                    log("中转文件已清理")
+                except Exception as e:
+                    log("清理中转文件失败（不影响）", str(e)[:80])
+                return c
+        except Exception:
+            pass
+        time.sleep(5)
+    log("!! 等码超时")
+    return ""
+
+
 def do_login(page):
-    """email-first → password → 安全校验。返回 0 成功 / 3 需要码 / 2 出错。"""
     log("登录：填邮箱")
     dismiss_cookies(page)
     if not fill_any(page, ["input[name=email]", "input[type=email]", "#email"], EMAIL):
@@ -103,20 +136,19 @@ def do_login(page):
     log("安全校验:", txt)
 
     if RESEND:
-        hit = click_any(page, [
-            "a:has-text('Resend authentication code')",
-            "button:has-text('Resend authentication code')",
-            "a:has-text('Resend')", "button:has-text('Resend')",
-        ])
-        log("重发命中:", hit)
-        snap(page, "03-resend.png")
+        hit = click_any(page, ["a:has-text('Resend authentication code')",
+                               "button:has-text('Resend authentication code')",
+                               "a:has-text('Resend')", "button:has-text('Resend')"])
+        log("重发命中:", hit); snap(page, "03-resend.png")
         return 3
 
-    code = CODE or (totp_code(TOTP) if TOTP else "")
+    code = CODE
+    if not code and TOTP:
+        code = totp_code(TOTP)
+    if not code and WAIT:
+        code = poll_code()
     if not code:
-        log("!! 需要短信验证码 UNITY_LOGIN_CODE 或恢复码")
-        snap(page, "err-need-code.png")
-        return 3
+        log("!! 未拿到验证码"); snap(page, "err-need-code.png"); return 3
 
     log("填验证码")
     if not fill_any(page, ["input[name=code]", "input[autocomplete=one-time-code]", "#code"], str(code)):
@@ -146,20 +178,9 @@ def main():
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.set_default_timeout(15000)
 
-        # resend 模式：直接去登录页触发短信
-        if RESEND:
-            page.goto(MANUAL, wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_timeout(1500)
-            dismiss_cookies(page)
-            snap(page, "01-start.png")
-            log("重发模式起始 URL:", page.url)
-            rc = do_login(page)
-            ctx.close()
-            return rc
-
         log("打开手动激活页")
         page.goto(MANUAL, wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(1500)
         dismiss_cookies(page)
         snap(page, "01-start.png")
         log("起始 URL:", page.url)
@@ -184,7 +205,6 @@ def main():
         snap(page, "04-after-upload.png")
         log("上传后 URL:", page.url)
 
-        # 上传后才要求登录的情况
         if on_login(page):
             log("上传后跳登录，补登录")
             rc = do_login(page)
@@ -204,16 +224,14 @@ def main():
         log("选 Personal")
         page.evaluate("""() => {
           document.querySelectorAll("[class*=personal],[id*=personal],[data-option*=personal]").forEach(e => {
-            e.style.display=""; e.style.visibility=""; e.hidden=false;
-            e.classList.remove("hidden");
+            e.style.display=""; e.style.visibility=""; e.hidden=false; e.classList.remove("hidden");
           });
         }""")
         hit = click_any(page, [".option-personal", "[class*=option-personal]",
                                "label:has-text('Personal')", "input[value*=ersonal]",
                                "input[type=radio][value*=ersonal]"], timeout=4000)
         log("Personal 命中:", hit)
-        body = re.sub(r"\s+", " ", page.inner_text("body"))[:500]
-        log("当前页文本:", body)
+        log("当前页文本:", re.sub(r"\s+", " ", page.inner_text("body"))[:500])
         click_any(page, ["button:has-text('Next')", "button[type=submit]", "button:has-text('Continue')"])
         page.wait_for_timeout(2500)
         dismiss_cookies(page)
