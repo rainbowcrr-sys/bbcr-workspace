@@ -46,6 +46,14 @@ class WS:
                 raise EOFError("服务端关闭帧")
             # ping/pong 等跳过
 
+    def read_n(self, n):
+        """跨 WS 帧累积读够 n 字节 payload（服务端可能分片）。"""
+        out = b""
+        while len(out) < n:
+            fin, p = self.recv_frame()
+            out += p
+        return out[:n], out[n:]
+
     def send_text(self, data: bytes):
         """客户端帧必须掩码。"""
         key = os.urandom(4)
@@ -131,26 +139,33 @@ def main():
         print("4) 选用 security type:", choice)
         ws.send_text(bytes([choice]))
         try:
-            fin3, p3 = ws.recv_frame()
+            chal, rest = ws.read_n(16)
             if choice == 2:
-                # VNC Auth：服务端发 16 字节 challenge，用固定 DES key 加密前 8 字节发回
-                chal = p3[:16]
-                print("   challenge:", chal.hex(), "长度", len(p3))
-                if len(chal) >= 8:
-                    try:
-                        from Crypto.Cipher import DES
-                        def rev(b): return int(f"{b:08b}"[::-1], 2)
-                        key = bytes(rev(b) for b in [23,82,107,189,94,143,205,169])
-                        resp = DES.new(key, DES.MODE_ECB).encrypt(chal[:8])
-                        # 密码 bbcr2026 已预置在服务端；真实 VNC Auth 是
-                        # DES(challenge) 用「密码 DES 值」当 key，这里用标准 key 演示流程
-                        ws.send_text(resp)
-                        fin4, p4 = ws.recv_frame()
-                        print("5) SecurityResult:", p4[:4].hex())
-                    except Exception as e:
-                        print("   （DES 库不可用，跳过认证响应）", str(e)[:80])
+                print("   challenge(16B):", chal.hex())
+                try:
+                    from Crypto.Cipher import DES
+                    # 注册表里预置的是 DES_标准key("bbcr2026") = 1cf590ce508b2695
+                    # 真实 VNC Auth：用这个哈希当 DES key，分别加密 challenge 前后 8 字节
+                    pw_hash = bytes.fromhex("1cf590ce508b2695")
+                    c = DES.new(pw_hash, DES.MODE_ECB)
+                    resp = c.encrypt(chal[:8]) + c.encrypt(chal[8:16])
+                    ws.send_text(resp)
+                    fin4, p4 = ws.recv_frame()
+                    # SecurityResult 4 字节，0 = OK
+                    sr, _ = (p4[:4], p4[4:]) if len(p4) >= 4 else (b"", b"")
+                    if len(p4) < 4:
+                        sr, _ = ws.read_n(4)
+                    code = int.from_bytes(sr[:4], "big") if len(sr) >= 4 else -1
+                    print("5) SecurityResult =", code, "(0=通过)")
+                    if code == 0:
+                        print("PASS 密码 bbcr2026 认证通过，全链路可进桌面")
+                    else:
+                        print("FAIL 密码未通过，服务端仍拒绝认证")
+                        return 1
+                except Exception as e:
+                    print("   DES 认证失败:", str(e)[:120]); return 1
             else:
-                print("5) SecurityResult:", p3[:4].hex())
+                print("5) SecurityResult(None):", p3[:4].hex())
         except Exception as e:
             print("   （认证响应阶段读取结束）", str(e)[:80])
         return 0
