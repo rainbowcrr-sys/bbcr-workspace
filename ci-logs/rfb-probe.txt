@@ -1,8 +1,9 @@
 WS 握手: HTTP/1.1 101 Switching Protocols
 1) banner: 'RFB 003.008'
 2) 已回送客户端 banner: 003.008
-3) security 帧长度: 3 首字节: 02
-3) security-types count = 2 types = [2, 16]
-PASS 走到 Security 协商且有可用认证类型，不再是 loopback 拒绝
-4) SecurityResult 帧: adadc54f7a67213e
+3) security 帧长度: 2 首字节: 02
+3) security-types count = 2 types = [2]
+OK 走到 Security 协商且有可用认证类型，不再是 loopback 拒绝
+4) 选用 security type: 2
+   challenge: 10 长度 1
 RC=0
