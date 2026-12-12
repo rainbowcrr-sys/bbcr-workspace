@@ -26,21 +26,22 @@ jobs:
         env:
           UE: ${{ secrets.UNITY_EMAIL }}
           UP: ${{ secrets.UNITY_PASSWORD }}
+          TOTP: ${{ secrets.UNITY_TOTP }}
         run: |
           set +e
           IMG="ghcr.io/whileloop99/unity-license-activator:main"
           docker pull "$IMG" 2>&1 | tee ci-logs/pull.log
+          ARGS="--email=$UE --password=$UP --alf=/alf/Unity_v2020.3.38f1.alf --output=/out"
+          if [ -n "$TOTP" ]; then ARGS="$ARGS --totp=$TOTP"; echo "已启用 TOTP 自动填入"; fi
           docker run --rm \
             -v "${{ github.workspace }}/activation:/alf:ro" \
             -v "${{ github.workspace }}/license-out:/out" \
-            "$IMG" \
-            --email="$UE" --password="$UP" \
-            --alf=/alf/Unity_v2020.3.38f1.alf \
-            --output=/out 2>&1 | tee ci-logs/auto-license.log
+            "$IMG" $ARGS 2>&1 | tee ci-logs/auto-license.log
           echo "== 输出目录 ==" | tee -a ci-logs/auto-license.log
           ls -lhR license-out/ | tee -a ci-logs/auto-license.log
           # 脱敏
           sed -i "s|$UP|[REDACTED]|g; s|$UE|[EMAIL]|g" ci-logs/auto-license.log || true
+          [ -n "$TOTP" ] && sed -i "s|$TOTP|[TOTP]|g" ci-logs/auto-license.log || true
           ULF=$(find license-out -iname '*.ulf' -type f | head -1)
           if [ -n "$ULF" ]; then
             echo "ULF_PATH=$ULF" >> "$GITHUB_ENV"
