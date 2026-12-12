@@ -1,0 +1,807 @@
+Microsoft (R) Visual C# Compiler version 2.6.0.62309 (d3f6b8e7)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+project/Assets/Scripts/Assembly-CSharp/BeltBuilder.cs(81,25): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/ClassBuilder.cs(70,21): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/ClassBuilder.cs(110,89): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiExternalPlayer.cs(181,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/IntVector2.cs(82,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiExternalPlayer.cs(181,71): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/IntVector2.cs(104,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiFileLoader.cs(305,12): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiFileLoader.cs(305,84): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/ClassicPartyWin.cs(61,20): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(1071,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/DeskBuilderStandard.cs(29,20): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(1158,13): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiLoad.cs(206,11): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiLoad.cs(206,83): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(3859,45): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(232,14): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/ArtsAndCrafters.cs(119,21): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(4146,19): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiSet.cs(66,11): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiSet.cs(66,123): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Jumprope.cs(12,58): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(5775,21): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiSet.cs(83,12): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiSet.cs(83,67): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(5793,18): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(232,20): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(5798,50): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/LevelBuilder.cs(249,26): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiSet.cs(106,12): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/LevelBuilder.cs(250,26): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MidiSet.cs(106,58): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Heap.cs(65,9): error CS8107: Feature 'readonly references' is not available in C# 7.0. Please use language version 7.2 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFFile.cs(87,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFFile.cs(87,63): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFLoad.cs(17,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFLoad.cs(17,81): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFLoad.cs(28,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFLoad.cs(28,54): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(5799,51): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/LevelLoader.cs(144,27): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFSave.cs(15,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(5896,15): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/SFSave.cs(15,85): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6445,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/ClassicBaseManager.cs(48,26): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6445,32): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6445,32): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6445,32): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6446,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/ClassicBaseManager.cs(49,25): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6447,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1208,39): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1208,45): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1208,45): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1208,45): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1209,7): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1210,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/MidiFile.cs(182,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/MidiFile.cs(182,77): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(68,30): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(68,36): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(68,36): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(68,36): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(69,4): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(70,21): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6447,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6447,56): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6447,56): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6448,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6448,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6448,50): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6448,50): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6449,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6449,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6449,58): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1210,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6449,58): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(70,21): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1210,82): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(70,39): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1210,82): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(70,39): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(71,18): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6450,45): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1211,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1211,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1211,88): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(71,18): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6450,45): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(71,43): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(71,43): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1211,88): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6451,5): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1212,27): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1212,27): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1212,89): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1212,89): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(72,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ControlMapper.cs(6552,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(72,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(72,39): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(72,39): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1213,68): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1213,68): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(487,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(295,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(487,34): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(56,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(487,34): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(487,34): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(56,30): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(488,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(561,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(56,30): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(56,30): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(489,32): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(57,7): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1226,4): error CS1519: Invalid token 'goto' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(58,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(489,32): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(58,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1226,16): error CS1519: Invalid token ';' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(489,100): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(489,100): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(623,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(490,34): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(685,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1227,11): error CS1519: Invalid token ':' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(73,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(490,34): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(73,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(753,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(490,63): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(73,43): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(490,63): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1228,15): error CS1519: Invalid token '+=' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(73,43): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(74,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(74,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(835,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(491,36): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(75,4): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(491,36): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1228,23): error CS8124: Tuple must contain at least two elements.
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(76,3): error CS1519: Invalid token 'if' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(854,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1228,43): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(492,5): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1228,43): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(232,20): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1229,4): error CS1519: Invalid token 'return' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(232,20): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/LanguageData.cs(595,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(233,4): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(234,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(234,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(234,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(234,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(235,19): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(840,44): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(235,19): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(840,50): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(840,50): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(235,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(840,50): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(235,23): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(841,6): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(236,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(236,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(842,15): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(236,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(842,15): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(236,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(842,37): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(237,19): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(842,37): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(237,19): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(843,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(237,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(843,23): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(237,23): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(843,53): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(238,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(843,53): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(238,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(844,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(239,4): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(844,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Directions.cs(241,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/ThemeSettings.cs(895,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/EnvironmentController.cs(858,20): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/UI/ControlMapper/UITools.cs(94,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/EnvironmentController.cs(920,20): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/EnvironmentController.cs(1160,26): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/EnvironmentController.cs(1193,25): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/EnvironmentController.cs(1251,25): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/EnvironmentController.cs(1587,27): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RSAEncryption.cs(25,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RSAEncryption.cs(25,92): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RSAEncryption.cs(38,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RSAEncryption.cs(38,92): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RijndaelEncryption.cs(45,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RijndaelEncryption.cs(45,132): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MathMachineRoom.cs(51,20): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RijndaelEncryption.cs(69,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/UnityCipher/RijndaelEncryption.cs(69,132): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MathMachineRoom.cs(75,87): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/VA_AudioSource.cs(157,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/VA_AudioSource.cs(166,21): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MazeGenerator.cs(59,26): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/VA_AudioSource.cs(245,28): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/VA_Box.cs(42,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/ImSoundFont.cs(262,11): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/ImSoundFont.cs(262,90): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/VA_Capsule.cs(66,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/ImSoundFont.cs(295,10): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/ImSoundFont.cs(295,59): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/VA_Mesh.cs(104,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/VA_Mesh.cs(175,25): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(199,17): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(199,23): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(199,23): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(199,23): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(200,6): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/VA_Path.cs(14,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(201,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(201,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(201,82): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(201,82): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(202,30): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(202,30): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/VA_Shape.cs(19,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(202,83): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(202,83): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(203,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(203,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(203,74): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(203,74): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/VA_Sphere.cs(40,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(204,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(204,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(206,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/VA_VolumetricShape.cs(62,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(207,32): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(207,32): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(209,4): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(209,11): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(209,11): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/VA_Zone.cs(24,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/fluid_voice.cs(1453,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(76,17): error CS8124: Tuple must contain at least two elements.
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(76,17): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MidiPlayerTK/MPTKEvent.cs(314,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(76,17): error CS1519: Invalid token '==' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(78,14): error CS1519: Invalid token '=' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(78,31): error CS1519: Invalid token ';' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(5,13): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(5,19): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(5,19): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(5,19): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(80,3): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(6,4): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/PlaceholderWinManager.cs(6,58): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/ControlRemappingDemo1.cs(858,126): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(80,10): error CS0116: A namespace cannot directly contain members such as fields or methods
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(7,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/ControlRemappingDemo1.cs(858,163): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(80,19): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(81,2): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(7,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/ControlRemappingDemo1.cs(858,173): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(7,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/ControlRemappingDemo1.cs(858,173): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(7,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(86,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(8,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(86,35): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(86,35): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/PlaygroundRoomFunction.cs(23,21): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(8,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(86,35): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/ControlRemappingDemo1.cs(1311,26): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(87,4): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(88,21): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(8,31): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(88,21): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(8,31): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(88,39): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/PlaygroundSpecialRoom.cs(82,21): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(88,39): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/ControlRemappingDemo1.cs(1672,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(9,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(9,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(89,18): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(89,18): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(9,34): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(9,34): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(89,40): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(89,40): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(10,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(131,27): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(10,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(90,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(131,33): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(10,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(90,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(131,33): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(10,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(90,44): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(131,33): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(90,44): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(132,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(91,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(11,41): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(91,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(11,41): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(133,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(133,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(12,4): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(91,48): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(91,48): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(133,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(92,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(133,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OperatorExtensions.cs(19,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(92,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(134,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(93,4): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(134,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(134,41): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(94,2): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(134,41): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/OptionsMenu.cs(121,21): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/LocalizationManager.cs(95,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(135,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(58,33): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(58,33): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(135,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(59,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(59,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(135,41): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(855,32): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/OptionsMenu.cs(122,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(59,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(135,41): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(59,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(136,14): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/OptionsMenu.cs(123,22): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(136,14): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(60,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(137,5): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(138,4): error CS1519: Invalid token 'if' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1149,23): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(60,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(60,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(138,14): error CS8124: Tuple must contain at least two elements.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1150,32): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(60,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(138,14): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(138,14): error CS1519: Invalid token '!=' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(140,16): error CS1519: Invalid token '=' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(61,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(61,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(61,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(140,22): error CS1519: Invalid token ';' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(61,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(62,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(62,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1239,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(62,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(62,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(63,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(63,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(63,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(63,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1248,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(64,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(64,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(142,4): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(142,30): error CS8124: Tuple must contain at least two elements.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1257,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(142,30): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(142,30): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1266,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(64,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(64,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(65,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1275,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,4): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1284,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(65,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,15): error CS8124: Tuple must contain at least two elements.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(65,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1293,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,15): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,15): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(65,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,45): error CS1003: Syntax error, '>' expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,45): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(66,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(66,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,47): error CS0116: A namespace cannot directly contain members such as fields or methods
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(66,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(66,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(146,48): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,9): error CS1031: Type expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1302,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,9): error CS8124: Tuple must contain at least two elements.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,9): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,9): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(67,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(67,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,26): error CS0270: Array size cannot be specified in a variable declaration (try initializing with a 'new' expression)
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(67,27): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(67,27): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(68,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,29): error CS8124: Tuple must contain at least two elements.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,29): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(68,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(148,29): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1311,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(68,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(68,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1320,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(69,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(150,21): error CS0270: Array size cannot be specified in a variable declaration (try initializing with a 'new' expression)
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1329,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(150,23): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(69,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1338,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(69,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(69,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(70,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(70,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(70,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1347,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(70,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(71,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(71,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1356,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(71,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(71,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(72,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(72,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1365,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(72,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(72,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(73,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(73,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1374,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(73,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(150,37): error CS1001: Identifier expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(73,23): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(150,48): error CS1001: Identifier expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(151,5): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1383,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(152,4): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(153,3): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1392,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(186,2): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(74,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/Rewired/Demos/GamepadTemplateUI/ControllerUIElement.cs(187,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(74,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1401,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(74,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(74,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(75,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(75,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1410,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(75,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(75,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1419,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(76,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(76,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(76,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(76,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(77,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(77,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(77,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(77,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(78,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(78,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(78,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(78,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(79,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(79,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(79,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(79,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1428,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(80,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(80,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(80,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1437,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(80,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1446,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(81,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(81,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(81,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(81,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1453,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(82,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(82,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(82,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1492,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(82,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(83,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(83,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1534,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(83,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(83,23): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(84,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1585,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(84,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(84,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(84,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1636,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(85,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(85,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(85,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1675,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(85,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(86,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(86,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1717,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(86,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(86,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(87,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1768,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(87,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(87,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(87,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1825,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(88,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(88,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(88,27): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1864,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(88,27): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(89,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(89,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1906,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(89,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(89,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(90,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(1957,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(90,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(90,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(90,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(2017,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(91,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(91,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(91,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(2059,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(91,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(92,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(92,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(92,21): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(2110,12): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(92,21): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(93,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(93,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(93,22): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(2535,15): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(93,22): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(94,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(94,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(94,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(94,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3312,32): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(95,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(95,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(95,27): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3904,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(95,27): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3904,29): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(96,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3904,29): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3904,29): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(96,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3905,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(96,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(96,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3906,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3906,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(97,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3906,57): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3906,57): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(97,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3907,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(97,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3907,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(97,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3907,67): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3907,67): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(98,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3908,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(98,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3908,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(98,21): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(98,21): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3908,65): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(99,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3908,65): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(99,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(99,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3909,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(99,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3909,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(100,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3909,65): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(100,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3909,65): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(100,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(100,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3910,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3910,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(101,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3910,73): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(101,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3910,73): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(101,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3911,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(101,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3911,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(102,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3911,69): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(102,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3911,69): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(102,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3912,30): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(102,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3912,30): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(103,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(103,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3912,77): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(103,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(103,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3912,77): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(104,10): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(104,10): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3913,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3913,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(104,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(104,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3913,65): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3913,65): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(105,32): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3914,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(105,32): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3914,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(107,6): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3914,75): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3914,75): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(109,5): error CS1519: Invalid token 'return' in class, struct, or interface member declaration
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3915,14): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3915,14): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3916,5): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(146,2): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MPTK/NAudio/Midi/NoteEvent.cs(147,1): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3921,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3921,29): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3921,29): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3921,29): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3922,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3923,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3923,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3923,49): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3923,49): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3924,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3924,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3924,59): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3924,59): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3925,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3925,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3925,57): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3925,57): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3926,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3926,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3926,57): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3926,57): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3927,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3927,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3927,65): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3927,65): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3928,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3928,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3928,61): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3928,61): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3929,30): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3929,30): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3929,69): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3929,69): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3930,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3930,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3930,57): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3930,57): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3931,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3931,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3931,67): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3931,67): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3932,14): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3932,14): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(3933,5): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4288,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4288,29): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4288,29): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4288,29): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4289,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4290,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4290,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4290,46): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4290,46): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4291,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4291,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4291,56): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4291,56): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4292,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4292,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4292,54): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4292,54): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4293,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4293,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4293,54): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4293,54): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4294,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4294,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4294,62): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4294,62): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4295,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4295,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4295,58): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4295,58): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4296,30): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4296,30): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4296,66): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4296,66): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4297,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4297,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4297,54): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4297,54): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4298,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4298,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4298,64): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4298,64): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4299,15): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4299,15): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4300,5): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4301,3): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4305,23): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4305,29): error CS1003: Syntax error, '(' expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4305,29): error CS1525: Invalid expression term '{'
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4305,29): error CS1026: ) expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4306,5): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4307,20): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4307,20): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4307,44): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4307,44): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4308,25): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4308,25): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4308,54): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4308,54): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4309,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4309,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4309,52): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4309,52): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4310,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4310,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4310,52): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4310,52): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4311,28): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4311,28): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4311,60): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4311,60): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4312,26): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4312,26): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4312,56): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4312,56): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4313,30): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4313,30): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4313,64): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4313,64): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4314,24): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4314,24): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4314,52): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4314,52): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4315,29): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4315,29): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4315,62): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4315,62): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4316,15): error CS1002: ; expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4316,15): error CS1513: } expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4317,5): error CS1597: Semicolon after method or accessor block is not valid
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4318,3): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4944,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4953,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4962,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4971,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4989,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(4998,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(5007,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(5016,11): error CS8107: Feature 'default literal' is not available in C# 7.0. Please use language version 7.1 or greater.
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(5500,2): error CS1022: Type or namespace definition, or end-of-file expected
+project/Assets/Scripts/Assembly-CSharp/MEC/Routine.cs(5501,1): error CS1022: Type or namespace definition, or end-of-file expected
+CSC_RC=1
