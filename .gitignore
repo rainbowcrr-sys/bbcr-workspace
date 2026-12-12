@@ -25,6 +25,6 @@
 *.log
 sysinfo.txt
 
-# CI 日志要能读回仓库
+# CI 诊断日志要能读回仓库（.txt / .json / .log 全放行）
 !ci-logs/
-!ci-logs/*.log
+!ci-logs/*
