@@ -1,20 +1,23 @@
 [notice] A new release of pip is available: 24.3.1 -> 26.3.1
 [notice] To update, run: python -m pip install --upgrade pip
-[02:41:14] 打开手动激活页
-[02:41:17] 起始 URL: https://login.unity.com/en/sign-in
-[02:41:17] 登录：填邮箱
-[02:41:19] 登录：填密码
-[02:41:22] 安全校验: Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Settings Do Not Sell or Share My Personal Information Engl
-[02:41:22] 已到安全校验页，短信已发出；等待验证码注入（最多 10 分钟）
-[02:46:33] 拿到验证码，继续
-[02:46:34] 中转文件已清理
-[02:46:34] 填验证码
-[02:46:34] 已勾选记住设备 30 天
-[02:46:38] 过校验后: https://login.unity.com/en/sign-in/tfa
-[02:46:38] !! 验证码未通过（可能过期或输错）
-LOGIN_RC=3
-license-out/:
-total 148K
--rw-r--r-- 1 root root 41K Dec 12 02:41 01-start.png
--rw-r--r-- 1 root root 47K Dec 12 02:41 02-after-password.png
--rw-r--r-- 1 root root 53K Dec 12 02:46 03-after-code.png
+[03:13:04] 打开手动激活页
+[03:13:07] 起始 URL: https://login.unity.com/en/sign-in
+[03:13:07] 登录：填邮箱
+[03:13:09] 登录：填密码
+[03:13:12] 安全校验: Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Legal Privacy Policy Cookies Cookie Settings Do Not Sell or Share My Perso
+[03:13:13] 第 1 轮：新短信已发，等待验证码注入（最多 15 分钟）
+[03:14:07] 拿到码，继续
+[03:14:08] 中转码文件已清理
+[03:14:08] 第 1 轮填码
+[03:14:08] 已勾选记住设备 30 天
+[03:14:08] 提交命中: button:has-text('Continue')
+[03:14:11] 第 1 轮提交后 URL: https://login.unity.com/en/sign-in/tfa 页文本: Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Lega
+[03:14:11] !! 第 1 轮码未通过（多为过期），自动重发新短信
+[03:14:15] 第 2 轮：新短信已发，等待验证码注入（最多 15 分钟）
+[03:20:58] 拿到码，继续
+[03:20:59] 中转码文件已清理
+[03:20:59] 第 2 轮填码
+[03:20:59] 提交命中: button:has-text('Continue')
+[03:21:02] 第 2 轮提交后 URL: https://login.unity.com/en/sign-in/tfa 页文本: Security check We just sent an authentication code by text message to your phone. Enter it below to continue signing in as 336******@qq.com. ​ Remember this device for 30 days Continue Back to sign in Verify using recovery codes Resend authentication code Lega
+[03:21:02] !! 第 2 轮码未通过（多为过期），自动重发新短信
+[03:21:06] 第 3 轮：新短信已发，等待验证码注入（最多 15 分钟）
