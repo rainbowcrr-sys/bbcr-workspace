@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  - component: {fileID: 114618682377417806}
+  m_Layer: 0
+  m_Name: ClassicNullManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b550faf3edcadd1ac1beb3947467e31, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  destroyOnLoad: 1
+  spawnImmediately: 0
+  beginPlayImmediately: 1
+  spawnNpcsOnInit: 1
+  ec: {fileID: 0}
+  levelObject: {fileID: 0}
+  levelNo: 0
+  defaultLives: 2
+  yctpPre: {fileID: 114808113985169905, guid: 9a1334d72b93873458fec5b77beb6ea1, type: 2}
+  lightBuzzPre: {fileID: 1709254077376921, guid: 50dee65e975bc5e449a5cd62bb9f938b, type: 2}
+  quarterItemObject: {fileID: 11400000, guid: 46fdb137995938c4fa483525f94b85f6, type: 2}
+  itemPre: {fileID: 114099118695303065, guid: 94221682fb71a1a4aa1a612800119ab3, type: 2}
+  spoopMode: 0
+  secretAvailable: 1
+  corruptMath: 0
+  gameFinished: 0
+  endless: 0
+  projectilePre:
+  - {fileID: 114884547391421755, guid: 793068666fa350349b30047d15080124, type: 2}
+  - {fileID: 114884547391421755, guid: 04752b2be7661bb45914790a209c901b, type: 2}
+  - {fileID: 114884547391421755, guid: 81ed4eb191d39e840816dc467adc016a, type: 2}
+  - {fileID: 114884547391421755, guid: b661c552b3a8b3c4589b605f307cd795, type: 2}
+  blockerPre:
+  - {fileID: 114634108722742392, guid: 9678651732a170f4b991b0bf89cf52d3, type: 2}
+  - {fileID: 114634108722742392, guid: ff078fdb01d756d47b873e7bcf70c7a8, type: 2}
+  - {fileID: 114634108722742392, guid: b71c4da617961c54a9b242ba189fa178, type: 2}
+  - {fileID: 114634108722742392, guid: 9f2876fb66aefe946bd88eda617c683f, type: 2}
+  - {fileID: 114634108722742392, guid: df1d10edcb8b3744e8a7324d37ab1f76, type: 2}
+  - {fileID: 114634108722742392, guid: 5c1773201f326eb40b98c0f91a492e97, type: 2}
+  nullCanvasPre: {fileID: 114618682377417806, guid: 258e2c3134acdbf45ad4d147899c2186, type: 2}
+  audRun: {fileID: 11400000, guid: 9e50f3655fb17ec4094d13261e9b3188, type: 2}
+  projectileSpawnRate: 10
+  initMusicSpeed: 0.8333333
+  musicSpeedInc: 0.08333335
+  initProjectileSpawns:
+  - x: 14
+    z: 3
+  - x: 20
+    z: 3
+  - x: 17
+    z: 11
+  - x: 6
+    z: 18
+  - x: 6
+    z: 26
+  - x: 9
+    z: 34
+  - x: 16
+    z: 31
+  - x: 28
+    z: 25
+  - x: 28
+    z: 17
+  doorsUnlocked: 0
+--- !u!114 &114618682377417806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3ae387a014906aa2212995ead5f828f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43046debecfc7bf9ae6db8c2f46eca1, type: 3}
+  m_Name: CMC_Cookie_1
+  m_EditorClassIdentifier:
+  useLocalVersion: 0
+  material: []
+  testMaterial: []
+  frenchMaterial: []
+  japaneseMaterial: []
+  baseTexture: {fileID: 2800000, guid: 3d3fe6fa33a642b49a7d4e18df943565, type: 3}
+  textData:
+  - textKey: PST_CMC_Cookie2
+    position:
+      x: 98
+      z: 112
+    size:
+      x: 128
+      z: 80
+    font: {fileID: 11400000, guid: 7af1af83a37f36543bedbadd4c0062b6, type: 2}
+    fontSize: 18
+    color: {r: 0, g: 0, b: 0, a: 1}
+    style: 0
+    alignment: 514
+  multiPosterArray:
+  - {fileID: 11400000}
+  - {fileID: 11400000, guid: 4aa42f7ea957bed4db821cdb19f1b04f, type: 2}
+  - {fileID: 11400000, guid: 77cff438ada6c474f90029d6635a8db2, type: 2}
+  - {fileID: 11400000, guid: 4febbf8c552de5945a829d923556ca37, type: 2}
+  loop: 0

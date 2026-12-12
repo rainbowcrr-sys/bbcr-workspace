@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 304953222, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}
+  m_Name: PostProcessData
+  m_EditorClassIdentifier:
+  shaders:
+    stopNanPS: {fileID: 4800000, guid: c70dd606b094a4a4787028dd22ed66f5, type: 3}
+    subpixelMorphologicalAntialiasingPS: {fileID: 4800000, guid: c3ae4509f142db34eb1a4888e8b34028, type: 3}
+    gaussianDepthOfFieldPS: {fileID: 4800000, guid: a4ec3b49dac49b7409b54ec309f5f139, type: 3}
+    bokehDepthOfFieldPS: {fileID: 4800000, guid: 5db3c03249d71c3458192c1b5e528ad5, type: 3}
+    cameraMotionBlurPS: {fileID: 4800000, guid: ae688f46ef8c6c6409f654440164437c, type: 3}
+    paniniProjectionPS: {fileID: 4800000, guid: 34562bbde46cfe94a8bf66dfe2e5f1a5, type: 3}
+    lutBuilderLdrPS: {fileID: 4800000, guid: ad3f6bb7738ded64aa4854558edb6724, type: 3}
+    lutBuilderHdrPS: {fileID: 4800000, guid: 050cad880a36d004998618a4ae74b4af, type: 3}
+    bloomPS: {fileID: 4800000, guid: f6be8e8d7a7df0042b39235740c4a612, type: 3}
+    uberPostPS: {fileID: 4800000, guid: 0dbc3b3b54915d4409bc17005340db70, type: 3}
+    finalPostPassPS: {fileID: 4800000, guid: 539b6149c407d914ba05bfba3e13eb12, type: 3}
+  textures:
+    blueNoise16LTex:
+    - {fileID: 2800000, guid: b83f978df35b2d342a9c0408b4adbdb0, type: 3}
+    - {fileID: 2800000, guid: 28bb18d3be11d0e45b5bb60c2eee06fd, type: 3}
+    - {fileID: 2800000, guid: 34319a763f641534dba37a8b99507b58, type: 3}
+    - {fileID: 2800000, guid: 94e48cd61a1a8f8449c536c40ec8399e, type: 3}
+    - {fileID: 2800000, guid: 0f7eefc0ca558f14886faed7d40f2f34, type: 3}
+    - {fileID: 2800000, guid: 1ed52b7f1472ce44c825bf1ba9f340b5, type: 3}
+    - {fileID: 2800000, guid: 59d09d82b27f1e3408bd9a23f9732b2b, type: 3}
+    - {fileID: 2800000, guid: 7339aaee04ab0a648acabd3b7d9a738e, type: 3}
+    - {fileID: 2800000, guid: a862a919471723147ba49cba9f5a9f28, type: 3}
+    - {fileID: 2800000, guid: 2258dcf925def9e43ba1b818e4106ae3, type: 3}
+    - {fileID: 2800000, guid: f32e7ec16b95daa4bbcba8849c3f3da6, type: 3}
+    - {fileID: 2800000, guid: 790a23df7f307e243afe34d11d9c9117, type: 3}
+    - {fileID: 2800000, guid: 87fac63f1fe59df42aebe46bb6ceec3c, type: 3}
+    - {fileID: 2800000, guid: e032cd426ea4c9647b6493dda194abd5, type: 3}
+    - {fileID: 2800000, guid: ef87048d128e11a4ead4c7ac08c7abbb, type: 3}
+    - {fileID: 2800000, guid: 3147217e93008d0469d7bafc79845df6, type: 3}
+    - {fileID: 2800000, guid: dd7890d9c4cbfec469d1f8cb1b7e037c, type: 3}
+    - {fileID: 2800000, guid: 75e727141623c2c4aa507a47f7ab11f7, type: 3}
+    - {fileID: 2800000, guid: 4769ed944feb7324a8f527935a409101, type: 3}
+    - {fileID: 2800000, guid: 00f9f1fee3bb73246a4ce1931967dff0, type: 3}
+    - {fileID: 2800000, guid: 517ab23b64510e844b459ba379f32e4a, type: 3}
+    - {fileID: 2800000, guid: da1249297d472b24885df4e723adc86c, type: 3}
+    - {fileID: 2800000, guid: e2f38037ff5373c469d7c0f27b3a093a, type: 3}
+    - {fileID: 2800000, guid: b788573df8440f64eb20250a7dc169ca, type: 3}
+    - {fileID: 2800000, guid: 5e49b8d233900504eb0324f11c3112cb, type: 3}
+    - {fileID: 2800000, guid: 090a6672422e33b44ae9a4821b999aad, type: 3}
+    - {fileID: 2800000, guid: 7ce8f8b908d2f5045820c287bddcb5c9, type: 3}
+    - {fileID: 2800000, guid: c984b2a5da6b6ec4f90e1a39650e1df0, type: 3}
+    - {fileID: 2800000, guid: a91cb244070570440b8c791143dcd34c, type: 3}
+    - {fileID: 2800000, guid: 3d6f1166e60a1944fbe053db74d64ada, type: 3}
+    - {fileID: 2800000, guid: b15d367bbdbefb24dad5146de4f72683, type: 3}
+    - {fileID: 2800000, guid: d5b5f79f4fd055d4aa0947d74a6f3182, type: 3}
+    filmGrainTex:
+    - {fileID: 2800000, guid: e84cb332147d7704791031824ebaa677, type: 3}
+    - {fileID: 2800000, guid: 70f591179436e874aba718a2d2f67294, type: 3}
+    - {fileID: 2800000, guid: 5fa2b024d1e660d4cb32ea25817d58bd, type: 3}
+    - {fileID: 2800000, guid: dfdb1e28ea667ee49b855f8e9b3a3f49, type: 3}
+    - {fileID: 2800000, guid: 081ee0063e9c182479c91f84fbf99e78, type: 3}
+    - {fileID: 2800000, guid: b43e4a84e6989524dbf470fa5823ad8a, type: 3}
+    - {fileID: 2800000, guid: 799b617b7a5a4a649a0979250320f5f8, type: 3}
+    - {fileID: 2800000, guid: 86cf799d540b04845a2ee12f51f40fcb, type: 3}
+    - {fileID: 2800000, guid: 72ff82da88a33be4a8d665d1bf5bed46, type: 3}
+    - {fileID: 2800000, guid: 7f646a49335115045b693ed8aa0ccd01, type: 3}
+    smaaAreaTex: {fileID: 2800000, guid: 0d785f242f3183b4aa18ffebb7b77210, type: 3}
+    smaaSearchTex: {fileID: 2800000, guid: 36dc88575ad325e4d9d3018e27d87869, type: 3}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c121dda67d6ca434de6d99eb1cdc26ca, type: 3}
+  m_Name: PortalPosterWindow
+  m_EditorClassIdentifier:
+  windowPre: {fileID: 114061268324235159, guid: 645d2717f81b64b4db94961be407c9ab, type: 2}
+  mask: {fileID: 2100000, guid: 5c7ba6d70df86f0499879678a0491e4b, type: 2}
+  overlay:
+  - {fileID: 2100000, guid: 579fa18f005646d47b2362c261599717, type: 2}
+  - {fileID: 2100000, guid: 579fa18f005646d47b2362c261599717, type: 2}
+  open:
+  - {fileID: 2100000, guid: 579fa18f005646d47b2362c261599717, type: 2}
+  - {fileID: 2100000, guid: 579fa18f005646d47b2362c261599717, type: 2}

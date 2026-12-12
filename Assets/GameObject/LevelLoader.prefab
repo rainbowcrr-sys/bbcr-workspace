@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: LevelLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc530482c6d2893c9756fbb3a530671d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  ld: {fileID: 0}
+  levelAsset: {fileID: 0}
+  extraAsset: {fileID: 0}
+  levelContainer: {fileID: 0}
+  seed: 0
+  seedOffset: 0
+  useSeed: 0
+  generateOnStart: 0
+  generationDelay: 0
+  mapSize: 0
+  mapPref: {fileID: 114589667821646929, guid: b14a0dc0de1e1af46be74b3102f29717, type: 2}
+  environmentControllerPre: {fileID: 0}
+  navQuadPre: {fileID: 4730242686860875, guid: c9f4c0b8bdaacc5438dc09b8c4429fa3, type: 2}
+  roomControllerPre: {fileID: 114703437598541787, guid: 38b6890ed73166b429b8b084487d0104, type: 2}
+  rooms: []
+  plots: []
+  halls: []
+  specialRooms: []
+  activeRoomBuilders: []
+  potentialRoomSpawns: []
+  pickups: []
+  pickupPre: {fileID: 114099118695303065, guid: 94221682fb71a1a4aa1a612800119ab3, type: 2}
+  notebookPre: {fileID: 114099118695303065, guid: 89d731a01647c30448adadb68ffb1820, type: 2}
+  nullDoorPre: {fileID: 0}
+  mapTiles:
+  - {fileID: 114724804207875695, guid: 819c6cc0ea1c71a48bb66e0e1fb8d087, type: 2}
+  - {fileID: 114724804207875695, guid: d6eb51b946fd17a43886053d1aa2e47b, type: 2}
+  - {fileID: 114724804207875695, guid: 262e76341c5a19b4aa1ebb073f3a1256, type: 2}
+  - {fileID: 114724804207875695, guid: 2f85a3f090aab6a43a5586f3d6b10db5, type: 2}
+  - {fileID: 114724804207875695, guid: 1e5bb4e0fe729404fbad4cb8c5d8ae34, type: 2}
+  - {fileID: 114724804207875695, guid: bb9b5e72190817d449dbd6ef21817b64, type: 2}
+  - {fileID: 114724804207875695, guid: a164925cb18a18d44bf75bb5b28581ec, type: 2}
+  - {fileID: 114724804207875695, guid: d6c63cc02ca29a141bd4bfa353cc2fdc, type: 2}
+  - {fileID: 114724804207875695, guid: 5a7b3fc2118caf240864b7e0feb12c07, type: 2}
+  - {fileID: 114724804207875695, guid: 8cd33d5ddb33b404c907cee49912e8e8, type: 2}
+  - {fileID: 114724804207875695, guid: a53356d4e43d6a0499a0eca008caee5d, type: 2}
+  - {fileID: 114724804207875695, guid: 234f7b329417b3c4f8e98a871e7bedc0, type: 2}
+  - {fileID: 114724804207875695, guid: ad55e8b480062d54081253979e312ea6, type: 2}
+  - {fileID: 114724804207875695, guid: d8ce91598e7cca749b768f75c089d2af, type: 2}
+  - {fileID: 114724804207875695, guid: 570721a6948651848a9476b84b2d8523, type: 2}
+  - {fileID: 114724804207875695, guid: ca4fd751d70c90b4fbc7554f877af8eb, type: 2}
+  - {fileID: 114724804207875695, guid: 819c6cc0ea1c71a48bb66e0e1fb8d087, type: 2}
+  levelSize:
+    x: 40
+    z: 40
+  levelCreated: 1
+  levelInProgress: 0
+  doorsFinished: 0
+  debugTileInfo: {fileID: 0}
+  debugTexts: []
+  loadOnStart: 0

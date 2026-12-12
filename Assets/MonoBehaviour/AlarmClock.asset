@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3add3ca74f2ed53ea60d41744f548f, type: 3}
+  m_Name: AlarmClock
+  m_EditorClassIdentifier:
+  item: {fileID: 114618682377417806, guid: 44c8fad45f9005e44b2a09eb5a50e941, type: 2}
+  itemType: 4
+  itemSpriteSmall: {fileID: 21300000, guid: 5df532e572bff864cbe03aa913ceb894, type: 2}
+  itemSpriteLarge: {fileID: 21300000, guid: 0805e9f89bcb8f24690087d722800313, type: 2}
+  nameKey: Itm_AlarmClock
+  descKey: Desc_AlarmClock
+  cost: 35
+  price: 50

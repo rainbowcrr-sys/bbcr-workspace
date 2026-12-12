@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1807d8f4fc396a3f7c5540b7f0514a5e, type: 3}
+  m_Name: ChannelSwapMidiCorruption
+  m_EditorClassIdentifier:
+  corruptions:
+  - useSoundSwap: 1
+    mods: []
+    soundSwapVal: 8
+  - useSoundSwap: 1
+    mods: []
+    soundSwapVal: 16
+  - useSoundSwap: 1
+    mods: []
+    soundSwapVal: 12
+  - useSoundSwap: 1
+    mods: []
+    soundSwapVal: 11
+  - useSoundSwap: 1
+    mods: []
+    soundSwapVal: 3
+  - useSoundSwap: 1
+    mods: []
+    soundSwapVal: 30
+  - useSoundSwap: 1
+    mods: []
+    soundSwapVal: 21
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0
+  - useSoundSwap: 0
+    mods: []
+    soundSwapVal: 0

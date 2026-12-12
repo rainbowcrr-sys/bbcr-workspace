@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: Event_MysteryRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0a9203cfd8fead41468d2bda1dc777, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  eventType: 4
+  ec: {fileID: 0}
+  eventDescKey: Event_MysteryRoom
+  eventIntro: {fileID: 0}
+  eventTime: 0
+  minEventTime: 90
+  maxEventTime: 120
+  descriptionTime: 5
+  room: {fileID: 0}
+  mysteryDoorPre: {fileID: 114372920208702427, guid: 39e4088ecff1d4149bdd011be14e402d, type: 2}
+  mysteryDoors: []
+  items:
+  - selection: {fileID: 11400000, guid: d65f581ab368eef4ea119ba5852fd651, type: 2}
+    weight: 50
+  - selection: {fileID: 11400000, guid: 430cdc171c48e2748a8c79bafebd8eec, type: 2}
+    weight: 50
+  - selection: {fileID: 11400000, guid: 100fe4aea43136f4db63d7c16f1723fc, type: 2}
+    weight: 50
+  roomTex: {fileID: 2800000, guid: 73749a3339177e44c9290ebaf9fbb91d, type: 3}
+  doorMats: {fileID: 11400000, guid: d5ba7ed53ca171149ba43d2b667fef40, type: 2}

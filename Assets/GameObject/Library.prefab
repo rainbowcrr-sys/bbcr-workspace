@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  - component: {fileID: 114618682377417806}
+  - component: {fileID: 114703437598541787}
+  - component: {fileID: 65884547391421755}
+  m_Layer: 0
+  m_Name: Library
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e31afaeab0e832b0fcc9f5423f5a405a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  room: {fileID: 114618682377417806}
+  roomCategory: 5
+  obstacle: 2
+  minSize:
+    x: 10
+    z: 10
+  maxSize:
+    x: 16
+    z: 16
+  stickToHalls: 1
+  mazeGenerator: {fileID: 114703437598541787}
+  doorPre: {fileID: 114243736805655561, guid: 49323dc7da47e4242bf1502d0ad0d792, type: 2}
+  trigger: {fileID: 65884547391421755}
+  items:
+  - selection: {fileID: 11400000, guid: 8ac0007770be50f418f335ba5ae7dfc1, type: 2}
+    weight: 50
+  - selection: {fileID: 11400000, guid: 9dfa384f3a950554ba8bf6f0e5222d2a, type: 2}
+    weight: 75
+  - selection: {fileID: 11400000, guid: 88e9c1258c8c1bc4ca4c3290e178cf3e, type: 2}
+    weight: 75
+  maxEndItems: 2
+  lightSpacing: 3
+--- !u!114 &114618682377417806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 486626ad90620507cb9587c277862e1c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  ec: {fileID: 0}
+  type: 2
+  category: 5
+  dir: 0
+  itemValue: 0
+  value: 25
+  position:
+    x: 0
+    z: 0
+  size:
+    x: 0
+    z: 0
+  maxSize:
+    x: 0
+    z: 0
+  nearbyRooms: 0
+  connectedToHall: 0
+  expandable: 1
+  acceptsExits: 0
+  acceptsPosters: 1
+  offLimits: 0
+  tiles: []
+  connectedRooms: []
+  adjConnectedRooms: []
+  functionObject: {fileID: 0}
+  objectObject: {fileID: 0}
+  doorPre: {fileID: 114243736805655561, guid: 49323dc7da47e4242bf1502d0ad0d792, type: 2}
+  lightPre: {fileID: 4724804207875695, guid: a54449d4afa6d7947803ac62bec3fce9, type: 2}
+  doorMats: {fileID: 11400000, guid: e086ebaa35ddd10478ce2ee9281c8252, type: 2}
+  doors: []
+  doorDirs:
+  itemSpawnPoints: []
+  decorations: []
+  decorSpawnChane: 20
+  spawnItems: 1
+  defaultMat: {fileID: 2100000, guid: 24a8d87b15779c543b0df116aa26d7c8, type: 2}
+  defaultPosterMat: {fileID: 2100000, guid: e23956cadc5bf0a4a845521ec63276a7, type: 2}
+  baseMat: {fileID: 0}
+  posterMat: {fileID: 0}
+  wallMat: {fileID: 2100000, guid: bc9e4202edb94214c83e0a3956f1cdff, type: 2}
+  floorMat: {fileID: 2100000, guid: 9395d9968ff37b34c95d31421825a1d4, type: 2}
+  ceilingMat: {fileID: 2100000, guid: 064bd304d3fe81148b41b6d8b40056e8, type: 2}
+  wallTex: {fileID: 2800000, guid: e84bce04782a5334089bbf1e0f0e1635, type: 3}
+  floorTex: {fileID: 2800000, guid: c3faf599827a8e1428e9d1fd58c60eb4, type: 3}
+  ceilingTex: {fileID: 2800000, guid: eb714aef7280b3441ba1cac4db006955, type: 3}
+  textureAtlas: {fileID: 0}
+  defaultPoster: {fileID: 2800000, guid: 6e87d15352fa9824d98501a7dad7e6ee, type: 3}
+--- !u!114 &114703437598541787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1783a0fcb0d4e13fac7b8255622099, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  activeTiles: []
+  weightedObjects: []
+  objectChance: 0
+  patchesToSpawn: 1
+  minPatchSize: 5
+  maxPatchSize: 7
+  minConnectionsPerPatch: 2
+  maxConnectionsPerPatch: 4
+  maxPatchAttempts: 100
+--- !u!65 &65884547391421755
+BoxCollider:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
