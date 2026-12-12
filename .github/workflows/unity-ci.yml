@@ -1,18 +1,85 @@
 name: Unity 2020 CI
+# Unity Personal 现行政策：只能 Named User Licensing（Unity ID 在线登录）激活，
+# 手动 .alf -> .ulf 离线激活对 Personal 已不可用。
+# 主路径 task=nul：CI 容器用 Unity ID 在线激活后直接打开工程编译，无需任何 .ulf 文件。
 on:
   workflow_dispatch:
     inputs:
       task:
-        description: "activation=生成 .alf 激活请求文件；import=用 Unity 2020.3.38f1 导入并编译工程"
+        description: "nul=Unity ID 在线激活并编译（推荐）；activation=生成 .alf 留档；import=用已存 UNITY_LICENSE 编译"
         required: true
-        default: activation
+        default: nul
         type: choice
         options:
+          - nul
           - activation
           - import
 permissions:
   contents: write
 jobs:
+  # 主路径：账号在线激活（Named User Licensing），不需要下载/粘贴任何许可证文件
+  nul-activate-and-compile:
+    if: ${{ inputs.task == 'nul' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检查 Unity ID 凭据
+        env:
+          UE: ${{ secrets.UNITY_EMAIL }}
+          UP: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -z "$UE" ] || [ -z "$UP" ]; then
+            echo "::error::缺 UNITY_EMAIL / UNITY_PASSWORD。把 Unity ID 邮箱和密码发我，我写进 Secrets 后重跑。"
+            exit 1
+          fi
+          echo "凭据已配置（邮箱长度 ${#UE}）"
+      - name: 探测镜像 tag
+        run: |
+          set -e
+          for T in ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2 ubuntu-2020.3.38f1-base-3; do
+            if docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1; then
+              echo "UNITY_IMAGE_TAG=$T" >> "$GITHUB_ENV"; echo "镜像=$T"; exit 0
+            fi
+          done
+          echo "::error::找不到 Unity 2020.3.38f1 镜像 tag"; exit 1
+      - name: Unity ID 在线激活 + 导入工程 + 编译脚本
+        env:
+          UE: ${{ secrets.UNITY_EMAIL }}
+          UP: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          mkdir -p ci-logs
+          docker run --rm \
+            -v "${{ github.workspace }}:/project" \
+            -e UNITY_EMAIL="$UE" -e UNITY_PASSWORD="$UP" \
+            "unityci/editor:$UNITY_IMAGE_TAG" \
+            bash -lc '
+              set -x
+              echo "== step1: Named User Licensing 在线激活 =="
+              xvfb-run -a unity-editor -batchmode -nographics -quit \
+                -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" \
+                -logFile /dev/stdout 2>&1
+              echo "== step2: 打开工程导入资源并编译 646 个脚本 =="
+              unity-editor -batchmode -nographics -quit \
+                -projectPath /project -logFile /dev/stdout 2>&1
+            ' 2>&1 | tee ci-logs/import.log
+          echo "== 编译错误摘要 ==" | tee -a ci-logs/import.log
+          grep -iE "error CS|Compilation failed|License|entitlement|activation" ci-logs/import.log | head -40 | tee -a ci-logs/import.log || true
+      - name: 回传日志并上传 artifact
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/import.log || true
+          git commit -m "Unity NUL 导入日志 [skip ci]" || true
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Unity_Import_Log
+          path: ci-logs/import.log
+
+  # 留档：生成 .alf（个人版已不支持离线换 .ulf，仅保留探测能力）
   generate-alf:
     if: ${{ inputs.task == 'activation' }}
     runs-on: ubuntu-latest
@@ -24,30 +91,17 @@ jobs:
           set +e
           mkdir -p activation ci-logs
           : > ci-logs/activation.log
-          CAND="ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2 ubuntu-2020.3.38f1-base-3 ubuntu-2020.3.38f1-base-1.0.0 ubuntu-2020.3.38f1-linux-il2cpp-1"
-          TAG=""
-          for T in $CAND; do
-            echo "probe $T" | tee -a ci-logs/activation.log
-            if docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1; then TAG="$T"; break; fi
+          for T in ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2 ubuntu-2020.3.38f1-base-3; do
+            if docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1; then
+              echo "UNITY_IMAGE_TAG=$T" >> "$GITHUB_ENV"; echo "TAG=$T" > ci-logs/image-tag.txt; break
+            fi
           done
-          if [ -z "$TAG" ]; then
-            echo "精确 tag 未命中，列出 Docker Hub 上 2020.3 开头的所有 tag" | tee -a ci-logs/activation.log
-            curl -sL "https://hub.docker.com/v2/repositories/unityci/editor/tags/?page_size=100&name=2020.3" \
-              | python3 -c "import sys,json;d=json.load(sys.stdin);print('\n'.join(x['name'] for x in d.get('results',[])))" \
-              | tee -a ci-logs/activation.log
-            echo "NO_TAG=1" >> "$GITHUB_ENV"
-            echo "TAG=none" > ci-logs/image-tag.txt
-          else
-            echo "UNITY_IMAGE_TAG=$TAG" >> "$GITHUB_ENV"
-            echo "TAG=$TAG" > ci-logs/image-tag.txt
-            echo "找到镜像 $TAG，开始生成 .alf" | tee -a ci-logs/activation.log
-            docker run --rm -v "${{ github.workspace }}/activation:/out" \
-              "unityci/editor:$TAG" \
-              bash -lc 'cd /out && (command -v unity-editor || echo /opt/unity/Editor/Unity) && unity-editor -batchmode -nographics -quit -createManualActivationFile -logFile /dev/stdout' \
-              2>&1 | tee -a ci-logs/activation.log
-            ls -lh activation/ | tee -a ci-logs/activation.log
-          fi
-      - name: 提交 .alf 与日志
+          docker run --rm -v "${{ github.workspace }}/activation:/out" \
+            "unityci/editor:$UNITY_IMAGE_TAG" \
+            bash -lc 'cd /out && unity-editor -batchmode -nographics -quit -createManualActivationFile -logFile /dev/stdout' \
+            2>&1 | tee -a ci-logs/activation.log
+          ls -lh activation/ | tee -a ci-logs/activation.log
+      - name: 提交
         if: always()
         run: |
           git config user.email "bbcr-bot@users.noreply.github.com"
@@ -59,11 +113,10 @@ jobs:
         if: always()
         with:
           name: Unity_Activation_File
-          path: |
-            activation/*.alf
-            ci-logs/*
+          path: activation/*.alf
 
-  import-and-compile:
+  # 备选：用户手上已有 .ulf 全文时直接挂载编译
+  import-with-ulf:
     if: ${{ inputs.task == 'import' }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -74,10 +127,9 @@ jobs:
           ULF: ${{ secrets.UNITY_LICENSE }}
         run: |
           if [ -z "$ULF" ]; then
-            echo "::error::缺少 UNITY_LICENSE。先跑 task=activation，拿 activation/*.alf 到 https://license.unity3d.com/manual 换 .ulf，再把 .ulf 全文存进本仓 Settings > Secrets and variables > Actions > UNITY_LICENSE"
+            echo "::error::缺 UNITY_LICENSE。改用 task=nul（只需 Unity ID 邮箱+密码）。"
             exit 1
           fi
-          echo "UNITY_LICENSE 已配置，长度 ${#ULF}"
           mkdir -p "$RUNNER_TEMP/ulf"
           printf '%s' "$ULF" > "$RUNNER_TEMP/ulf/Unity_lic.ulf"
       - name: 探测镜像 tag
@@ -85,10 +137,10 @@ jobs:
           set -e
           for T in ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2 ubuntu-2020.3.38f1-base-3; do
             if docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1; then
-              echo "UNITY_IMAGE_TAG=$T" >> "$GITHUB_ENV"; echo "镜像=$T"; exit 0
+              echo "UNITY_IMAGE_TAG=$T" >> "$GITHUB_ENV"; exit 0
             fi
           done
-          echo "::error::找不到 Unity 2020.3.38f1 镜像 tag"; exit 1
+          exit 1
       - name: Unity 2020.3.38f1 批量导入 + 脚本编译
         run: |
           mkdir -p ci-logs
@@ -98,9 +150,8 @@ jobs:
             "unityci/editor:$UNITY_IMAGE_TAG" \
             bash -lc 'unity-editor -batchmode -nographics -quit -projectPath /project -logFile /dev/stdout' \
             2>&1 | tee ci-logs/import.log
-      - name: 上传导入日志
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: Unity_Import_Log
           path: ci-logs/import.log
