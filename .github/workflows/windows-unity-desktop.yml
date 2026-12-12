@@ -73,9 +73,8 @@ jobs:
           try { $s=(Invoke-WebRequest http://localhost:6080/vnc.html -UseBasicParsing -TimeoutSec 10).StatusCode; "6080=$s" | Out-File "$root\ci-logs\startup.txt" -Append } catch { "6080=FAIL $_" | Out-File "$root\ci-logs\startup.txt" -Append; Write-Host "6080 未就绪: $_" }
 
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-snapshot.ps1" -WindowStyle Hidden
-          if ($env:ROLE -eq 'primary') {
-            Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-handoff.ps1" -WindowStyle Hidden
-          }
+          # 每台都在 3h45m 时拉起下一台，形成无限接力链
+          Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-handoff.ps1" -WindowStyle Hidden
           Write-Host "ROLE=$env:ROLE"
 
           Write-Host "===== cloudflared tunnel run（前台保持 job 存活）====="
