@@ -1,16 +1,25 @@
 ===== 子域直连（noVNC）=====
-http=530 size=17 time=0.133823
-error code: 1033
+http=200 size=19019 time=0.326809
+<!DOCTYPE html>
+<html lang="en" class="noVNC_loading">
+<head>
 
+    <!--
+    noVNC example: simple example using default UI
+    Copyright (C) 2019 The noVNC authors
+    noVNC is licensed under the MPL 2.0 (see LICENSE.txt)
+    This file is licensed under the 2-Clause BSD license (see LICENSE.
 ===== 路径代理 =====
-http=530 size=7719 time=0.339654
-<!doctype html>
-<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
-<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
-<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
-<!--[if gt IE 8]><!-->
-<html class="no-js" lang="en-US">
-  
+http=200 size=19019 time=0.155268
+<!DOCTYPE html>
+<html lang="en" class="noVNC_loading">
+<head>
+
+    <!--
+    noVNC example: simple example using default UI
+    Copyright (C) 2019 The noVNC authors
+    noVNC is licensed under the MPL 2.0 (see LICENSE.txt)
+    This file is licensed under the 2-Clause BSD license (see LICENSE.
 ===== DNS 解析 =====
 Server:		127.0.0.53
 Address:	127.0.0.53#53
@@ -26,7 +35,8 @@ Name:	windows-actions.rainbowcrrsys.de5.net
 Address: 2606:4700:3034::ac43:85a8
 ===== Tunnel connector =====
 tunnel success= True
-connectors= 0
+connectors= 1
+   b5b03061-a56b-4df5-a11e-629328a98002 pending_reconnect= None origin_ip= None colo= None
 tunnel errors= []
 dns records:
 dns errors= []
@@ -34,7 +44,8 @@ worker routes:
 routes errors= []
 ===== Worker 路由 =====
 tunnel success= True
-connectors= 0
+connectors= 1
+   b5b03061-a56b-4df5-a11e-629328a98002 pending_reconnect= None origin_ip= None colo= None
 tunnel errors= []
 dns records:
 dns errors= []
