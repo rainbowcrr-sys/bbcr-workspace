@@ -59,6 +59,7 @@ jobs:
           $ErrorActionPreference = 'Continue'
           $root = $env:GITHUB_WORKSPACE
           New-Item -ItemType Directory -Force C:\run | Out-Null
+          New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
 
           New-Item -Path "HKLM:\SOFTWARE\TightVNC\Server" -Force | Out-Null
           Set-ItemProperty "HKLM:\SOFTWARE\TightVNC\Server" -Name "UseVncAuthentication" -Value 0 -Type DWord
@@ -69,7 +70,7 @@ jobs:
 
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-start-novnc.ps1" -WindowStyle Hidden
           Start-Sleep -Seconds 6
-          try { (Invoke-WebRequest http://localhost:6080/vnc.html -UseBasicParsing -TimeoutSec 10).StatusCode } catch { Write-Host "6080 未就绪: $_" }
+          try { $s=(Invoke-WebRequest http://localhost:6080/vnc.html -UseBasicParsing -TimeoutSec 10).StatusCode; "6080=$s" | Out-File "$root\ci-logs\startup.txt" -Append } catch { "6080=FAIL $_" | Out-File "$root\ci-logs\startup.txt" -Append; Write-Host "6080 未就绪: $_" }
 
           Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-snapshot.ps1" -WindowStyle Hidden
           if ($env:ROLE -eq 'primary') {
@@ -79,7 +80,7 @@ jobs:
 
           Write-Host "===== cloudflared tunnel run（前台保持 job 存活）====="
           while ($true) {
-            cloudflared tunnel run --token $env:TUNNEL_TOKEN --no-autoupdate 2>&1
+            cloudflared tunnel run --token $env:TUNNEL_TOKEN 2>&1 | Tee-Object -FilePath "$root\ci-logs\cloudflared.log" -Append
             Write-Host "cloudflared 退出，10 秒后重连"
             Start-Sleep -Seconds 10
           }
