@@ -1,0 +1,139 @@
+Unable to find image 'unityci/editor:ubuntu-2020.3.38f1-base-1' locally
+ubuntu-2020.3.38f1-base-1: Pulling from unityci/editor
+4e98761bbdfc: Pulling fs layer
+a3e656ccea24: Pulling fs layer
+8ddc836c4f93: Pulling fs layer
+5ec23ef88872: Pulling fs layer
+0c5227665c11: Pulling fs layer
+5f229d300ac9: Pulling fs layer
+0c01044c00df: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+0ff97273e549: Pulling fs layer
+c96d019dbd98: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+57134dc70b09: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+4e98761bbdfc: Download complete
+c96d019dbd98: Download complete
+57134dc70b09: Download complete
+5ec23ef88872: Download complete
+5f229d300ac9: Download complete
+0ff97273e549: Download complete
+0c01044c00df: Download complete
+e1921d77c068: Download complete
+0c5227665c11: Download complete
+8ddc836c4f93: Download complete
+0c5227665c11: Pull complete
+4e98761bbdfc: Pull complete
+8ddc836c4f93: Pull complete
+c96d019dbd98: Pull complete
+57134dc70b09: Pull complete
+0ff97273e549: Pull complete
+0c01044c00df: Pull complete
+a3e656ccea24: Download complete
+a3e656ccea24: Pull complete
+5ec23ef88872: Pull complete
+5f229d300ac9: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:430759d68252242c03952c062bb6b8f40b5b053d6f2f3b453f2becf0725683ae
+Status: Downloaded newer image for unityci/editor:ubuntu-2020.3.38f1-base-1
+mesg: ttyname failed: Inappropriate ioctl for device
+== step1: Named User Licensing 在线激活 ==
+Unity Editor version:    2020.3.38f1 (8f5fde82e2dc)
+Branch:                  2020.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
+Kernel version:          7.0.0-1020-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+[LicensingClient] Channel doesn't exist: "LicenseClient-root"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 60)
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.43s, validation: 0.04s, handshake: 0.00s)
+[Licensing::Module] Connected to LicensingClient (PId: 60, launch time: 0.00, total connection time: 0.47s)
+Entitlement-based licensing initiated
+[LicensingClient] Licenses updated successfully
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+User 3369220892@qq.com logged in successfully
+
+LICENSE SYSTEM [20261212 2:3:40] Starting license activation with account 3369220892@qq.com
+
+
+LICENSE SYSTEM [20261212 2:3:40] Opening https://license.unity3d.com/update/poll?cmd=9&tx_id=7377b76e42741153aba804177da9d01c
+
+
+LICENSE SYSTEM [20261212 2:3:40] Posting <?xml version="1.0" encoding="UTF-8"?><root><SystemInfo><IsoCode>C.UTF</IsoCode><UserName>(unset)</UserName><OperatingSystem>Linux 7.0 Ubuntu 18.04 64bit</OperatingSystem><OperatingSystemNumeric>700</OperatingSystemNumeric><ProcessorType>AMD EPYC 9V45 96-Core Processor</ProcessorType><ProcessorSpeed>4315</ProcessorSpeed><ProcessorCount>4</ProcessorCount><ProcessorCores>4</ProcessorCores><PhysicalMemoryMB>15983</PhysicalMemoryMB><ComputerName>041037963c3b</ComputerName><ComputerModel>PC</ComputerModel><UnityVersion>2020.3.38f1</UnityVersion><SupportedLicenseVersion>6.x</SupportedLicenseVersion></SystemInfo><License id="Terms"><MachineID Value="D7nTUnjNAmtsUMcnoyrqkgIbYdM=" /><MachineBindings><Binding Key="1" Value="576562626572264761624c65526f7578" /><Binding Key="2" Value="576562626572264761624c65526f7578" /></MachineBindings><UnityVersion Value="2020.3.38f1" /></License></root>
+
+
+LICENSE SYSTEM [20261212 2:3:41] Received https://license.unity3d.com/update/poll?cmd=9&tx_id=7377b76e42741153aba804177da9d01c
+
+LICENSE SYSTEM [20261212 2:3:41] Headers:
+    HTTP/1.1 200 OK
+    Vary: Accept-Encoding
+    Content-Encoding: deflate
+    sc-token-expires-in: 7251
+    Cache-Control: no-cache, no-store, must-revalidate
+    Pragma: no-cache
+    Expires: 0
+    sc-request-id: 5b0547af-cf16-4156-b45b-5d34e08bfc14
+    Content-Type: text/plain
+    Content-Length: 117
+    
+
+Cancelling DisplayDialog: Failed to activate/update license Timeout occured while trying to update license. Please try again later or contact support@unity3d.com
+This should not be called in batch mode.
+== step1 结束，检查许可文件 ==
+total 8
+drwxr-xr-x 2 root root 4096 Dec 12 02:03 .
+drwxr-xr-x 3 root root 4096 Dec 12 02:03 ..
+== step2: 打开工程导入资源并编译 646 个脚本 ==
+Unity Editor version:    2020.3.38f1 (8f5fde82e2dc)
+Branch:                  2020.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
+Kernel version:          7.0.0-1020-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+[LicensingClient] Channel doesn't exist: "LicenseClient-root"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 120)
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.35s, validation: 0.04s, handshake: 0.00s)
+[Licensing::Module] Connected to LicensingClient (PId: 120, launch time: 0.00, total connection time: 0.39s)
+Entitlement-based licensing initiated
+[LicensingClient] Licenses updated successfully
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Cancelling DisplayDialog: Failed to activate/update license Missing or bad username or password. Please try again using valid credentials or contact support@unity3d.com
+This should not be called in batch mode.
+== 编译错误摘要 ==
+[LicensingClient] Channel doesn't exist: "LicenseClient-root"
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.43s, validation: 0.04s, handshake: 0.00s)
+Entitlement-based licensing initiated
+[LicensingClient] Licenses updated successfully
+LICENSE SYSTEM [20261212 2:3:40] Starting license activation with account 3369220892@qq.com
+LICENSE SYSTEM [20261212 2:3:40] Opening https://license.unity3d.com/update/poll?cmd=9&tx_id=7377b76e42741153aba804177da9d01c
+LICENSE SYSTEM [20261212 2:3:40] Posting <?xml version="1.0" encoding="UTF-8"?><root><SystemInfo><IsoCode>C.UTF</IsoCode><UserName>(unset)</UserName><OperatingSystem>Linux 7.0 Ubuntu 18.04 64bit</OperatingSystem><OperatingSystemNumeric>700</OperatingSystemNumeric><ProcessorType>AMD EPYC 9V45 96-Core Processor</ProcessorType><ProcessorSpeed>4315</ProcessorSpeed><ProcessorCount>4</ProcessorCount><ProcessorCores>4</ProcessorCores><PhysicalMemoryMB>15983</PhysicalMemoryMB><ComputerName>041037963c3b</ComputerName><ComputerModel>PC</ComputerModel><UnityVersion>2020.3.38f1</UnityVersion><SupportedLicenseVersion>6.x</SupportedLicenseVersion></SystemInfo><License id="Terms"><MachineID Value="D7nTUnjNAmtsUMcnoyrqkgIbYdM=" /><MachineBindings><Binding Key="1" Value="576562626572264761624c65526f7578" /><Binding Key="2" Value="576562626572264761624c65526f7578" /></MachineBindings><UnityVersion Value="2020.3.38f1" /></License></root>
+LICENSE SYSTEM [20261212 2:3:41] Received https://license.unity3d.com/update/poll?cmd=9&tx_id=7377b76e42741153aba804177da9d01c
+LICENSE SYSTEM [20261212 2:3:41] Headers:
+Cancelling DisplayDialog: Failed to activate/update license Timeout occured while trying to update license. Please try again later or contact support@unity3d.com
+[LicensingClient] Channel doesn't exist: "LicenseClient-root"
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.35s, validation: 0.04s, handshake: 0.00s)
+Entitlement-based licensing initiated
+[LicensingClient] Licenses updated successfully
+Cancelling DisplayDialog: Failed to activate/update license Missing or bad username or password. Please try again using valid credentials or contact support@unity3d.com
