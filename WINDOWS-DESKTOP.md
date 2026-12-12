@@ -129,3 +129,19 @@ Unity 里没 Ctrl+S 的内容不进 git。**切机前保存**。新旧机重叠�
 - `win-language-pack.ps1`（后台）：慢慢下载 zh-CN 语言包与功能，日志
   `ci-logs/language-pack.txt` 由快照回传。
 桌面因此能很快进去用，语言包在后台补齐。
+
+## 再补：step 为什么曾整段失败
+
+日志实证：中文设置**全部成功**（`Set-WinUserLanguageList=zh-Hans-CN`、
+`Get-WinUILanguageOverride=zh-Hans-CN`、欢迎屏/新用户注册表写入完成），
+但 `net user runneradmin <新密码>` 被 Windows 拒绝（System error 1322，
+禁止改动管理账户），native 命令留下 `$LASTEXITCODE=1`，GitHub Actions 据此把整个
+step 判失败，后面的「起 VNC」被 skipped，VM 直接没了。
+修法：不再碰 runneradmin，改为新建本地管理员 `bbcr` 专供自动登录；
+step 加 `continue-on-error: true` 且末尾 `$LASTEXITCODE=0`。
+
+**中文生效边界（实测）**：`Get-WinUserLanguageList` 与 UI 覆盖已是 zh-Hans-CN，
+但 `Get-Culture` / `Get-WinSystemLocale` 在当前已登录会话仍读 en-US——这两项
+Windows 规定要**重新登录/重启**才切。所以：新账户 bbcr 首次登录会拿到
+HKU\.DEFAULT 里写好的中文默认，当前会话里新开的应用用 UI 覆盖，
+语言包由后台脚本补齐。别再手动在系统设置里改语言/注销。
