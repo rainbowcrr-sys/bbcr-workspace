@@ -1,0 +1,67 @@
+===== Secret 检查 =====
+TUNNEL_TOKEN 长度=240
+===== choco 安装 cloudflared =====
+cloudflared v2026.12.0 [Approved]
+cloudflared package files install completed. Performing other installation steps.
+Downloading cloudflared 64 bit
+  from 'https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-windows-amd64.exe'
+
+Download of cloudflared.exe (53.01 MB) completed.
+Hashes match.
+C:\ProgramData\chocolatey\lib\cloudflared\tools\cloudflared.exe
+ ShimGen has successfully created a shim for cloudflared.exe
+ The install of cloudflared was successful.
+  Software install location not explicitly set, it could be in package or
+  default install location of installer.
+
+Chocolatey installed 1/1 packages. 
+ See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+===== 找可执行文件 =====
+cloudflared path=C:\ProgramData\Chocolatey\bin\cloudflared.exe
+===== version =====
+cloudflared version 2026.12.0 (built 2026-12-03T06:32 UTC)
+===== 起隧道 25 秒，抓输出 =====
+进程退出=True
+---- stdout ----
+Incorrect Usage: flag provided but not defined: -no-autoupdate
+
+NAME:
+  cloudflared tunnel run - Proxy a local web server by running the given tunnel
+
+USAGE:
+  cloudflared tunnel [tunnel command options] run [subcommand options] [TUNNEL]
+
+DESCRIPTION:
+  Runs the tunnel identified by name or UUID, creating highly available connections
+  between your server and the Cloudflare edge. You can provide name or UUID of tunnel to run either as the
+  last command line argument or in the configuration file using "tunnel: TUNNEL".
+
+  This command requires the tunnel credentials file created when "cloudflared tunnel create" was run,
+  however it does not need access to cert.pem from "cloudflared login" if you identify the tunnel by UUID.
+  If you experience other problems running the tunnel, "cloudflared tunnel cleanup" may help by removing
+  any old connection records.
+
+
+TUNNEL COMMAND OPTIONS:
+   --config value           Specifies a config file in YAML format.
+   --origincert value       Path to the certificate generated for your origin when you run cloudflared login. [%TUNNEL_ORIGIN_CERT%]
+   --autoupdate-freq value  Autoupdate frequency. Default is 24h0m0s. (default: 24h0m0s)
+   --no-autoupdate          Disable periodic check for updates, restarting the server with the new version. (default: false) [%NO_AUTOUPDATE%]
+   --no-prechecks           Skip connectivity pre-checks at startup. (default: false) [%TUNNEL_NO_PRECHECKS%]
+   --metrics value          Listen address for metrics reporting. If no address is passed cloudflared will try to bind to [localhost:20241 localhost:20242 localhost:20243 localhost:20244 localhost:20245].
+If all are unavailable, a random port will be used. Note that when running cloudflared from an virtual
+environment the default address binds to all interfaces, hence, it is important to isolate the host
+and virtualized host network stacks from each other (default: "localhost:0") [%TUNNEL_METRICS%]
+   --pidfile value                                     Write the application's PID to this file after first successful connection. [%TUNNEL_PIDFILE%]
+   --loglevel value                                    Application logging level {debug, info, warn, error, fatal}. At debug level cloudflared will log request URL, method, protocol, content length, as well as, all request and response headers. This can expose sensitive information in your logs. (default: "info") [%TUNNEL_LOGLEVEL%]
+   --transport-loglevel value, --proto-loglevel value  DEPRECATED. No longer has any effect. (default: "info") [%TUNNEL_PROTO_LOGLEVEL%, %TUNNEL_TRANSPORT_LOGLEVEL%]
+   --logfile value                                     Save application log to this file for reporting issues. [%TUNNEL_LOGFILE%]
+   --log-directory value                               Save application log to this directory for reporting issues. [%TUNNEL_LOGDIRECTORY%]
+   --trace-output value                                Name of trace output file, generated when cloudflared stops. [%TUNNEL_TRACE_OUTPUT%]
+   --output value                                      Output format for the logs (default, json) (default: "default") [%TUNNEL_MANAGEMENT_OUTPUT%, %TUNNEL_LOG_OUTPUT%]
+  
+SUBCOMMAND OPTIONS:
+  --credentials-file value, --cred-file value  Filepath at which to read/write the tunnel credentials [%TUNNEL_CRED_FILE%]
+  --credentials-contents value                 Contents of the tunnel credentials JSON file to use. When provided along with credentials-file, this will take precedence. [%TUNNEL_CRED_CONTENTS%]
+---- stderr ----
+===== 完成 =====
