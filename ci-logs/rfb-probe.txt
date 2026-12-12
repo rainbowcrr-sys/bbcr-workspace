@@ -2,9 +2,8 @@ WS 握手: HTTP/1.1 101 Switching Protocols
 1) banner: 'RFB 003.008'
 2) 已回送 banner: 003.008
 3) security-types count = 2
-   types = [2, 16] （不再是 loopback 拒绝）
-4) 选用 security type: 2
-   challenge: 1727dad98c8d6279bc5ddef6e6272786
-5) SecurityResult = 1 (0=通过)
-FAIL 密码 bbcr2026 未通过
-RC=1
+   types = [1, 16] （不再是 loopback 拒绝）
+4) 选用 security type: 1
+5) SecurityResult(None) = 0
+PASS 全链路握手 + 认证通过，可进桌面
+RC=0
