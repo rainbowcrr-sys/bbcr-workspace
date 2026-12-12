@@ -43,3 +43,12 @@
 - `.github/workflows/entry-probe.yml` — 入口与 connector 连通性探测
 - `cloudflare/worker.js` / `wrangler.toml` — 前缀剥离与链接改写
 - `scripts/win-*.ps1` — VNC / 快照 / 接力
+
+## 手机端两点补充
+
+- 若看到 "Sorry, loopback connections are not enabled"：这是 TightVNC 服务端拒绝 loopback 连接，
+  已通过注册表 `AllowLoopback=1` 修好，重启桌面 run 后生效。
+- 手机 WebView 不支持 Fullscreen API，noVNC 1.7 点全屏按钮会报
+  `Fullscreen is not supported`；已注入兜底脚本并隐藏全屏按钮。
+- 精简入口（无设置面板、无全屏按钮，手机更顺手）：
+  https://windows-actions.rainbowcrrsys.de5.net/vnc_lite.html?path=websockify&autoconnect=1&resize=scale
