@@ -52,3 +52,23 @@
   `Fullscreen is not supported`；已注入兜底脚本并隐藏全屏按钮。
 - 精简入口（无设置面板、无全屏按钮，手机更顺手）：
   https://windows-actions.rainbowcrrsys.de5.net/vnc_lite.html?path=websockify&autoconnect=1&resize=scale
+
+## 12:54 那次"还是 loopback 拒绝"的根因（重要更正）
+
+上一版我说"修好了"是错的，两个原因：
+
+1. **验证是假的**：旧自检只收到 `RFB 003.008` banner 就宣布 PASS。
+   而 `Sorry, loopback connections are not enabled` 是在**下一步 Security 协商**
+   （服务端返回 security-types=0 + reason 字符串）才出现的。压根没验到失败点。
+2. **注册表没被读进去**：choco 装 TightVNC 时服务已用默认配置启动，
+   我后来才写 `AllowLoopback=1`；TightVNC 只在进程启动时读注册表，
+   所以改了等于没改。TightVNC 官方键名就是 `AllowLoopback`。
+
+本版改为：按 5900 实际监听 PID 杀干净 → 写注册表 → 应用模式重启 →
+websockify 连本机真实网卡 IP（源地址非 loopback，双保险）；
+自检重写成完整 RFB 3.8 协商，必须读到 security-types > 0 才算通过。
+
+另外预置了一个已知 VNC 密码 `bbcr2026`（DES 值写进注册表），
+防止 `UseVncAuthentication=0` 仍未生效时卡在密码框。
+带密码的入口：
+https://windows-actions.rainbowcrrsys.de5.net/vnc.html?password=bbcr2026&autoconnect=1&resize=scale
