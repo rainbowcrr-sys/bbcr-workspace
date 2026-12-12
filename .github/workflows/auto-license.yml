@@ -1,0 +1,92 @@
+name: Unity 自动许可 + 导入编译
+# 全自动：用 Unity ID 登录官方手动激活页，把 activation/*.alf 换成 .ulf，
+# 写进 UNITY_LICENSE Secret，并在同一次运行里挂载 .ulf 导入工程、编译脚本。
+# 不需要你下载任何文件、不需要开网页。
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  auto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检查凭据与 .alf
+        env:
+          UE: ${{ secrets.UNITY_EMAIL }}
+          UP: ${{ secrets.UNITY_PASSWORD }}
+          PP: ${{ secrets.PUSH_PAT }}
+        run: |
+          mkdir -p ci-logs license-out
+          if [ -z "$UE" ] || [ -z "$UP" ]; then echo "::error::缺 UNITY_EMAIL/UNITY_PASSWORD"; exit 1; fi
+          test -f activation/Unity_v2020.3.38f1.alf || { echo "::error::缺 .alf"; exit 1; }
+          echo "凭据与 .alf 就绪"
+      - name: headless 浏览器登录 Unity 账号并换取 .ulf
+        env:
+          UE: ${{ secrets.UNITY_EMAIL }}
+          UP: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set +e
+          IMG="ghcr.io/whileloop99/unity-license-activator:latest"
+          docker pull "$IMG" 2>&1 | tee ci-logs/pull.log
+          docker run --rm \
+            -v "${{ github.workspace }}/activation:/alf:ro" \
+            -v "${{ github.workspace }}/license-out:/out" \
+            "$IMG" \
+            --email="$UE" --password="$UP" \
+            --alf=/alf/Unity_v2020.3.38f1.alf \
+            --output=/out 2>&1 | tee ci-logs/auto-license.log
+          echo "== 输出目录 ==" | tee -a ci-logs/auto-license.log
+          ls -lhR license-out/ | tee -a ci-logs/auto-license.log
+          # 脱敏
+          sed -i "s|$UP|[REDACTED]|g; s|$UE|[EMAIL]|g" ci-logs/auto-license.log || true
+          ULF=$(find license-out -iname '*.ulf' -type f | head -1)
+          if [ -n "$ULF" ]; then
+            echo "ULF_PATH=$ULF" >> "$GITHUB_ENV"
+            echo "拿到许可证: $ULF ($(stat -c%s "$ULF") 字节)"
+          else
+            echo "未生成 .ulf，详见 ci-logs/auto-license.log 与 license-out/error.html"
+          fi
+      - name: 持久化 UNITY_LICENSE Secret
+        if: env.ULF_PATH != ''
+        env:
+          PP: ${{ secrets.PUSH_PAT }}
+        run: |
+          echo "$PP" | gh auth login --with-token
+          gh secret set UNITY_LICENSE --repo rainbowcrr-sys/bbcr-workspace < "$ULF_PATH"
+          echo "UNITY_LICENSE 已写入 Secret"
+      - name: 挂载 .ulf 用 Unity 2020.3.38f1 导入并编译
+        if: env.ULF_PATH != ''
+        run: |
+          set +e
+          TAG=""
+          for T in ubuntu-2020.3.38f1-base-1 ubuntu-2020.3.38f1-base-0 ubuntu-2020.3.38f1-base-2; do
+            if docker manifest inspect "unityci/editor:$T" >/dev/null 2>&1; then TAG="$T"; break; fi
+          done
+          [ -z "$TAG" ] && { echo "镜像未找到"; exit 1; }
+          echo "镜像=$TAG" | tee -a ci-logs/import.log
+          cp "$ULF_PATH" /tmp/Unity_lic.ulf
+          docker run --rm \
+            -v "${{ github.workspace }}:/project" \
+            -v /tmp/Unity_lic.ulf:/root/.local/share/unity3d/Unity/Unity_lic.ulf:ro \
+            "unityci/editor:$TAG" \
+            bash -lc 'unity-editor -batchmode -nographics -quit -projectPath /project -logFile /dev/stdout' \
+            2>&1 | tee -a ci-logs/import.log
+          echo "== 编译错误摘要 ==" | tee -a ci-logs/import.log
+          grep -iE "error CS|Compilation failed|License|Aborting batchmode" ci-logs/import.log | head -40 | tee -a ci-logs/import.log || true
+      - name: 回传日志
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add ci-logs/ || true
+          git commit -m "自动许可与导入日志 [skip ci]" || true
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Unity_Auto_License_Logs
+          path: |
+            ci-logs/
+            license-out/
