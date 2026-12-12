@@ -1,0 +1,322 @@
+﻿2026-12-12T08:47:03.5381631Z Current runner version: '2.338.2'
+2026-12-12T08:47:03.5417485Z ##[group]Runner Image Provisioner
+2026-12-12T08:47:03.5418713Z Hosted Compute Agent
+2026-12-12T08:47:03.5419736Z Version: 20261207.648
+2026-12-12T08:47:03.5420738Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-12T08:47:03.5422863Z Build Date: 2026-12-07T12:11:09Z
+2026-12-12T08:47:03.5423959Z Worker ID: {ef6b8681-cc10-42fd-88f3-338b9bb3964b}
+2026-12-12T08:47:03.5425780Z Region: westus3
+2026-12-12T08:47:03.5426395Z Cloud: Azure
+2026-12-12T08:47:03.5426931Z ##[endgroup]
+2026-12-12T08:47:03.5428408Z ##[group]Operating System
+2026-12-12T08:47:03.5429142Z Microsoft Windows Server 2025
+2026-12-12T08:47:03.5429755Z 10.0.26100
+2026-12-12T08:47:03.5430240Z Datacenter
+2026-12-12T08:47:03.5430751Z ##[endgroup]
+2026-12-12T08:47:03.5431265Z ##[group]Runner Image
+2026-12-12T08:47:03.5431839Z Image: windows-2025-vs2026
+2026-12-12T08:47:03.5432396Z Version: 20261207.335.1
+2026-12-12T08:47:03.5433805Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-12T08:47:03.5435409Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-12T08:47:03.5436414Z ##[endgroup]
+2026-12-12T08:47:03.5437461Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T08:47:03.5439291Z Contents: write
+2026-12-12T08:47:03.5439904Z Metadata: read
+2026-12-12T08:47:03.5440446Z ##[endgroup]
+2026-12-12T08:47:03.5442770Z Secret source: Actions
+2026-12-12T08:47:03.5443758Z Cache mode: write
+2026-12-12T08:47:03.5444715Z Prepare workflow directory
+2026-12-12T08:47:03.6054134Z Prepare all required actions
+2026-12-12T08:47:03.6128287Z Getting action download info
+2026-12-12T08:47:03.9781327Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T08:47:04.2137179Z Complete job name: desktop
+2026-12-12T08:47:04.3769070Z ##[group]Run actions/checkout@v4
+2026-12-12T08:47:04.3770212Z with:
+2026-12-12T08:47:04.3770711Z   fetch-depth: 0
+2026-12-12T08:47:04.3771224Z   repository: rainbowcrr-sys/bbcr-workspace
+2026-12-12T08:47:04.3775727Z   token: ***
+2026-12-12T08:47:04.3776187Z   ssh-strict: true
+2026-12-12T08:47:04.3776642Z   ssh-user: git
+2026-12-12T08:47:04.3777115Z   persist-credentials: true
+2026-12-12T08:47:04.3777624Z   clean: true
+2026-12-12T08:47:04.3778086Z   sparse-checkout-cone-mode: true
+2026-12-12T08:47:04.3778626Z   fetch-tags: false
+2026-12-12T08:47:04.3779095Z   show-progress: true
+2026-12-12T08:47:04.3779574Z   lfs: false
+2026-12-12T08:47:04.3780020Z   submodules: false
+2026-12-12T08:47:04.3780489Z   set-safe-directory: true
+2026-12-12T08:47:04.3781018Z   allow-unsafe-pr-checkout: false
+2026-12-12T08:47:04.3782235Z env:
+2026-12-12T08:47:04.3782932Z   GH_TOKEN: ***
+2026-12-12T08:47:04.3785469Z   TUNNEL_TOKEN: ***
+2026-12-12T08:47:04.3785935Z   ROLE: primary
+2026-12-12T08:47:04.3786430Z ##[endgroup]
+2026-12-12T08:47:04.5282760Z Syncing repository: rainbowcrr-sys/bbcr-workspace
+2026-12-12T08:47:04.5284874Z ##[group]Getting Git version info
+2026-12-12T08:47:04.5285707Z Working directory is 'D:\a\bbcr-workspace\bbcr-workspace'
+2026-12-12T08:47:04.6334411Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T08:47:04.9888345Z git version 2.56.1.windows.2
+2026-12-12T08:47:04.9943728Z ##[endgroup]
+2026-12-12T08:47:04.9964715Z Temporarily overriding HOME='D:\a\_temp\ca436c32-2338-44b7-90e9-bd64e88abfb7' before making global git config changes
+2026-12-12T08:47:04.9966216Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T08:47:04.9975483Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\bbcr-workspace\bbcr-workspace
+2026-12-12T08:47:05.0667617Z Deleting the contents of 'D:\a\bbcr-workspace\bbcr-workspace'
+2026-12-12T08:47:05.0675431Z ##[group]Initializing the repository
+2026-12-12T08:47:05.0684657Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\bbcr-workspace\bbcr-workspace
+2026-12-12T08:47:05.1538829Z Initialized empty Git repository in D:/a/bbcr-workspace/bbcr-workspace/.git/
+2026-12-12T08:47:05.1583955Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-12T08:47:05.2354808Z ##[endgroup]
+2026-12-12T08:47:05.2356059Z ##[group]Disabling automatic garbage collection
+2026-12-12T08:47:05.2365736Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-12T08:47:05.2738930Z ##[endgroup]
+2026-12-12T08:47:05.2740132Z ##[group]Setting up auth
+2026-12-12T08:47:05.2751910Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T08:47:05.3126949Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T08:47:06.8348597Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T08:47:06.8752384Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T08:47:07.4748668Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T08:47:07.5152446Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-12T08:47:08.0796907Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-12T08:47:08.1189053Z ##[endgroup]
+2026-12-12T08:47:08.1205040Z ##[group]Fetching the repository
+2026-12-12T08:47:08.1206119Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-12T08:47:12.1457051Z From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-12T08:47:12.1457926Z  * [new branch]      main       -> origin/main
+2026-12-12T08:47:12.1513235Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/main
+2026-12-12T08:47:12.1968311Z   origin/main
+2026-12-12T08:47:12.2016660Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/main
+2026-12-12T08:47:12.2439665Z cfccbfbfaed75620cd94e6a8bb1c02f776b729ab
+2026-12-12T08:47:12.2479866Z ##[endgroup]
+2026-12-12T08:47:12.2480541Z ##[group]Determining the checkout info
+2026-12-12T08:47:12.2482706Z ##[endgroup]
+2026-12-12T08:47:12.2492211Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-12T08:47:12.2988409Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-12T08:47:12.3366745Z ##[group]Checking out the ref
+2026-12-12T08:47:12.3376288Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-12T08:47:13.4122999Z Updating files:   7% (610/7819)
+2026-12-12T08:47:13.4474389Z Updating files:   8% (626/7819)
+2026-12-12T08:47:13.8255161Z Updating files:   9% (704/7819)
+2026-12-12T08:47:13.8459606Z Updating files:  10% (782/7819)
+2026-12-12T08:47:13.8695957Z Updating files:  11% (861/7819)
+2026-12-12T08:47:13.8962824Z Updating files:  12% (939/7819)
+2026-12-12T08:47:13.9162018Z Updating files:  13% (1017/7819)
+2026-12-12T08:47:13.9349134Z Updating files:  14% (1095/7819)
+2026-12-12T08:47:13.9516082Z Updating files:  15% (1173/7819)
+2026-12-12T08:47:13.9700050Z Updating files:  16% (1252/7819)
+2026-12-12T08:47:13.9891597Z Updating files:  17% (1330/7819)
+2026-12-12T08:47:14.0094261Z Updating files:  18% (1408/7819)
+2026-12-12T08:47:14.0271658Z Updating files:  19% (1486/7819)
+2026-12-12T08:47:14.0426220Z Updating files:  20% (1564/7819)
+2026-12-12T08:47:14.0587334Z Updating files:  21% (1642/7819)
+2026-12-12T08:47:14.0744107Z Updating files:  22% (1721/7819)
+2026-12-12T08:47:14.0900143Z Updating files:  23% (1799/7819)
+2026-12-12T08:47:14.1053801Z Updating files:  24% (1877/7819)
+2026-12-12T08:47:14.1209173Z Updating files:  25% (1955/7819)
+2026-12-12T08:47:14.1407666Z Updating files:  26% (2033/7819)
+2026-12-12T08:47:14.1609421Z Updating files:  27% (2112/7819)
+2026-12-12T08:47:14.1786778Z Updating files:  28% (2190/7819)
+2026-12-12T08:47:14.1956553Z Updating files:  29% (2268/7819)
+2026-12-12T08:47:14.2164188Z Updating files:  30% (2346/7819)
+2026-12-12T08:47:14.2360434Z Updating files:  31% (2424/7819)
+2026-12-12T08:47:14.2566470Z Updating files:  32% (2503/7819)
+2026-12-12T08:47:14.2732682Z Updating files:  33% (2581/7819)
+2026-12-12T08:47:14.2914468Z Updating files:  34% (2659/7819)
+2026-12-12T08:47:14.3115165Z Updating files:  35% (2737/7819)
+2026-12-12T08:47:14.3345962Z Updating files:  36% (2815/7819)
+2026-12-12T08:47:14.3509632Z Updating files:  37% (2894/7819)
+2026-12-12T08:47:14.3689286Z Updating files:  38% (2972/7819)
+2026-12-12T08:47:14.3845170Z Updating files:  39% (3050/7819)
+2026-12-12T08:47:14.4092283Z Updating files:  40% (3128/7819)
+2026-12-12T08:47:14.4107366Z Updating files:  40% (3198/7819)
+2026-12-12T08:47:14.4329355Z Updating files:  41% (3206/7819)
+2026-12-12T08:47:14.4585058Z Updating files:  42% (3284/7819)
+2026-12-12T08:47:14.5164163Z Updating files:  43% (3363/7819)
+2026-12-12T08:47:14.5351585Z Updating files:  44% (3441/7819)
+2026-12-12T08:47:14.5549305Z Updating files:  45% (3519/7819)
+2026-12-12T08:47:14.5751846Z Updating files:  46% (3597/7819)
+2026-12-12T08:47:14.5947984Z Updating files:  47% (3675/7819)
+2026-12-12T08:47:14.6161830Z Updating files:  48% (3754/7819)
+2026-12-12T08:47:14.6379907Z Updating files:  49% (3832/7819)
+2026-12-12T08:47:14.6537974Z Updating files:  50% (3910/7819)
+2026-12-12T08:47:14.6684428Z Updating files:  51% (3988/7819)
+2026-12-12T08:47:14.6840851Z Updating files:  52% (4066/7819)
+2026-12-12T08:47:14.8021523Z Updating files:  53% (4145/7819)
+2026-12-12T08:47:14.8169795Z Updating files:  54% (4223/7819)
+2026-12-12T08:47:14.8340027Z Updating files:  55% (4301/7819)
+2026-12-12T08:47:14.8489328Z Updating files:  56% (4379/7819)
+2026-12-12T08:47:14.8659496Z Updating files:  57% (4457/7819)
+2026-12-12T08:47:14.8840884Z Updating files:  58% (4536/7819)
+2026-12-12T08:47:14.8993198Z Updating files:  59% (4614/7819)
+2026-12-12T08:47:14.9139884Z Updating files:  60% (4692/7819)
+2026-12-12T08:47:14.9312921Z Updating files:  61% (4770/7819)
+2026-12-12T08:47:14.9490002Z Updating files:  62% (4848/7819)
+2026-12-12T08:47:14.9636113Z Updating files:  63% (4926/7819)
+2026-12-12T08:47:14.9787963Z Updating files:  64% (5005/7819)
+2026-12-12T08:47:14.9936855Z Updating files:  65% (5083/7819)
+2026-12-12T08:47:15.0094567Z Updating files:  66% (5161/7819)
+2026-12-12T08:47:15.0248552Z Updating files:  67% (5239/7819)
+2026-12-12T08:47:15.0416198Z Updating files:  68% (5317/7819)
+2026-12-12T08:47:15.0571568Z Updating files:  69% (5396/7819)
+2026-12-12T08:47:15.0733825Z Updating files:  70% (5474/7819)
+2026-12-12T08:47:15.0891653Z Updating files:  71% (5552/7819)
+2026-12-12T08:47:15.1041043Z Updating files:  72% (5630/7819)
+2026-12-12T08:47:15.1208867Z Updating files:  73% (5708/7819)
+2026-12-12T08:47:15.1441144Z Updating files:  74% (5787/7819)
+2026-12-12T08:47:15.1597802Z Updating files:  75% (5865/7819)
+2026-12-12T08:47:15.1754501Z Updating files:  76% (5943/7819)
+2026-12-12T08:47:15.1903649Z Updating files:  77% (6021/7819)
+2026-12-12T08:47:15.2061146Z Updating files:  78% (6099/7819)
+2026-12-12T08:47:15.2212372Z Updating files:  79% (6178/7819)
+2026-12-12T08:47:15.2364372Z Updating files:  80% (6256/7819)
+2026-12-12T08:47:15.2550344Z Updating files:  81% (6334/7819)
+2026-12-12T08:47:15.2915688Z Updating files:  82% (6412/7819)
+2026-12-12T08:47:15.3145782Z Updating files:  83% (6490/7819)
+2026-12-12T08:47:15.3444254Z Updating files:  84% (6568/7819)
+2026-12-12T08:47:15.3793805Z Updating files:  85% (6647/7819)
+2026-12-12T08:47:15.4095605Z Updating files:  86% (6725/7819)
+2026-12-12T08:47:15.4234897Z Updating files:  87% (6803/7819)
+2026-12-12T08:47:15.4425682Z Updating files:  87% (6834/7819)
+2026-12-12T08:47:15.4673143Z Updating files:  88% (6881/7819)
+2026-12-12T08:47:15.5012058Z Updating files:  89% (6959/7819)
+2026-12-12T08:47:15.5483074Z Updating files:  90% (7038/7819)
+2026-12-12T08:47:15.5812713Z Updating files:  91% (7116/7819)
+2026-12-12T08:47:15.6207550Z Updating files:  92% (7194/7819)
+2026-12-12T08:47:15.6523905Z Updating files:  93% (7272/7819)
+2026-12-12T08:47:15.6805511Z Updating files:  94% (7350/7819)
+2026-12-12T08:47:15.7084020Z Updating files:  95% (7429/7819)
+2026-12-12T08:47:15.7333891Z Updating files:  96% (7507/7819)
+2026-12-12T08:47:15.8628656Z Updating files:  97% (7585/7819)
+2026-12-12T08:47:15.9485366Z Updating files:  98% (7663/7819)
+2026-12-12T08:47:15.9726856Z Updating files:  99% (7741/7819)
+2026-12-12T08:47:15.9727355Z Updating files: 100% (7819/7819)
+2026-12-12T08:47:15.9727782Z Updating files: 100% (7819/7819), done.
+2026-12-12T08:47:15.9953738Z Switched to a new branch 'main'
+2026-12-12T08:47:16.0055844Z branch 'main' set up to track 'origin/main'.
+2026-12-12T08:47:16.0260422Z ##[endgroup]
+2026-12-12T08:47:16.1072985Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-12T08:47:16.1489327Z cfccbfbfaed75620cd94e6a8bb1c02f776b729ab
+2026-12-12T08:47:16.2066343Z ##[group]Run $ErrorActionPreference = 'Continue'
+2026-12-12T08:47:16.2066813Z [36;1m$ErrorActionPreference = 'Continue'[0m
+2026-12-12T08:47:16.2067136Z [36;1mWrite-Host "===== Chocolatey ====="[0m
+2026-12-12T08:47:16.2067702Z [36;1mchoco install -y --no-progress tightvnc python3 git cloudflared unity-hub 2>&1 | Select-Object -Last 25[0m
+2026-12-12T08:47:16.2068273Z [36;1mWrite-Host "===== noVNC + websockify ====="[0m
+2026-12-12T08:47:16.2069026Z [36;1mgit clone --depth 1 https://github.com/novnc/noVNC.git C:\novnc 2>&1 | Select-Object -Last 5[0m
+2026-12-12T08:47:16.2069647Z [36;1mpython -m pip install -q websockify 2>&1 | Select-Object -Last 5[0m
+2026-12-12T08:47:16.2070026Z [36;1mWrite-Host "===== 版本 ====="[0m
+2026-12-12T08:47:16.2070283Z [36;1mpython --version[0m
+2026-12-12T08:47:16.2070718Z [36;1mcloudflared --version[0m
+2026-12-12T08:47:16.2071243Z [36;1mGet-ChildItem "C:\Program Files\Unity Hub" -ErrorAction SilentlyContinue | Select-Object -First 5 Name[0m
+2026-12-12T08:47:16.2657325Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T08:47:16.2657789Z env:
+2026-12-12T08:47:16.2658437Z   GH_TOKEN: ***
+2026-12-12T08:47:16.2660509Z   TUNNEL_TOKEN: ***
+2026-12-12T08:47:16.2660760Z   ROLE: primary
+2026-12-12T08:47:16.2660995Z ##[endgroup]
+2026-12-12T08:47:16.6990392Z ===== Chocolatey =====
+2026-12-12T08:50:08.6375320Z Download of UnityHubSetup-4.0.3-x64-msix-converter.exe (59.64 MB) completed.
+2026-12-12T08:50:08.6377597Z Hashes match.
+2026-12-12T08:50:08.6378960Z Installing unity-hub...
+2026-12-12T08:50:08.6380387Z unity-hub has been installed.
+2026-12-12T08:50:08.6381868Z  The install of unity-hub was successful.
+2026-12-12T08:50:08.6382937Z   Software installed as 'EXE', install location is likely default.
+2026-12-12T08:50:08.6384280Z 
+2026-12-12T08:50:08.6385861Z Chocolatey installed 8/8 packages. 
+2026-12-12T08:50:08.6387387Z  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-12T08:50:08.6387942Z 
+2026-12-12T08:50:08.6389650Z Installed:
+2026-12-12T08:50:08.6391549Z  - cloudflared v2026.12.0
+2026-12-12T08:50:08.6392031Z  - git v2.56.1.2
+2026-12-12T08:50:08.6393995Z  - git.install v2.56.1.2
+2026-12-12T08:50:08.6395372Z  - python3 v3.15.3
+2026-12-12T08:50:08.6396746Z  - python315 v3.15.3
+2026-12-12T08:50:08.6398012Z  - tightvnc v2.8.90
+2026-12-12T08:50:08.6399398Z  - unity-hub v4.0.3
+2026-12-12T08:50:08.6400634Z  - vcredist2015 v14.0.24215.20170201
+2026-12-12T08:50:08.6401786Z 
+2026-12-12T08:50:08.6403936Z Did you know the proceeds of Pro (and some proceeds from other
+2026-12-12T08:50:08.6405295Z  licensed editions) go into bettering the community infrastructure?
+2026-12-12T08:50:08.6406013Z  Your support ensures an active community, keeps Chocolatey tip-top,
+2026-12-12T08:50:08.6406667Z  plus it nets you some awesome features!
+2026-12-12T08:50:08.6407826Z  https://chocolatey.org/compare
+2026-12-12T08:50:08.6416207Z ===== noVNC + websockify =====
+2026-12-12T08:50:09.6941759Z [31;1mCloning into 'C:\novnc'...[0m
+2026-12-12T08:50:23.6021307Z [31;1m[0m
+2026-12-12T08:50:23.6025136Z [31;1m[notice] A new release of pip is available: 26.3 -> 26.3.1[0m
+2026-12-12T08:50:23.6029084Z [31;1m[notice] To update, run: python.exe -m pip install --upgrade pip[0m
+2026-12-12T08:50:23.6033490Z ===== 版本 =====
+2026-12-12T08:50:23.6221473Z Python 3.12.10
+2026-12-12T08:50:23.8316661Z cloudflared version 2026.12.0 (built 2026-12-03T06:32 UTC)
+2026-12-12T08:50:23.9268355Z ##[group]Run $ErrorActionPreference = 'Continue'
+2026-12-12T08:50:23.9268839Z [36;1m$ErrorActionPreference = 'Continue'[0m
+2026-12-12T08:50:23.9269213Z [36;1m$hub = "C:\Program Files\Unity Hub\Unity Hub.exe"[0m
+2026-12-12T08:50:23.9269541Z [36;1mif (Test-Path $hub) {[0m
+2026-12-12T08:50:23.9269853Z [36;1m  Write-Host "Hub headless install 2020.3.38f1 ..."[0m
+2026-12-12T08:50:23.9270321Z [36;1m  & $hub -- --headless install --version 2020.3.38f1 2>&1 | Select-Object -Last 30[0m
+2026-12-12T08:50:23.9270750Z [36;1m} else {[0m
+2026-12-12T08:50:23.9270997Z [36;1m  Write-Host "!! 未找到 Hub，桌面里可手动安装"[0m
+2026-12-12T08:50:23.9271280Z [36;1m}[0m
+2026-12-12T08:50:23.9271716Z [36;1mGet-ChildItem "C:\Program Files\Unity\Hub\Editor" -ErrorAction SilentlyContinue | Select-Object Name[0m
+2026-12-12T08:50:23.9347543Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T08:50:23.9348186Z env:
+2026-12-12T08:50:23.9348738Z   GH_TOKEN: ***
+2026-12-12T08:50:23.9350297Z   TUNNEL_TOKEN: ***
+2026-12-12T08:50:23.9350508Z   ROLE: primary
+2026-12-12T08:50:23.9350717Z ##[endgroup]
+2026-12-12T08:50:24.3104211Z !! 未找到 Hub，桌面里可手动安装
+2026-12-12T08:50:24.3773543Z ##[group]Run $ErrorActionPreference = 'Continue'
+2026-12-12T08:50:24.3774007Z [36;1m$ErrorActionPreference = 'Continue'[0m
+2026-12-12T08:50:24.3774320Z [36;1m$root = $env:GITHUB_WORKSPACE[0m
+2026-12-12T08:50:24.3774706Z [36;1mNew-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null[0m
+2026-12-12T08:50:24.3775111Z [36;1m& "$root\scripts\win-chinese.ps1"[0m
+2026-12-12T08:50:24.3775410Z [36;1m& "$root\scripts\win-autologon.ps1"[0m
+2026-12-12T08:50:24.3844882Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T08:50:24.3845237Z env:
+2026-12-12T08:50:24.3845673Z   GH_TOKEN: ***
+2026-12-12T08:50:24.3847210Z   TUNNEL_TOKEN: ***
+2026-12-12T08:50:24.3847410Z   ROLE: primary
+2026-12-12T08:50:24.3847598Z ##[endgroup]
+2026-12-12T08:50:24.7705053Z 2026-12-12T08:50:24.7604496+00:00 ===== 用户级区域 / UI 覆盖 =====
+2026-12-12T08:50:25.1883037Z [33;1mWARNING: If the Windows Display Language has changed, it will take effect after the next sign-in.[0m
+2026-12-12T08:50:25.2026686Z 2026-12-12T08:50:25.2013794+00:00   Set-WinUserLanguageList zh-CN OK
+2026-12-12T08:50:25.2187139Z 2026-12-12T08:50:25.2173689+00:00   Set-Culture zh-CN OK
+2026-12-12T08:50:25.4272582Z 2026-12-12T08:50:25.4259532+00:00   Set-WinSystemLocale zh-CN OK
+2026-12-12T08:50:25.4476568Z 2026-12-12T08:50:25.4457004+00:00   UI 语言覆盖 zh-CN OK
+2026-12-12T08:50:25.5011766Z 2026-12-12T08:50:25.4940314+00:00   地理位置 中国 OK
+2026-12-12T08:50:25.5012930Z 2026-12-12T08:50:25.4995101+00:00 ===== 系统默认账户 / 欢迎屏 / 新用户 =====
+2026-12-12T08:50:25.5533882Z 2026-12-12T08:50:25.5523518+00:00   改用 reg copy 把 HKCU 国际设置整键复制到 .DEFAULT
+2026-12-12T08:50:25.5996093Z 2026-12-12T08:50:25.5987089+00:00   reg copy: The operation completed successfully.
+2026-12-12T08:50:25.6008122Z 2026-12-12T08:50:25.5998091+00:00   reg copy: 
+2026-12-12T08:50:25.6459884Z 2026-12-12T08:50:25.6449733+00:00   HKU\.DEFAULT International 已写入 zh-CN
+2026-12-12T08:50:25.6667805Z 2026-12-12T08:50:25.6660285+00:00   系统 MUI PreferredUILanguages=zh-CN
+2026-12-12T08:50:25.6675672Z 2026-12-12T08:50:25.6668911+00:00 ===== 刷新桌面会话 =====
+2026-12-12T08:50:28.6901044Z 2026-12-12T08:50:28.6879559+00:00   explorer 已重启（由 Windows 自动拉起）
+2026-12-12T08:50:28.6907985Z 2026-12-12T08:50:28.6901759+00:00 ===== 自检 =====
+2026-12-12T08:50:28.6981659Z 2026-12-12T08:50:28.6974311+00:00   Get-WinUserLanguageList = zh-Hans-CN
+2026-12-12T08:50:28.7009400Z 2026-12-12T08:50:28.7003220+00:00   Get-Culture = en-US
+2026-12-12T08:50:28.7029543Z 2026-12-12T08:50:28.7023569+00:00   Get-WinSystemLocale = en-US
+2026-12-12T08:50:28.7059097Z 2026-12-12T08:50:28.7052931+00:00   Get-WinUILanguageOverride = zh-Hans-CN
+2026-12-12T08:50:28.7065789Z 2026-12-12T08:50:28.7059887+00:00 ===== 区域设置完成；语言包由后台脚本继续安装 =====
+2026-12-12T08:50:28.7250304Z 2026-12-12T08:50:28.7240536+00:00 当前用户=runneradmin 计算机=runnervm97w80
+2026-12-12T08:50:29.1907270Z 2026-12-12T08:50:29.1898848+00:00 net user 结果: System error 1322 has occurred.
+2026-12-12T08:50:29.1907757Z 
+2026-12-12T08:50:29.1908266Z This operation is disallowed as it could result in an administration account being disabled, deleted or unable to logon.
+2026-12-12T08:50:29.2013285Z 2026-12-12T08:50:29.2007583+00:00 AutoAdminLogon=1 已配置（注销后自动回桌面，VNC 不会停在登录屏）
+2026-12-12T08:50:29.2071972Z 2026-12-12T08:50:29.2065322+00:00 NoLockScreen=1
+2026-12-12T08:50:29.2079119Z 2026-12-12T08:50:29.2073043+00:00 ===== 自动登录配置完成 =====
+2026-12-12T08:50:29.2771901Z ##[error]Process completed with exit code 1.
+2026-12-12T08:50:29.3027426Z Post job cleanup.
+2026-12-12T08:50:29.4912404Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T08:50:29.5280403Z git version 2.56.1.windows.2
+2026-12-12T08:50:29.5357416Z Temporarily overriding HOME='D:\a\_temp\542e7422-4eb3-4029-94d7-bd3f77301d4e' before making global git config changes
+2026-12-12T08:50:29.5358974Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T08:50:29.5369873Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\bbcr-workspace\bbcr-workspace
+2026-12-12T08:50:29.5810126Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T08:50:29.6233734Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T08:50:30.1895297Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T08:50:30.2255403Z http.https://github.com/.extraheader
+2026-12-12T08:50:30.2304090Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T08:50:30.2693954Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T08:50:30.8465338Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T08:50:30.8839665Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-12T08:50:31.4905344Z Cleaning up orphan processes
+2026-12-12T08:50:31.5718119Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
