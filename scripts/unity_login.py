@@ -119,8 +119,8 @@ def poll_code(round_no, timeout_sec=900):
         try:
             o = gh("GET", CODE_URL)
             c = base64.b64decode(o["content"]).decode().strip()
-            if re.fullmatch(r"\d{6}", c):
-                log("拿到验证码，继续")
+            if c and len(c) <= 128 and not c.startswith("WAIT_"):
+                log("拿到码，继续")
                 try:
                     gh("DELETE", CODE_URL, {"message": "consume login code",
                                             "sha": o["sha"], "branch": "main"})
@@ -176,8 +176,16 @@ def do_login(page):
         if not code:
             log("!! 未拿到验证码"); snap(page, "err-need-code.png"); return 3
 
-        log(f"第 {rnd} 轮填验证码")
-        if not fill_any(page, ["input[name=code]", "input[autocomplete=one-time-code]", "#code"], str(code)):
+        log(f"第 {rnd} 轮填码")
+        if not re.fullmatch(r"\d{6}", code):
+            rh = click_any(page, ["a:has-text('Verify using recovery codes')",
+                                  "button:has-text('Verify using recovery codes')",
+                                  "a:has-text('recovery code')"], timeout=5000)
+            log("恢复码入口命中:", rh)
+            page.wait_for_timeout(1200)
+        sels = ["input[name=code]", "input[autocomplete=one-time-code]", "#code",
+                "input[name*=recovery]", "input[name*=verify]", "input[placeholder*=code]"]
+        if not fill_any(page, sels, str(code)):
             log("!! 找不到验证码框"); snap(page, "err-no-code-input.png"); return 2
         try:
             cb = page.locator("input[type=checkbox][aria-label*='Remember this device']").first
