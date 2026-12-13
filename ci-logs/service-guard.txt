@@ -110,3 +110,7 @@
 2026-12-13T08:40:02.3821870+00:00   bbcr-snapshot 状态 Stopped -> 启动
 2026-12-13T08:40:03.3928542+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
 2026-12-13T08:40:03.4262353+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
+2026-12-13T08:41:03.5725102+00:00   脚本已更新 1a1aafb2b358f3dbd703db9c7913484b5a7d1ede -> 44d35c4e4e795c7e4de180d0b7c7702098acc3d4，重启快照服务加载新逻辑
+2026-12-13T08:41:03.9467097+00:00   脚本已更新 1a1aafb2b358f3dbd703db9c7913484b5a7d1ede -> 44d35c4e4e795c7e4de180d0b7c7702098acc3d4，重启快照服务加载新逻辑
+2026-12-13T08:41:06.0070574+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
+2026-12-13T08:41:06.2081716+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
