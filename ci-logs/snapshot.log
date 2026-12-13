@@ -7128,3 +7128,22 @@
 2026-12-13T12:04:42.8866200+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T12:04:42.8881252+00:00 push:    c334e7a..ab2ae3c  HEAD -> main
 2026-12-13T12:05:08.9318937+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T12:05:09.0556793+00:00 add: warning: in the working copy of 'ci-logs/bbcr-snapshot.err-20261213T120441.146.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T12:05:09.1375901+00:00 commit: [main 29f55db] auto snapshot 2026-12-13T12:05:09.0920873+00:00 [skip ci]
+2026-12-13T12:05:09.1392416+00:00 commit:  7 files changed, 65 insertions(+), 2 deletions(-)
+2026-12-13T12:05:09.1404910+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T120441.146.log
+2026-12-13T12:05:09.1414879+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T120442.888.log
+2026-12-13T12:05:09.4089972+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T12:05:09.4107864+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T12:05:09.4287268+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T12:05:09.4299431+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T12:05:09.4308981+00:00 pull: case, please try
+2026-12-13T12:05:09.4317882+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T12:05:09.4327413+00:00 pull: If that is not the case, please
+2026-12-13T12:05:09.4336265+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T12:05:09.4345840+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T12:05:09.4355095+00:00 pull: valuable there.
+2026-12-13T12:05:09.4364334+00:00 pull: 
+2026-12-13T12:05:10.8946388+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T12:05:10.8961470+00:00 push:    ab2ae3c..29f55db  HEAD -> main
+2026-12-13T12:05:44.2119418+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
