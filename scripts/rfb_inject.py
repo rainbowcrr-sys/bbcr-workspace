@@ -15,11 +15,14 @@ def ws_connect():
     key = base64.b64encode(os.urandom(16)).decode()
     req = ('GET %s HTTP/1.1\r\nHost: %s\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n'
            'Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\n'
-           'Sec-WebSocket-Protocol: binary\r\n\r\n' % (PATH, HOST, key))
+           'Origin: https://%s\r\n\r\n' % (PATH, HOST, key, HOST))
     s.sendall(req.encode())
+    s.settimeout(30)
     d = b''
     while b'\r\n\r\n' not in d:
-        d += s.recv(4096)
+        x = s.recv(65536)
+        if not x: break
+        d += x
     head, rest = d.split(b'\r\n\r\n', 1)
     if b'101' not in head.split(b'\r\n')[0]:
         raise SystemExit('WS 握手失败: ' + head.decode('latin1')[:300])
