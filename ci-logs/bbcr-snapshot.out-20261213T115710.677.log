@@ -1,0 +1,42 @@
+2026-12-13T11:57:08.9796994+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T11:57:08.9796994+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T11:57:09.0883286+00:00 add: warning: in the working copy of 'ci-logs/bbcr-handoff.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:57:09.0883286+00:00 add: warning: in the working copy of 'ci-logs/bbcr-handoff.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:57:09.0898746+00:00 add: warning: in the working copy of 'ci-logs/bbcr-handoff.out.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:57:09.0898746+00:00 add: warning: in the working copy of 'ci-logs/bbcr-handoff.out.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:57:09.1002594+00:00 add: warning: in the working copy of 'ci-logs/bbcr-snapshot.err-20261213T115619.996.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:57:09.1002594+00:00 add: warning: in the working copy of 'ci-logs/bbcr-snapshot.err-20261213T115619.996.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:57:09.1827790+00:00 commit: [main ecd633e] auto snapshot 2026-12-13T11:57:09.1377351+00:00 [skip ci]
+2026-12-13T11:57:09.1827790+00:00 commit: [main ecd633e] auto snapshot 2026-12-13T11:57:09.1377351+00:00 [skip ci]
+2026-12-13T11:57:09.1843977+00:00 commit:  10 files changed, 52 insertions(+), 9 deletions(-)
+2026-12-13T11:57:09.1843977+00:00 commit:  10 files changed, 52 insertions(+), 9 deletions(-)
+2026-12-13T11:57:09.1856378+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T115619.996.log
+2026-12-13T11:57:09.1856378+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T115619.996.log
+2026-12-13T11:57:09.1866368+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T115621.671.log
+2026-12-13T11:57:09.1866368+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T115621.671.log
+2026-12-13T11:57:09.4166088+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:57:09.4166088+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:57:09.4181179+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T11:57:09.4181179+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T11:57:09.4314870+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T11:57:09.4314870+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T11:57:09.4328713+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T11:57:09.4328713+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T11:57:09.4340836+00:00 pull: case, please try
+2026-12-13T11:57:09.4340836+00:00 pull: case, please try
+2026-12-13T11:57:09.4351476+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T11:57:09.4351476+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T11:57:09.4360984+00:00 pull: If that is not the case, please
+2026-12-13T11:57:09.4360984+00:00 pull: If that is not the case, please
+2026-12-13T11:57:09.4370052+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T11:57:09.4370052+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T11:57:09.4379264+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T11:57:09.4379264+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T11:57:09.4388015+00:00 pull: valuable there.
+2026-12-13T11:57:09.4388015+00:00 pull: valuable there.
+2026-12-13T11:57:09.4397412+00:00 pull: 
+2026-12-13T11:57:09.4397412+00:00 pull: 
+2026-12-13T11:57:10.6752360+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:57:10.6752360+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:57:10.6771006+00:00 push:    33b02a9..ecd633e  HEAD -> main
+2026-12-13T11:57:10.6771006+00:00 push:    33b02a9..ecd633e  HEAD -> main
