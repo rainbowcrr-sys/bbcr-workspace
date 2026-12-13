@@ -1,8 +1,8 @@
-===== 2026-12-13T15:54:36Z =====
+===== 2026-12-13T15:57:38Z =====
 --- /audio WS 握手 ---
 HTTP=000
 --- 普通 GET ---
   /audio GET -> 502
-  /av.html -> 502
-  /vnc.html -> 502
+  /av.html -> 200
+  /vnc.html -> 200
   windows-actions /vnc.html -> 200
