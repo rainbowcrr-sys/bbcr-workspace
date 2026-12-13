@@ -26,3 +26,8 @@
 2026-12-13T15:36:07.4113869+00:00 push:    cba292e..e448ff7  HEAD -> main
 2026-12-13T15:36:22.0356662+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
 2026-12-13T19:23:46.6494420+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T19:23:49.6675566+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-snapshot.out.log': Invalid argument
+2026-12-13T19:23:49.6691812+00:00 pull: fatal: could not reset --hard
+2026-12-13T19:23:49.6702119+00:00 pull: Created autostash: dbea2c5
+2026-12-13T19:23:50.9280851+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T19:23:50.9294895+00:00 push:    55f7951..eb2e450  HEAD -> main
