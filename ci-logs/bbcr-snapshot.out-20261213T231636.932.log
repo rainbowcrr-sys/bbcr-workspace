@@ -1,0 +1,76 @@
+2026-12-13T23:11:29.8296538+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T23:11:29.8296538+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T23:11:32.4058325+00:00 commit: [main a73847d6] auto snapshot 2026-12-13T23:11:32.3450410+00:00 [skip ci]
+2026-12-13T23:11:32.4058325+00:00 commit: [main a73847d6] auto snapshot 2026-12-13T23:11:32.3450410+00:00 [skip ci]
+2026-12-13T23:11:32.4076143+00:00 commit:  25 files changed, 943 insertions(+), 870 deletions(-)
+2026-12-13T23:11:32.4076143+00:00 commit:  25 files changed, 943 insertions(+), 870 deletions(-)
+2026-12-13T23:11:32.4090423+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.err-20261213T230905.954.log
+2026-12-13T23:11:32.4090423+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.err-20261213T230905.954.log
+2026-12-13T23:11:32.4103428+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.out-20261213T230905.954.log
+2026-12-13T23:11:32.4103428+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.out-20261213T230905.954.log
+2026-12-13T23:11:32.4114808+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.err-20261213T230905.956.log
+2026-12-13T23:11:32.4114808+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.err-20261213T230905.956.log
+2026-12-13T23:11:32.4125666+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.out-20261213T230905.956.log
+2026-12-13T23:11:32.4125666+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.out-20261213T230905.956.log
+2026-12-13T23:11:32.4136781+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.err-20261213T230905.956.log
+2026-12-13T23:11:32.4136781+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.err-20261213T230905.956.log
+2026-12-13T23:11:32.4147507+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.out-20261213T230905.956.log
+2026-12-13T23:11:32.4147507+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.out-20261213T230905.956.log
+2026-12-13T23:11:32.4158551+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.err-20261213T230905.958.log
+2026-12-13T23:11:32.4158551+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.err-20261213T230905.958.log
+2026-12-13T23:11:32.4170659+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.out-20261213T230905.958.log
+2026-12-13T23:11:32.4170659+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.out-20261213T230905.958.log
+2026-12-13T23:11:32.4181422+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T230906.047.log
+2026-12-13T23:11:32.4181422+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T230906.047.log
+2026-12-13T23:11:32.4192138+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T230906.205.log
+2026-12-13T23:11:32.4192138+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T230906.205.log
+2026-12-13T23:11:32.8643615+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:11:32.8643615+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:11:32.8660711+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-13T23:11:32.8660711+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-13T23:11:33.0766812+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-audio.out.log': Invalid argument
+2026-12-13T23:11:33.0766812+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-audio.out.log': Invalid argument
+2026-12-13T23:11:33.1624110+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-novnc.err.log': Invalid argument
+2026-12-13T23:11:33.1624110+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-novnc.err.log': Invalid argument
+2026-12-13T23:11:33.2509941+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-snapshot.out.log': Invalid argument
+2026-12-13T23:11:33.2509941+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-snapshot.out.log': Invalid argument
+2026-12-13T23:11:33.2530847+00:00 pull: error: unable to create file ci-logs/snapshot.log: File exists
+2026-12-13T23:11:33.2530847+00:00 pull: error: unable to create file ci-logs/snapshot.log: File exists
+2026-12-13T23:11:33.2543797+00:00 pull: fatal: could not reset --hard
+2026-12-13T23:11:33.2543797+00:00 pull: fatal: could not reset --hard
+2026-12-13T23:11:33.2554297+00:00 pull: Created autostash: 98c50e1a
+2026-12-13T23:11:33.2554297+00:00 pull: Created autostash: 98c50e1a
+2026-12-13T23:11:34.6282046+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:11:34.6282046+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:11:34.6297654+00:00 push:    9a7e246d..a73847d6  HEAD -> main
+2026-12-13T23:11:34.6297654+00:00 push:    9a7e246d..a73847d6  HEAD -> main
+2026-12-13T23:16:34.8758444+00:00 commit: [main 22a8441e] auto snapshot 2026-12-13T23:16:34.8226945+00:00 [skip ci]
+2026-12-13T23:16:34.8758444+00:00 commit: [main 22a8441e] auto snapshot 2026-12-13T23:16:34.8226945+00:00 [skip ci]
+2026-12-13T23:16:34.8771967+00:00 commit:  13 files changed, 183 insertions(+), 7099 deletions(-)
+2026-12-13T23:16:34.8771967+00:00 commit:  13 files changed, 183 insertions(+), 7099 deletions(-)
+2026-12-13T23:16:35.3936007+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:16:35.3936007+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:16:35.3950632+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-13T23:16:35.3950632+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-13T23:16:35.4153355+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T23:16:35.4153355+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T23:16:35.4167233+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T23:16:35.4167233+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T23:16:35.4179834+00:00 pull: case, please try
+2026-12-13T23:16:35.4179834+00:00 pull: case, please try
+2026-12-13T23:16:35.4191927+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T23:16:35.4191927+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T23:16:35.4202354+00:00 pull: If that is not the case, please
+2026-12-13T23:16:35.4202354+00:00 pull: If that is not the case, please
+2026-12-13T23:16:35.4211949+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T23:16:35.4211949+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T23:16:35.4220881+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T23:16:35.4220881+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T23:16:35.4232042+00:00 pull: valuable there.
+2026-12-13T23:16:35.4232042+00:00 pull: valuable there.
+2026-12-13T23:16:35.4240441+00:00 pull: 
+2026-12-13T23:16:35.4240441+00:00 pull: 
+2026-12-13T23:16:36.9307246+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:16:36.9307246+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:16:36.9319055+00:00 push:    a73847d6..22a8441e  HEAD -> main
+2026-12-13T23:16:36.9319055+00:00 push:    a73847d6..22a8441e  HEAD -> main
