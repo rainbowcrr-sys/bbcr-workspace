@@ -1,0 +1,16 @@
+2026-12-13T19:29:02.5314576+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T19:29:02.5314576+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T19:29:02.7860430+00:00 commit: [main 2ad6c91] auto snapshot 2026-12-13T19:29:02.7320666+00:00 [skip ci]
+2026-12-13T19:29:02.7860430+00:00 commit: [main 2ad6c91] auto snapshot 2026-12-13T19:29:02.7320666+00:00 [skip ci]
+2026-12-13T19:29:02.7876589+00:00 commit:  8 files changed, 96 insertions(+), 37 deletions(-)
+2026-12-13T19:29:02.7876589+00:00 commit:  8 files changed, 96 insertions(+), 37 deletions(-)
+2026-12-13T19:29:02.7887233+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T192345.891.log
+2026-12-13T19:29:02.7887233+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T192345.891.log
+2026-12-13T19:29:02.7898444+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T192852.665.log
+2026-12-13T19:29:02.7898444+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T192852.665.log
+2026-12-13T19:29:03.0221681+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T19:29:03.0221681+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T19:29:03.0240177+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T19:29:03.0240177+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T19:29:03.0275998+00:00 pull: fatal: Cannot rebase onto multiple branches.
+2026-12-13T19:29:03.0275998+00:00 pull: fatal: Cannot rebase onto multiple branches.
