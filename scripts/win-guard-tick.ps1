@@ -76,8 +76,9 @@ if ($LASTEXITCODE -eq 0) {
 
 # 7) 音频转发未部署/服务没了就补上（当前 VM 不重启，接力机开机也走这里）
 if (-not (Get-Service -Name 'bbcr-audio' -ErrorAction SilentlyContinue) -or
-    -not (Test-Path 'C:\novnc\av.html')) {
-  W '  音频转发未就绪 -> 执行 win-audio-setup.ps1'
+    -not (Test-Path 'C:\novnc\av.html') -or
+    -not (Test-Path 'C:\run\bbcr-driver-ok')) {
+  W '  音频转发未完全就绪 -> 执行 win-audio-setup.ps1'
   & "$root\scripts\win-audio-setup.ps1" | Out-Null
 }
 

@@ -18,8 +18,14 @@ jobs:
             "https://av-actions.rainbowcrrsys.de5.net/av.html"
           curl -s -m 30 -o /dev/null -w "  /vnc.html -> %{http_code}\n" \
             "https://av-actions.rainbowcrrsys.de5.net/vnc.html"
-          curl -s -m 30 -o /dev/null -w "  /audio (WS, 未升级时应 400/426) -> %{http_code}\n" \
-            "https://av-actions.rainbowcrrsys.de5.net/audio"
+          echo "  /audio 真实 WS 握手:"
+          curl -s -m 30 -i -o /tmp/audiohdr -w "    HTTP -> %{http_code}\n" \
+            -H "Connection: Upgrade" -H "Upgrade: websocket" \
+            -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
+            -H "Origin: https://av-actions.rainbowcrrsys.de5.net" \
+            "https://av-actions.rainbowcrrsys.de5.net/audio" || true
+          head -c 300 /tmp/audiohdr | sed 's/^/    /'
+          echo
           echo "===== 原 VM 入口（确认没被关停）====="
           curl -s -m 30 -o /dev/null -w "  windows-actions /vnc.html -> %{http_code}\n" \
             "https://windows-actions.rainbowcrrsys.de5.net/vnc.html"

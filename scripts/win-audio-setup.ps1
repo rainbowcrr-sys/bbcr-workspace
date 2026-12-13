@@ -44,10 +44,13 @@ netsh advfirewall firewall add rule name="bbcr-audio-6081" dir=in action=allow p
 
 # 3) 虚拟声卡驱动后台装，不阻塞本脚本
 $drv = "$root\scripts\win-audio-driver.ps1"
-if ((Test-Path $drv) -and -not (Test-Path 'C:\run\bbcr-driver-running')) {
-  Set-Content 'C:\run\bbcr-driver-running' -Value '1' -NoNewline
-  Start-Process pwsh -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',$drv -WindowStyle Hidden
-  W "  驱动安装已后台启动"
+if ((Test-Path $drv) -and -not (Test-Path 'C:\run\bbcr-driver-ok')) {
+  $last = Get-Item 'C:\run\bbcr-driver-running' -ErrorAction SilentlyContinue
+  if (-not $last -or ((Get-Date) - $last.LastWriteTime).TotalMinutes -gt 3) {
+    Set-Content 'C:\run\bbcr-driver-running' -Value (Get-Date -Format o) -NoNewline
+    Start-Process pwsh -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',$drv -WindowStyle Hidden
+    W "  驱动安装已后台启动"
+  }
 }
 
 Set-Content $marker -Value (Get-Date -Format o) -NoNewline

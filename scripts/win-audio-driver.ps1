@@ -19,19 +19,22 @@ else {
       W "  下载 $($a.name)"
       Invoke-WebRequest $a.browser_download_url -OutFile 'C:\run\scream.zip' -TimeoutSec 120
       Expand-Archive 'C:\run\scream.zip' 'C:\run\scream' -Force
-      $sys = @(Get-ChildItem 'C:\run\scream' -Recurse -Filter 'Scream.sys' -ErrorAction SilentlyContinue)[0]
-      if ($sys) {
-        pnputil /add-driver "$($sys.FullName)" /install 2>&1 | ForEach-Object { W "  pnputil: $_" }
+      # 必须装 INF，只 add-driver .sys 会被忽略（Added driver packages: 0）
+      $inf = @(Get-ChildItem 'C:\run\scream' -Recurse -Filter '*.inf' -ErrorAction SilentlyContinue)[0]
+      if ($inf) {
+        W "  安装 INF: $($inf.FullName)"
+        pnputil /add-driver "$($inf.FullName)" /install 2>&1 | ForEach-Object { W "  pnputil: $_" }
         pnputil /scan-devices 2>&1 | Out-Null
         Start-Sleep -Seconds 4
         Get-PnpDevice -Class AudioEndpoint -ErrorAction SilentlyContinue |
           Where-Object { $_.FriendlyName -match 'Scream' } | ForEach-Object {
             $has = $true; W "  虚拟声卡上线: $($_.FriendlyName) [$($_.Status)]" }
-      } else { W "  !! zip 内无 Scream.sys" }
+      } else { W "  !! zip 内无 INF" }
     } else { W "  !! release 无 zip" }
   } catch { W "  安装异常: $($_.Exception.Message)" }
 }
 if ($has) {
+  Set-Content 'C:\run\bbcr-driver-ok' -Value (Get-Date -Format o) -NoNewline
   choco install -y --no-progress nircmd 2>&1 | Select-Object -Last 3 | Out-Null
   $nc = 'C:\ProgramData\chocolatey\bin\nircmd.exe'
   if (-not (Test-Path $nc)) { $nc = (Get-Command nircmd.exe -ErrorAction SilentlyContinue).Source }
