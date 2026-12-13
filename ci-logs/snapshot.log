@@ -3949,3 +3949,21 @@
 2026-12-13T10:18:03.9266547+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T10:18:03.9287029+00:00 push:    bdadf42..cba4507  HEAD -> main
 2026-12-13T10:19:05.0147309+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T10:19:05.2395993+00:00 commit: [main a50705a] auto snapshot 2026-12-13T10:19:05.1916205+00:00 [skip ci]
+2026-12-13T10:19:05.2411589+00:00 commit:  7 files changed, 61 insertions(+), 1 deletion(-)
+2026-12-13T10:19:05.2422498+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T101801.667.log
+2026-12-13T10:19:05.2432337+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T101803.928.log
+2026-12-13T10:19:05.4932129+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T10:19:05.4949815+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T10:19:05.5080398+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T10:19:05.5232797+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T10:19:05.5247230+00:00 pull: case, please try
+2026-12-13T10:19:05.5257578+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T10:19:05.5269133+00:00 pull: If that is not the case, please
+2026-12-13T10:19:05.5278962+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T10:19:05.5289551+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T10:19:05.5299556+00:00 pull: valuable there.
+2026-12-13T10:19:05.5310300+00:00 pull: 
+2026-12-13T10:19:06.7237065+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T10:19:06.7258951+00:00 push:    cba4507..a50705a  HEAD -> main
+2026-12-13T10:20:05.3461636+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
