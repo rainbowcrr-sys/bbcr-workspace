@@ -6693,3 +6693,14 @@
 2026-12-13T11:51:10.7278851+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T11:51:10.7293914+00:00 push:    669ce1e..2a724d7  HEAD -> main
 2026-12-13T11:52:08.8950880+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T11:52:09.0268675+00:00 add: warning: in the working copy of 'ci-logs/bbcr-snapshot.err-20261213T115108.909.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:52:09.1110852+00:00 commit: [main 3b05cfd] auto snapshot 2026-12-13T11:52:09.0664930+00:00 [skip ci]
+2026-12-13T11:52:09.1127498+00:00 commit:  7 files changed, 64 insertions(+)
+2026-12-13T11:52:09.1138547+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T115108.909.log
+2026-12-13T11:52:09.1149000+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T115110.728.log
+2026-12-13T11:52:09.3667468+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:52:09.3689023+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T11:52:09.3859414+00:00 pull: fatal: Cannot rebase onto multiple branches.
+2026-12-13T11:52:10.6868303+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:52:10.6883717+00:00 push:    2a724d7..3b05cfd  HEAD -> main
+2026-12-13T11:53:08.8915807+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
