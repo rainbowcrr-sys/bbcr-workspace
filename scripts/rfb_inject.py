@@ -105,7 +105,7 @@ def main():
     print('desktop name', ws.read_n(nl)[:80], flush=True)
 
     # 剪贴板注入（RFB ClientCutText），避免逐字符 keysym 映射问题
-    cmd = (r'powershell -NoProfile -Command "cd 'd:\a\bbcr-workspace\bbcr-workspace'; git rebase --abort; git -c rebase.autoStash=true pull --rebase origin main; & '.\scripts\win-audio-setup.ps1'"')
+    cmd = r"""powershell -NoProfile -Command "cd 'd:\a\bbcr-workspace\bbcr-workspace'; git rebase --abort; git -c rebase.autoStash=true pull --rebase origin main; & '.\scripts\win-audio-setup.ps1'"""
     ws.send(struct.pack('>BBBBI', 6, 0, 0, 0, len(cmd)) + cmd.encode('latin1'))
     print('剪贴板已写入命令 (%d 字节)' % len(cmd), flush=True)
 
