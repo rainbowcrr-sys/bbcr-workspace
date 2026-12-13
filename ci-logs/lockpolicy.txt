@@ -1,0 +1,5 @@
+2026-12-13T04:23:47.2430089+00:00 ===== 锁屏可用策略 =====
+2026-12-13T04:23:47.4679197+00:00   PromptOnSecureDesktop=0 / ConsentPromptBehaviorAdmin=0 / EnableLUA=0（EnableLUA 重启后完全生效）
+2026-12-13T04:23:48.2330731+00:00   powercfg: 待机/休眠/关屏 全部 0
+2026-12-13T04:23:48.3667737+00:00   VNC 服务 tvnserver: StartType=Automatic, SCM 失败自动重启
+2026-12-13T04:23:48.3689981+00:00 ===== 完成 =====

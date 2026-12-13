@@ -1,0 +1,7 @@
+2026-12-13T04:23:48.6074366+00:00 nssm=C:\ProgramData\Chocolatey\bin\nssm.exe
+2026-12-13T04:23:49.2483936+00:00 已注册服务 bbcr-novnc (Automatic, 崩溃自重启)
+2026-12-13T04:23:49.8991856+00:00 已注册服务 bbcr-cloudflared (Automatic, 崩溃自重启)
+2026-12-13T04:23:50.5612122+00:00 已注册服务 bbcr-guard (Automatic, 崩溃自重启)
+2026-12-13T04:23:51.1953177+00:00 已注册服务 bbcr-snapshot (Automatic, 崩溃自重启)
+2026-12-13T04:23:51.8359692+00:00 已注册服务 bbcr-handoff (Automatic, 崩溃自重启)
+2026-12-13T04:23:52.6900065+00:00   schtasks: SUCCESS: The scheduled task "BBCR-Guard" has successfully been created.

@@ -1,0 +1,7 @@
+2026-12-13T04:23:52.7950392+00:00   bbcr-novnc 状态 StartPending -> 启动
+2026-12-13T04:23:52.8110094+00:00   bbcr-cloudflared 状态 StartPending -> 启动
+2026-12-13T04:23:52.8270233+00:00   bbcr-guard 状态 StartPending -> 启动
+2026-12-13T04:23:52.8482492+00:00   bbcr-snapshot 状态 StartPending -> 启动
+2026-12-13T04:23:52.8628212+00:00   bbcr-handoff 状态 StartPending -> 启动
+2026-12-13T04:23:52.8744893+00:00 guard 服务启动，每 60s 调 tick
+2026-12-13T04:23:53.0173393+00:00   锁屏策略被改动 -> 修复 (PromptOnSecureDesktop= NoLockScreen=1)
