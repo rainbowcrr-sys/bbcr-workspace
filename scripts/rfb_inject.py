@@ -104,26 +104,38 @@ def main():
     nl = struct.unpack('>I', init[20:24])[0]
     print('desktop name', ws.read_n(nl)[:80], flush=True)
 
-    # 1) Win+R -> powershell -> Enter
+    # 剪贴板注入（RFB ClientCutText），避免逐字符 keysym 映射问题
+    cmd = (r'powershell -NoProfile -Command "cd 'd:\a\bbcr-workspace\bbcr-workspace'; git rebase --abort; git -c rebase.autoStash=true pull --rebase origin main; & '.\scripts\win-audio-setup.ps1'"')
+    ws.send(struct.pack('>BBBBI', 6, 0, 0, 0, len(cmd)) + cmd.encode('latin1'))
+    print('剪贴板已写入命令 (%d 字节)' % len(cmd), flush=True)
+
+    # 1) Ctrl+Esc 打开开始菜单 -> 输入 cmd -> Enter
+    key(ws, 0xffe3, True); time.sleep(0.05)
+    tap(ws, 0xff1b)
+    key(ws, 0xffe3, False); time.sleep(1.5)
+    type_text(ws, 'cmd'); tap(ws, 0xff0d)
+    print('已请求打开命令提示符', flush=True)
+    time.sleep(8)
+
+    # 2) Ctrl+V 粘贴命令并回车（同时完成 git 修复与音频部署）
+    key(ws, 0xffe3, True); time.sleep(0.05)
+    tap(ws, ord('v'))
+    key(ws, 0xffe3, False); time.sleep(1.2)
+    tap(ws, 0xff0d)
+    print('已粘贴并执行命令', flush=True)
+    time.sleep(20)
+
+    # 3) Win+R 兜底：若开始菜单没起来，用运行框再试一次
     key(ws, 0xffeb, True); time.sleep(0.05)
     tap(ws, ord('r'))
-    key(ws, 0xffeb, False); time.sleep(1.2)
-    type_text(ws, 'powershell')
+    key(ws, 0xffeb, False); time.sleep(1.5)
+    key(ws, 0xffe3, True); time.sleep(0.05)
+    tap(ws, ord('v'))
+    key(ws, 0xffe3, False); time.sleep(1.0)
     tap(ws, 0xff0d)
-    print('已请求打开 PowerShell', flush=True)
-    time.sleep(6)
+    print('Win+R 兜底已注入', flush=True)
+    time.sleep(15)
 
-    # 2) 修 git 死锁并拉最新脚本
-    c1 = r'cd d:\a\bbcr-workspace\bbcr-workspace; git rebase --abort; git -c rebase.autoStash=true pull --rebase origin main'
-    type_text(ws, c1); tap(ws, 0xff0d)
-    print('已注入 git 修复命令', flush=True)
-    time.sleep(14)
-
-    # 3) 直接触发音频部署（不等热更新）
-    c2 = r'& .\scripts\win-audio-setup.ps1'
-    type_text(ws, c2); tap(ws, 0xff0d)
-    print('已注入音频部署命令', flush=True)
-    time.sleep(8)
     print('DONE', flush=True)
     s.close()
 
