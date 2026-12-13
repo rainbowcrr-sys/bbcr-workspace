@@ -40,3 +40,5 @@
 2026-12-13T08:22:15Z INF Registered tunnel connection connIndex=1 connection=c5d8ea78-ba10-43dd-a5af-9504a1bfa877 event=0 ip=198.41.200.233 location=iad23 protocol=quic
 2026-12-13T08:22:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=198.41.200.73
 2026-12-13T08:22:16Z INF Registered tunnel connection connIndex=2 connection=b2043e00-e57d-46ce-9323-158b4f2cf015 event=0 ip=198.41.200.73 location=iad19 protocol=quic
+2026-12-13T08:22:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=198.41.192.107
+2026-12-13T08:22:17Z INF Registered tunnel connection connIndex=3 connection=ea8fe1a1-6bed-4eb8-8d02-3c6ab11aedb1 event=0 ip=198.41.192.107 location=iad16 protocol=quic
