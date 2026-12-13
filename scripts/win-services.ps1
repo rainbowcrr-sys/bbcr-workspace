@@ -20,6 +20,7 @@ $envMap = @{
   TUNNEL_TOKEN     = $env:TUNNEL_TOKEN
   ROLE             = $env:ROLE
   UNITY_STATE_KEY  = $env:UNITY_STATE_KEY
+  TUNNEL_MODE      = $env:TUNNEL_MODE
 }
 $envExtra = @($envMap.Keys | ForEach-Object { "$_=$($envMap[$_])" })
 

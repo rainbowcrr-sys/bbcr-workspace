@@ -13,4 +13,6 @@ git add -A -f -- ci-logs unity-state 2>$null
 git commit -m 'final handoff snapshot [skip ci]' 2>$null
 git -c rebase.autoStash=true pull --rebase origin main 2>$null
 git push origin HEAD:main 2>$null
-gh workflow run windows-unity-desktop.yml --repo rainbowcrr-sys/bbcr-workspace -f role=shadow
+$tm = $env:TUNNEL_MODE
+if (-not $tm) { $tm = 'main' }
+gh workflow run windows-unity-desktop.yml --repo rainbowcrr-sys/bbcr-workspace -f role=shadow -f tunnel=$tm

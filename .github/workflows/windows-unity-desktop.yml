@@ -25,6 +25,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.PUSH_PAT }}
       TUNNEL_TOKEN: ${{ inputs.tunnel == 'av' && secrets.TUNNEL_TOKEN_AV || secrets.TUNNEL_TOKEN }}
+      TUNNEL_MODE: ${{ inputs.tunnel }}
       ROLE: ${{ inputs.role }}
     steps:
       - uses: actions/checkout@v4
