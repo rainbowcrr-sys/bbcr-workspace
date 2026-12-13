@@ -13,3 +13,10 @@
 2026-12-13T08:11:56.0253007+00:00 已注册服务 bbcr-handoff (Automatic, 崩溃自重启)
 2026-12-13T08:11:56.0695973+00:00 shadow: cloudflared 设手动，600s 后由前台 step 启用
 2026-12-13T08:11:56.7423035+00:00   schtasks: SUCCESS: The scheduled task "BBCR-Guard" has successfully been created.
+2026-12-13T08:12:01.7521822+00:00 ===== 服务状态（sc query，不等待）=====
+2026-12-13T08:12:01.7658812+00:00   bbcr-novnc           STATE              : 4  RUNNING
+2026-12-13T08:12:01.7760937+00:00   bbcr-cloudflared     STATE              : 1  STOPPED
+2026-12-13T08:12:01.7864457+00:00   bbcr-guard           STATE              : 4  RUNNING
+2026-12-13T08:12:01.7967551+00:00   bbcr-snapshot        STATE              : 4  RUNNING
+2026-12-13T08:12:01.8070760+00:00   bbcr-handoff         STATE              : 4  RUNNING
+2026-12-13T08:12:01.8078170+00:00 ===== 完成 =====

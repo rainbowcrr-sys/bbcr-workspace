@@ -1,0 +1,8 @@
+WS ����: HTTP/1.1 101 Switching Protocols
+1) banner: 'RFB 003.008'
+2) �ѻ��� banner: 003.008
+3) security-types count = 2
+   types = [1, 16] �������� loopback �ܾ���
+4) ѡ�� security type: 1
+5) SecurityResult(None) = 0
+PASS ȫ��·���� + ��֤ͨ�����ɽ�����

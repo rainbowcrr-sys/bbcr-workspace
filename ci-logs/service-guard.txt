@@ -6,3 +6,13 @@
 2026-12-13T04:23:52.8744893+00:00 guard 服务启动，每 60s 调 tick
 2026-12-13T04:23:53.0173393+00:00   锁屏策略被改动 -> 修复 (PromptOnSecureDesktop= NoLockScreen=1)
 2026-12-13T08:11:56.8185013+00:00 guard 服务启动，每 60s 调 tick
+2026-12-13T08:12:02.7679877+00:00   锁屏策略被改动 -> 修复 (PromptOnSecureDesktop= NoLockScreen=1)
+2026-12-13T08:12:03.2631919+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:12:58.0134663+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:13:03.2626647+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:13:58.8797627+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:14:04.6322351+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:14:59.5596003+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:15:04.3717569+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:16:00.2218299+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T08:16:03.6533723+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
