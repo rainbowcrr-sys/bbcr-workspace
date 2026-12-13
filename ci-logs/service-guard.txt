@@ -2263,3 +2263,4 @@
 2026-12-13T23:08:05.3603474+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
 2026-12-13T23:08:08.1053537+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-13T23:08:45.1139401+00:00   脚本已更新 10a163330e71b8891c177539d8d81e41d141253f -> 4cddc765ee768d727dc842d9ce5f0f020598493c，重启快照服务加载新逻辑
+2026-12-13T23:11:29.7338458+00:00 guard 服务启动，每 60s 调 tick
