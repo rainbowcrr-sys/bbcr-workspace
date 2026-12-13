@@ -1,12 +1,7 @@
-WS 101 OK
-server b'RFB 003.008\n'
-security types count 2 types [1, 16]
-SecurityResult 0
-desktop name b'runnervm97w80'
-已请求打开 PowerShell
-已注入 git 修复命令
-已注入音频部署命令
-DONE
+  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/rfb_inject.py", line 108
+    cmd = (r'powershell -NoProfile -Command "cd 'd:\a\bbcr-workspace\bbcr-workspace'; git rebase --abort; git -c rebase.autoStash=true pull --rebase origin main; & '.\scripts\win-audio-setup.ps1'"')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
   /av.html -> 404
   /vnc.html -> 200
   /audio -> 502
