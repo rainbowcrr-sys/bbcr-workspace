@@ -74,9 +74,10 @@ if ($LASTEXITCODE -eq 0) {
   if ($rev) { Set-Content $marker -Value $rev -NoNewline }
 }
 
-# 7) 音频转发未部署则部署（当前 VM 不重启，接力机开机也走这里）
-if (-not (Test-Path 'C:\run\bbcr-audio-ready')) {
-  W '  音频转发未部署 -> 执行 win-audio-setup.ps1'
+# 7) 音频转发未部署/服务没了就补上（当前 VM 不重启，接力机开机也走这里）
+if (-not (Get-Service -Name 'bbcr-audio' -ErrorAction SilentlyContinue) -or
+    -not (Test-Path 'C:\novnc\av.html')) {
+  W '  音频转发未就绪 -> 执行 win-audio-setup.ps1'
   & "$root\scripts\win-audio-setup.ps1" | Out-Null
 }
 
