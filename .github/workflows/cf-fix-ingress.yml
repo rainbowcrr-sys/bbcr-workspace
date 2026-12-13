@@ -1,0 +1,50 @@
+name: 修音频隧道 ingress 为 IPv4（不动 VM）
+on:
+  workflow_dispatch:
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: PUT 配置
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          CF=os.environ['CF_API_TOKEN']
+          ACC='760487cc3d80a69a4b553b280df17f8b'
+          TID=None
+          U='https://api.cloudflare.com/client/v4/accounts/%s/cfd_tunnel?name=bbcr-windows-av&is_deleted=false'%ACC
+          h={'Authorization':'Bearer '+CF,'User-Agent':'bbcr-fix-ingress'}
+          d=json.load(urllib.request.urlopen(urllib.request.Request(U,headers=h),timeout=40))
+          TID=d['result'][0]['id']; print('TID',TID)
+          HOST='av-actions.rainbowcrrsys.de5.net'
+          cfg={'config':{'ingress':[
+            {'hostname':HOST,'path':'^/audio/?$','service':'http://127.0.0.1:6081'},
+            {'hostname':HOST,'service':'http://127.0.0.1:6080'},
+            {'service':'http_status:404'}]}}
+          u='https://api.cloudflare.com/client/v4/accounts/%s/cfd_tunnel/%s/configurations'%(ACC,TID)
+          hh={'Authorization':'Bearer '+CF,'Content-Type':'application/json','User-Agent':'bbcr-fix-ingress'}
+          r=urllib.request.Request(u,data=json.dumps(cfg).encode(),headers=hh,method='PUT')
+          try: out=json.load(urllib.request.urlopen(r,timeout=45))
+          except urllib.error.HTTPError as e: out=json.load(e)
+          print('PUT success=',out.get('success'),'errors=',[x.get('message') for x in out.get('errors',[])])
+          print('ingress=',json.dumps(cfg['config']['ingress'],ensure_ascii=False))
+          PY
+      - name: 等生效并真实 WS 握手
+        run: |
+          sleep 25
+          echo "===== /audio WS 握手 ====="
+          curl -s -m 30 -i \
+            -H "Connection: Upgrade" -H "Upgrade: websocket" \
+            -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
+            -H "Origin: https://av-actions.rainbowcrrsys.de5.net" \
+            "https://av-actions.rainbowcrrsys.de5.net/audio" -o /tmp/ah -w "HTTP=%{http_code}\n" || true
+          head -c 400 /tmp/ah | sed 's/^/  /'
+          echo
+          echo "===== 页面 ====="
+          curl -s -m 30 -o /dev/null -w "  /av.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/av.html"
+          curl -s -m 30 -o /dev/null -w "  /vnc.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/vnc.html"
+          curl -s -m 30 -o /dev/null -w "  windows-actions /vnc.html -> %{http_code}\n" "https://windows-actions.rainbowcrrsys.de5.net/vnc.html"
