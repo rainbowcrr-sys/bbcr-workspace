@@ -1,0 +1,35 @@
+name: 音频桌面公网探测
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 探测
+        run: |
+          mkdir -p ci-logs
+          {
+          echo "===== av-actions 探测 $(date -u +%FT%TZ) ====="
+          curl -s -m 30 -o /dev/null -w "  /av.html -> %{http_code}\n" \
+            "https://av-actions.rainbowcrrsys.de5.net/av.html"
+          curl -s -m 30 -o /dev/null -w "  /vnc.html -> %{http_code}\n" \
+            "https://av-actions.rainbowcrrsys.de5.net/vnc.html"
+          curl -s -m 30 -o /dev/null -w "  /audio (WS, 未升级时应 400/426) -> %{http_code}\n" \
+            "https://av-actions.rainbowcrrsys.de5.net/audio"
+          echo "===== 原 VM 入口（确认没被关停）====="
+          curl -s -m 30 -o /dev/null -w "  windows-actions /vnc.html -> %{http_code}\n" \
+            "https://windows-actions.rainbowcrrsys.de5.net/vnc.html"
+          } | tee ci-logs/av-probe.txt
+      - name: 回传
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add -f ci-logs/av-probe.txt
+          git commit -m "AV 公网探测 [skip ci]" || true
+          git -c rebase.autoStash=true pull --rebase origin main || true
+          git push origin HEAD:main || true
