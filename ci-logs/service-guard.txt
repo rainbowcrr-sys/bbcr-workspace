@@ -2264,3 +2264,22 @@
 2026-12-13T23:08:08.1053537+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-13T23:08:45.1139401+00:00   脚本已更新 10a163330e71b8891c177539d8d81e41d141253f -> 4cddc765ee768d727dc842d9ce5f0f020598493c，重启快照服务加载新逻辑
 2026-12-13T23:11:29.7338458+00:00 guard 服务启动，每 60s 调 tick
+2026-12-13T23:12:03.0512785+00:00   锁屏策略被改动 -> 修复 (PromptOnSecureDesktop= NoLockScreen=1)
+2026-12-13T23:12:03.5851385+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:12:06.4483237+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:12:30.9685215+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:12:33.6677751+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:13:04.2726260+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:13:07.8745341+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:13:34.5247470+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:13:37.4001811+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:14:03.7658545+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:14:06.7122974+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:14:38.2229948+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:14:41.0711845+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:15:03.9838116+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:15:06.9547518+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:15:41.8518764+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:15:44.5895152+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-13T23:16:03.8407032+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-13T23:16:06.6355426+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
