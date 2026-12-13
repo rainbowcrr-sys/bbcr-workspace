@@ -164,3 +164,23 @@
 2026-12-13T23:21:08.4368842+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T23:21:08.4396814+00:00 push:    3741fff9..cb27f668  HEAD -> main
 2026-12-13T23:22:08.5820031+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T23:22:08.8810727+00:00 commit: [main 6f85d397] auto snapshot 2026-12-13T23:22:08.8069452+00:00 [skip ci]
+2026-12-13T23:22:08.8855943+00:00 commit:  13 files changed, 136 insertions(+), 47 deletions(-)
+2026-12-13T23:22:08.8868069+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.err-20261213T230905.954.log
+2026-12-13T23:22:08.8880905+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.out-20261213T230905.954.log
+2026-12-13T23:22:08.8893623+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T232105.632.log
+2026-12-13T23:22:08.8905547+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T232108.439.log
+2026-12-13T23:22:09.5679918+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:22:09.5884032+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-13T23:22:09.6038650+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T23:22:09.6054996+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T23:22:09.6071670+00:00 pull: case, please try
+2026-12-13T23:22:09.6085280+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T23:22:09.6099460+00:00 pull: If that is not the case, please
+2026-12-13T23:22:09.6111983+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T23:22:09.6126159+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T23:22:09.6140905+00:00 pull: valuable there.
+2026-12-13T23:22:09.6155977+00:00 pull: 
+2026-12-13T23:22:11.0333186+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T23:22:11.0355215+00:00 push:    cb27f668..6f85d397  HEAD -> main
+2026-12-13T23:23:06.1681186+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
