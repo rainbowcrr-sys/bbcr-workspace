@@ -1,0 +1,58 @@
+2026-12-13T15:35:18.2066073+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T15:35:18.2066073+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T15:35:21.1628530+00:00 commit: [main cba292e] auto snapshot 2026-12-13T15:35:21.1000478+00:00 [skip ci]
+2026-12-13T15:35:21.1628530+00:00 commit: [main cba292e] auto snapshot 2026-12-13T15:35:21.1000478+00:00 [skip ci]
+2026-12-13T15:35:21.1660898+00:00 commit:  26 files changed, 132 insertions(+), 50 deletions(-)
+2026-12-13T15:35:21.1660898+00:00 commit:  26 files changed, 132 insertions(+), 50 deletions(-)
+2026-12-13T15:35:21.1675537+00:00 commit:  create mode 100644 ci-logs/audio-bridge.txt
+2026-12-13T15:35:21.1675537+00:00 commit:  create mode 100644 ci-logs/audio-bridge.txt
+2026-12-13T15:35:21.1691125+00:00 commit:  create mode 100644 ci-logs/audio-setup.txt
+2026-12-13T15:35:21.1691125+00:00 commit:  create mode 100644 ci-logs/audio-setup.txt
+2026-12-13T15:35:21.1705652+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.err.log
+2026-12-13T15:35:21.1705652+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.err.log
+2026-12-13T15:35:21.1720182+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.out.log
+2026-12-13T15:35:21.1720182+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.out.log
+2026-12-13T15:35:21.1732547+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.err-20261213T153233.450.log
+2026-12-13T15:35:21.1732547+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.err-20261213T153233.450.log
+2026-12-13T15:35:21.1745452+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.out-20261213T153233.452.log
+2026-12-13T15:35:21.1745452+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.out-20261213T153233.452.log
+2026-12-13T15:35:21.1758328+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.err-20261213T153233.452.log
+2026-12-13T15:35:21.1758328+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.err-20261213T153233.452.log
+2026-12-13T15:35:21.1770737+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.out-20261213T153233.452.log
+2026-12-13T15:35:21.1770737+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.out-20261213T153233.452.log
+2026-12-13T15:35:21.1783571+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.err-20261213T153233.452.log
+2026-12-13T15:35:21.1783571+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.err-20261213T153233.452.log
+2026-12-13T15:35:21.1796552+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.out-20261213T153233.452.log
+2026-12-13T15:35:21.1796552+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.out-20261213T153233.452.log
+2026-12-13T15:35:21.1809232+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.err-20261213T153233.452.log
+2026-12-13T15:35:21.1809232+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.err-20261213T153233.452.log
+2026-12-13T15:35:21.1823457+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.out-20261213T153233.452.log
+2026-12-13T15:35:21.1823457+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.out-20261213T153233.452.log
+2026-12-13T15:35:21.1835739+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T153233.488.log
+2026-12-13T15:35:21.1835739+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T153233.488.log
+2026-12-13T15:35:21.1849012+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T153233.549.log
+2026-12-13T15:35:21.1849012+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T153233.549.log
+2026-12-13T15:35:21.5289196+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T15:35:21.5289196+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T15:35:21.5314140+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T15:35:21.5314140+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T15:35:21.5867360+00:00 pull: warning: in the working copy of 'ci-logs/bbcr-cloudflared.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T15:35:21.5867360+00:00 pull: warning: in the working copy of 'ci-logs/bbcr-cloudflared.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T15:35:21.7260338+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-audio.out.log': Invalid argument
+2026-12-13T15:35:21.7260338+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-audio.out.log': Invalid argument
+2026-12-13T15:35:21.8275362+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-cloudflared.err.log': Invalid argument
+2026-12-13T15:35:21.8275362+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-cloudflared.err.log': Invalid argument
+2026-12-13T15:35:21.9152425+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-novnc.err.log': Invalid argument
+2026-12-13T15:35:21.9152425+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-novnc.err.log': Invalid argument
+2026-12-13T15:35:22.0015239+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-snapshot.out.log': Invalid argument
+2026-12-13T15:35:22.0015239+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-snapshot.out.log': Invalid argument
+2026-12-13T15:35:22.0062513+00:00 pull: error: unable to create file ci-logs/snapshot.log: File exists
+2026-12-13T15:35:22.0062513+00:00 pull: error: unable to create file ci-logs/snapshot.log: File exists
+2026-12-13T15:35:22.0080441+00:00 pull: fatal: could not reset --hard
+2026-12-13T15:35:22.0080441+00:00 pull: fatal: could not reset --hard
+2026-12-13T15:35:22.0095551+00:00 pull: Created autostash: 35424a7
+2026-12-13T15:35:22.0095551+00:00 pull: Created autostash: 35424a7
+2026-12-13T15:35:23.3710656+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T15:35:23.3710656+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T15:35:23.3728135+00:00 push:    8305de0..cba292e  HEAD -> main
+2026-12-13T15:35:23.3728135+00:00 push:    8305de0..cba292e  HEAD -> main
