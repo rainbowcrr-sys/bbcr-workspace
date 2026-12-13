@@ -1,25 +1,12 @@
 WS 101 OK
 server b'RFB 003.008\n'
-Traceback (most recent call last):
-  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/rfb_inject.py", line 134, in <module>
-    if __name__ == '__main__': main()
-                               ~~~~^^
-  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/rfb_inject.py", line 99, in main
-    types = rfb_read(s, nt)
-  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/rfb_inject.py", line 75, in rfb_read
-    r += ws_recv(s)
-         ~~~~~~~^^^
-  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/rfb_inject.py", line 47, in ws_recv
-    h = raw_read(s, 2)
-  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/rfb_inject.py", line 38, in raw_read
-    d = s.recv(65536)
-  File "/usr/lib/python3.14/ssl.py", line 1285, in recv
-    return self.read(buflen)
-           ~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.14/ssl.py", line 1140, in read
-    return self._sslobj.read(len)
-           ~~~~~~~~~~~~~~~~~^^^^^
-TimeoutError: The read operation timed out
+security types count 2 types [1, 16]
+SecurityResult 0
+desktop name b'runnervm97w80'
+已请求打开 PowerShell
+已注入 git 修复命令
+已注入音频部署命令
+DONE
   /av.html -> 404
   /vnc.html -> 200
   /audio -> 502
