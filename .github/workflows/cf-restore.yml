@@ -1,0 +1,47 @@
+name: 恢复可用入口（撤 Worker 路由 + 双 ingress）
+on:
+  workflow_dispatch:
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: CF 侧恢复
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error
+          CF=os.environ['CF_API_TOKEN'];ACC='760487cc3d80a69a4b553b280df17f8b';ZONE='a982eb1e2711eac5e01dbad248abaf9e'
+          HOST='av-actions.rainbowcrrsys.de5.net';B='https://api.cloudflare.com/client/v4'
+          def api(m,p,d=None):
+              h={'Authorization':'Bearer '+CF,'Content-Type':'application/json','User-Agent':'bbcr-restore'}
+              r=urllib.request.Request(B+p,data=json.dumps(d).encode() if d is not None else None,headers=h,method=m)
+              try:return json.load(urllib.request.urlopen(r,timeout=45))
+              except urllib.error.HTTPError as e:
+                  try:return json.load(e)
+                  except Exception:return {'success':False,'errors':[{'message':'HTTP %s'%e.code}]}
+          # 撤掉 av 子域的 Worker 路由
+          o=api('GET','/zones/%s/workers/routes'%ZONE)
+          for r in (o.get('result') or []):
+              if r.get('pattern','').startswith(HOST):
+                  x=api('DELETE','/zones/%s/workers/routes/%s'%(ZONE,r['id']))
+                  print('撤路由',r['pattern'],x.get('success'))
+          # 双 ingress：/audio -> 6081，其余 -> 6080
+          t=api('GET','/accounts/%s/cfd_tunnel?name=bbcr-windows-av&is_deleted=false'%ACC)
+          tid=t['result'][0]['id']
+          cfg={'config':{'ingress':[
+              {'hostname':HOST,'path':'/audio','service':'http://127.0.0.1:6081'},
+              {'hostname':HOST,'service':'http://127.0.0.1:6080'},
+              {'service':'http_status:404'}]}}
+          x=api('PUT','/accounts/%s/cfd_tunnel/%s/configurations'%(ACC,tid),cfg)
+          print('ingress',x.get('success'),[e.get('message') for e in x.get('errors',[])])
+          print(json.dumps(cfg['config']['ingress'],ensure_ascii=False))
+          PY
+      - name: 探测回传
+        env:
+          GH_TOKEN: ${{ secrets.PUSH_PAT }}
+        run: |
+          sleep 30
+          python3 scripts/ws_report.py || true
