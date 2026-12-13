@@ -7,9 +7,9 @@ Set-Location $root
 git config user.email "bbcr-vm@users.noreply.github.com"
 git config user.name  "bbcr-vm"
 git config pull.rebase true
-# 最终一次：Unity 登录/许可/偏好加密包 + Library 导入缓存（接力机不必重建索引）
+# 最终一次：登录/许可/偏好加密包 + 全部诊断数据
 & "$root\scripts\win-unity-state-save.ps1" | Out-Null
-git add -A -f -- Assets ProjectSettings Packages ci-logs unity-state Library 2>$null
+git add -A -f -- ci-logs unity-state 2>$null
 git commit -m 'final handoff snapshot [skip ci]' 2>$null
 git -c rebase.autoStash=true pull --rebase origin main 2>$null
 git push origin HEAD:main 2>$null

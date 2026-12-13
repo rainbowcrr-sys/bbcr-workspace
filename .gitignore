@@ -1,10 +1,9 @@
-/[Ll]ibrary/
+/Library/
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/
 /[Bb]uilds/
 /[Ll]ogs/
-/[Uu]ser[Ss]ettings/
 *.csproj
 *.unityproj
 *.sln
@@ -14,11 +13,9 @@
 .idea/
 .vscode/
 *.log
-sysinfo.txt
+__pycache__/
+*.pyc
 !ci-logs/
 !ci-logs/*
 !unity-state/
 !unity-state/*
-
-__pycache__/
-*.pyc

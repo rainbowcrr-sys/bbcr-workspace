@@ -102,12 +102,8 @@ def save(root):
     mf = {'files': sorted(files), 'raw_bytes': total, 'cipher_bytes': len(blob)}
     with open(os.path.join(d, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(mf, f, ensure_ascii=False, indent=1)
-    try:
-        v = open(os.path.join(root, 'ProjectSettings', 'ProjectVersion.txt'), encoding='utf-8', errors='ignore').read().splitlines()[0]
-    except OSError: v = 'unknown'
-    with open(os.path.join(d, 'editor-version.txt'), 'w', encoding='utf-8') as f: f.write(v + '\n')
-    print('SAVE OK: %d 个文件 / %.1f MB -> 密文 %.1f MB / 编辑器 %s' %
-          (len(files), total/1048576, len(blob)/1048576, v.strip()))
+    print('SAVE OK: %d 个文件 / %.1f MB -> 密文 %.1f MB' %
+          (len(files), total/1048576, len(blob)/1048576))
 
 def restore(root):
     key = get_key()
