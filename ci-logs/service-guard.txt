@@ -923,3 +923,4 @@
 2026-12-13T15:36:05.2424828+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
 2026-12-13T15:36:19.3623485+00:00   脚本已更新 cba292ef5ba3428501b741c00eef88743e82105b -> e448ff75035b1ebd62150cee81317b1153b8acbc，重启快照服务加载新逻辑
 2026-12-13T15:36:21.6102970+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
+2026-12-13T19:23:46.5275783+00:00 guard 服务启动，每 60s 调 tick
