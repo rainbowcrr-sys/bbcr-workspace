@@ -5093,3 +5093,23 @@
 2026-12-13T22:05:03.7765784+00:00 push:    a77f5ba..34c904d  HEAD -> main
 2026-12-13T22:06:04.5975973+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
 2026-12-13T22:06:05.5300558+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T22:06:05.7916225+00:00 commit: [main 9438f1c] auto snapshot 2026-12-13T22:06:05.7266809+00:00 [skip ci]
+2026-12-13T22:06:05.7932196+00:00 commit:  12 files changed, 81 insertions(+), 1 deletion(-)
+2026-12-13T22:06:05.7945640+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T220501.295.log
+2026-12-13T22:06:05.7957639+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T220604.097.log
+2026-12-13T22:06:05.7967654+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T220503.777.log
+2026-12-13T22:06:05.7977907+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T220604.607.log
+2026-12-13T22:06:06.1180409+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T22:06:06.1197632+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T22:06:06.1330031+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T22:06:06.1345616+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T22:06:06.1357968+00:00 pull: case, please try
+2026-12-13T22:06:06.1370086+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T22:06:06.1380135+00:00 pull: If that is not the case, please
+2026-12-13T22:06:06.1390538+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T22:06:06.1400808+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T22:06:06.1410861+00:00 pull: valuable there.
+2026-12-13T22:06:06.1420938+00:00 pull: 
+2026-12-13T22:06:07.4484023+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T22:06:07.4538025+00:00 push:    34c904d..9438f1c  HEAD -> main
+2026-12-13T22:07:05.5865334+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
