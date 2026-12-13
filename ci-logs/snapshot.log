@@ -5779,3 +5779,22 @@
 2026-12-13T11:20:10.1186943+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T11:20:10.1204018+00:00 push:    d81cbcc..7bdf6d2  HEAD -> main
 2026-12-13T11:21:08.5135348+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T11:21:08.6371205+00:00 add: warning: in the working copy of 'ci-logs/bbcr-snapshot.err-20261213T112008.366.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T11:21:08.7169809+00:00 commit: [main 2b61722] auto snapshot 2026-12-13T11:21:08.6730697+00:00 [skip ci]
+2026-12-13T11:21:08.7189194+00:00 commit:  7 files changed, 66 insertions(+), 1 deletion(-)
+2026-12-13T11:21:08.7202861+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T112008.366.log
+2026-12-13T11:21:08.7215147+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T112010.120.log
+2026-12-13T11:21:09.0049712+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:21:09.0067940+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T11:21:09.0232446+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T11:21:09.0244238+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T11:21:09.0254515+00:00 pull: case, please try
+2026-12-13T11:21:09.0263453+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T11:21:09.0273025+00:00 pull: If that is not the case, please
+2026-12-13T11:21:09.0283265+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T11:21:09.0292899+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T11:21:09.0301940+00:00 pull: valuable there.
+2026-12-13T11:21:09.0311423+00:00 pull: 
+2026-12-13T11:21:10.3288923+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T11:21:10.3304403+00:00 push:    7bdf6d2..2b61722  HEAD -> main
+2026-12-13T11:22:08.3968978+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
