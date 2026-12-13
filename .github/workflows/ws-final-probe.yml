@@ -1,43 +1,15 @@
 name: 音频 WS 最终探测（API 直写结果）
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: 探测并用 API 写回
+      - uses: actions/checkout@v4
+      - name: 探测并回传
         env:
           GH_TOKEN: ${{ secrets.PUSH_PAT }}
-        run: |
-          {
-          echo "===== $(date -u +%FT%TZ) ====="
-          echo "--- /audio WS 握手 ---"
-          curl -s -m 30 -i \
-            -H "Connection: Upgrade" -H "Upgrade: websocket" \
-            -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
-            -H "Origin: https://av-actions.rainbowcrrsys.de5.net" \
-            "https://av-actions.rainbowcrrsys.de5.net/audio" -o /tmp/ah -w "HTTP=%{http_code}\n" || echo "curl failed"
-          head -c 400 /tmp/ah
-          echo
-          echo "--- 普通 GET ---"
-          curl -s -m 30 -o /dev/null -w "  /audio GET -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/audio"
-          curl -s -m 30 -o /dev/null -w "  /av.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/av.html"
-          curl -s -m 30 -o /dev/null -w "  /vnc.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/vnc.html"
-          curl -s -m 30 -o /dev/null -w "  windows-actions /vnc.html -> %{http_code}\n" "https://windows-actions.rainbowcrrsys.de5.net/vnc.html"
-          } > /tmp/report.txt 2>&1
-          cat /tmp/report.txt
-          python3 - <<'PY'
-          import os,json,base64,urllib.request,urllib.error
-          tok=os.environ['GH_TOKEN']; body=open('/tmp/report.txt','rb').read()
-          u='https://api.github.com/repos/rainbowcrr-sys/bbcr-workspace/contents/ci-logs/ws-final.txt'
-          h={'Authorization':'Bearer '+tok,'User-Agent':'bbcr-probe','Content-Type':'application/json'}
-          try:
-              cur=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=30)); sha=cur.get('sha')
-          except Exception: sha=None
-          d={'message':'WS 音频握手探测 [skip ci]','content':base64.b64encode(body).decode(),'branch':'main'}
-          if sha: d['sha']=sha
-          r=urllib.request.Request(u,data=json.dumps(d).encode(),headers=h,method='PUT')
-          try: out=json.load(urllib.request.urlopen(r,timeout=45)); print('API 写回 OK',out.get('content',{}).get('name'))
-          except urllib.error.HTTPError as e: print('API 写回失败',e.code,e.read()[:300])
-          PY
+        run: python3 scripts/ws_report.py
