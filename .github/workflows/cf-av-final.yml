@@ -1,0 +1,19 @@
+name: CF 侧收口音频单页（不动 VM）
+on:
+  workflow_dispatch:
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 改 ingress + 部署 Worker + 绑路由
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python3 scripts/cf_av_worker_fix.py
+      - name: 验证并回传
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 25
+          python3 scripts/ws_report.py || true

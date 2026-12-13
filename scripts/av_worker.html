@@ -1,0 +1,41 @@
+const PAGE = `<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VM 桌面 · 画面 + 操作 + 声音</title>
+<style>
+ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,"Microsoft YaHei",sans-serif}
+ #bar{position:fixed;top:0;left:0;right:0;height:38px;z-index:9;display:flex;align-items:center;gap:8px;background:#1b1b1f;color:#eee;padding:0 10px;box-sizing:border-box;font-size:13px}
+ #snd{border:0;border-radius:6px;background:#2b7cff;color:#fff;padding:6px 12px;font-size:13px}
+ #st{opacity:.75;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #vnc{position:fixed;top:38px;left:0;width:100%;height:calc(100% - 38px);border:0;background:#000}
+</style></head><body>
+<div id="bar"><button id="snd">开启声音</button><span id="st">画面和操作已就绪 · 点左边按钮开声音</span></div>
+<iframe id="vnc" src="https://windows-actions.rainbowcrrsys.de5.net/vnc.html?autoconnect=1&amp;resize=scale" allow="autoplay"></iframe>
+<script>
+(function(){
+  var st=document.getElementById('st'),btn=document.getElementById('snd'),ctx=null,node=null,ring=null,rp=0,wp=0,N=48000;
+  function ensure(){if(ctx)return;ring=new Float32Array(N*2);
+    ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000,latencyHint:'interactive'});
+    node=ctx.createScriptProcessor(512,0,2);
+    node.onaudioprocess=function(e){var L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1);
+      for(var i=0;i<L.length;i++){if(wp-rp<2){L[i]=0;R[i]=0;continue}
+        L[i]=ring[(rp%N)*2];R[i]=ring[(rp%N)*2+1];rp++;}
+      if(wp-rp>3840)rp=wp-960;};
+    node.connect(ctx.destination);}
+  function connect(){var u=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/audio';
+    var ws=new WebSocket(u);ws.binaryType='arraybuffer';
+    ws.onopen=function(){st.textContent='声音已连接 · 画面和操作正常';btn.textContent='声音已开启';btn.style.background='#2e9e5b'};
+    ws.onmessage=function(ev){if(!ctx)return;var d=new Int16Array(ev.data),n=d.length/2;
+      for(var i=0;i<n;i++){var k=(wp%N)*2;ring[k]=d[i*2]/32768;ring[k+1]=d[i*2+1]/32768;wp++;}
+      if(wp-rp>N)rp=wp-N;};
+    ws.onerror=function(){st.textContent='音频通道失败（画面仍可用）'};
+    ws.onclose=function(){st.textContent='音频断开，3 秒后重连';setTimeout(connect,3000)};}
+  btn.onclick=function(){ensure();ctx.resume();connect();btn.textContent='连接中…'};
+  document.addEventListener('pointerdown',function(){if(ctx&&ctx.state!=='running')ctx.resume()},true);
+})();
+</script></body></html>`;
+export default { async fetch(request){
+  const p=new URL(request.url).pathname;
+  if(p==='/'||p==='/av.html') return new Response(PAGE,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
+  return fetch(request);
+}};
