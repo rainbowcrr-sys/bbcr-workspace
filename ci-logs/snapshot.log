@@ -209,3 +209,23 @@
 2026-12-13T08:23:07.5405997+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T08:23:07.5429845+00:00 push:    558bfaa..c025abd  HEAD -> main
 2026-12-13T08:23:19.3609936+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T08:23:19.4762820+00:00 add: warning: in the working copy of 'ci-logs/bbcr-cloudflared.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T08:23:19.5573227+00:00 commit: [main 61b4ee6] auto snapshot 2026-12-13T08:23:19.5189333+00:00 [skip ci]
+2026-12-13T08:23:19.5588059+00:00 commit:  8 files changed, 63 insertions(+)
+2026-12-13T08:23:19.5599877+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T082305.228.log
+2026-12-13T08:23:19.5608935+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T082307.542.log
+2026-12-13T08:23:19.5617786+00:00 commit:  create mode 100644 ci-logs/heartbeat.txt
+2026-12-13T08:23:19.7751407+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T08:23:19.7772485+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T08:23:19.8102875+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T08:23:19.8121936+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T08:23:19.8136101+00:00 pull: case, please try
+2026-12-13T08:23:19.8146646+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T08:23:19.8157184+00:00 pull: If that is not the case, please
+2026-12-13T08:23:19.8167787+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T08:23:19.8177526+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T08:23:19.8187392+00:00 pull: valuable there.
+2026-12-13T08:23:19.8198122+00:00 pull: 
+2026-12-13T08:23:21.0166147+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T08:23:21.0188850+00:00 push:    c025abd..61b4ee6  HEAD -> main
+2026-12-13T08:24:06.1296185+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
