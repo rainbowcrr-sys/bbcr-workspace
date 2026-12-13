@@ -1,0 +1,36 @@
+2026-12-13T20:24:05.7502186+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T20:24:05.7502186+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T20:24:05.9886871+00:00 commit: [main f9414db] auto snapshot 2026-12-13T20:24:05.9372912+00:00 [skip ci]
+2026-12-13T20:24:05.9886871+00:00 commit: [main f9414db] auto snapshot 2026-12-13T20:24:05.9372912+00:00 [skip ci]
+2026-12-13T20:24:05.9903154+00:00 commit:  10 files changed, 69 insertions(+), 1 deletion(-)
+2026-12-13T20:24:05.9903154+00:00 commit:  10 files changed, 69 insertions(+), 1 deletion(-)
+2026-12-13T20:24:05.9916153+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T202312.635.log
+2026-12-13T20:24:05.9916153+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T202312.635.log
+2026-12-13T20:24:05.9930622+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T202314.750.log
+2026-12-13T20:24:05.9930622+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T202314.750.log
+2026-12-13T20:24:06.2479895+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T20:24:06.2479895+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T20:24:06.2496873+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T20:24:06.2496873+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T20:24:06.2668718+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T20:24:06.2668718+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T20:24:06.2679730+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T20:24:06.2679730+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T20:24:06.2690435+00:00 pull: case, please try
+2026-12-13T20:24:06.2690435+00:00 pull: case, please try
+2026-12-13T20:24:06.2700536+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T20:24:06.2700536+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T20:24:06.2710493+00:00 pull: If that is not the case, please
+2026-12-13T20:24:06.2710493+00:00 pull: If that is not the case, please
+2026-12-13T20:24:06.2720272+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T20:24:06.2720272+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T20:24:06.2730510+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T20:24:06.2730510+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T20:24:06.2741103+00:00 pull: valuable there.
+2026-12-13T20:24:06.2741103+00:00 pull: valuable there.
+2026-12-13T20:24:06.2751329+00:00 pull: 
+2026-12-13T20:24:06.2751329+00:00 pull: 
+2026-12-13T20:24:07.4184492+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T20:24:07.4184492+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T20:24:07.4207968+00:00 push:    6db26f3..f9414db  HEAD -> main
+2026-12-13T20:24:07.4207968+00:00 push:    6db26f3..f9414db  HEAD -> main
