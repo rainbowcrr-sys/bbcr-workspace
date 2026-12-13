@@ -1,0 +1,16 @@
+name: 建独立音频桌面隧道（不动现有 VM）
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 建隧道 / 配 ingress / 绑 DNS / 写 Secret
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PUSH_PAT: ${{ secrets.PUSH_PAT }}
+        run: python3 scripts/cf_new_tunnel.py

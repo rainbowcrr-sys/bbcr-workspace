@@ -10,6 +10,12 @@ on:
         default: primary
         type: choice
         options: [primary, shadow]
+      tunnel:
+        description: "main=原隧道；av=独立音频隧道"
+        required: true
+        default: main
+        type: choice
+        options: [main, av]
 permissions:
   contents: write
 jobs:
@@ -18,7 +24,7 @@ jobs:
     timeout-minutes: 240
     env:
       GH_TOKEN: ${{ secrets.PUSH_PAT }}
-      TUNNEL_TOKEN: ${{ secrets.TUNNEL_TOKEN }}
+      TUNNEL_TOKEN: ${{ inputs.tunnel == 'av' && secrets.TUNNEL_TOKEN_AV || secrets.TUNNEL_TOKEN }}
       ROLE: ${{ inputs.role }}
     steps:
       - uses: actions/checkout@v4
