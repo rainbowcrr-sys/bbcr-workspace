@@ -2375,3 +2375,13 @@
 2026-12-13T09:29:06.6594652+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T09:29:06.6616717+00:00 push:    7fc1f58..8471e92  HEAD -> main
 2026-12-13T09:30:02.2748103+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T09:30:02.4917677+00:00 commit: [main 86adf13] auto snapshot 2026-12-13T09:30:02.4476576+00:00 [skip ci]
+2026-12-13T09:30:02.4933666+00:00 commit:  7 files changed, 59 insertions(+), 1 deletion(-)
+2026-12-13T09:30:02.4943701+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T092904.590.log
+2026-12-13T09:30:02.4954381+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T092906.661.log
+2026-12-13T09:30:02.7601679+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T09:30:02.7621007+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T09:30:02.7659017+00:00 pull: fatal: Cannot rebase onto multiple branches.
+2026-12-13T09:30:03.9782487+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T09:30:03.9801405+00:00 push:    8471e92..86adf13  HEAD -> main
+2026-12-13T09:31:05.1532212+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
