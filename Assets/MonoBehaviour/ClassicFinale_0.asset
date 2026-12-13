@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6468d63277c8867f94d52f4592a60251, type: 3}
+  m_Name: ClassicFinale
+  m_EditorClassIdentifier:
+  manager: {fileID: 114243736805655561, guid: 12ba49b4cecab5240a548490609c5ef3, type: 2}
+  levelObject: {fileID: 0}
+  levelAsset: {fileID: 11400000, guid: b49f9d13ce11b2442a0003c32a892ea0, type: 2}
+  extraAsset: {fileID: 0}
+  levelContainer: {fileID: 0}
+  skybox: {fileID: 8900000, guid: 4865945aaf9a41247b3f5fd3ac767b45, type: 3}
+  skyboxColor: {r: 0, g: 0, b: 0, a: 1}
+  nextLevel: {fileID: 0}
+  levelTitle: FIN
+  levelNo: 0

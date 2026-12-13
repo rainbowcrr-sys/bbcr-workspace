@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c121dda67d6ca434de6d99eb1cdc26ca, type: 3}
+  m_Name: ClassicWindow
+  m_EditorClassIdentifier:
+  windowPre: {fileID: 114587765826080250, guid: 312dd9cdaf8ed264fb5c33be93806ee1, type: 2}
+  mask: {fileID: 2100000, guid: 9d54eb71566d1a24f8b421bd763fc92e, type: 2}
+  overlay:
+  - {fileID: 2100000, guid: 39b21e43088201b4f95026b0f257f3cc, type: 2}
+  - {fileID: 2100000, guid: 39b21e43088201b4f95026b0f257f3cc, type: 2}
+  open:
+  - {fileID: 2100000, guid: 587e0598603cccb48a4a77ebe5e8a7c2, type: 2}
+  - {fileID: 2100000, guid: 587e0598603cccb48a4a77ebe5e8a7c2, type: 2}

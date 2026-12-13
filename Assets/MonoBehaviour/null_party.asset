@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1513a67bc9b0f7b600072d47cac1620, type: 3}
+  m_Name: null_party
+  m_EditorClassIdentifier:
+  soundClip: {fileID: 8300000, guid: de6f566f243cde6418b10438a4cee568, type: 3}
+  soundKey: Vfx_Null_PartySpeech1
+  additionalKeys:
+  - key: Vfx_Null_PartySpeech2
+    time: 8.2
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 10.6
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech3
+    time: 11.5
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech4
+    time: 17.8
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 20.3
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech5
+    time: 22
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech6
+    time: 26.1
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 30.3
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech7
+    time: 34
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 37
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech8
+    time: 38
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 39.5
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech9
+    time: 40
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 43.7
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech10
+    time: 44.4
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 47.8
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech11
+    time: 48.8
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech12
+    time: 51.3
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech13
+    time: 53.1
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 54.8
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech14
+    time: 56.4
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech15
+    time: 61.6
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 65.4
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech16
+    time: 67.4
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech17
+    time: 70.75
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech18
+    time: 74.3
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 76.45
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech19
+    time: 79
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 79.8
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech20
+    time: 80.45
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 83.1
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech21
+    time: 84.6
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech22
+    time: 90
+    encrypted: 1
+  - key: Vfx_Null_PartySpeech23
+    time: 93.25
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 96.9
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech24
+    time: 98.7
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 99.6
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech25
+    time: 101.4
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 103
+    encrypted: 0
+  - key: Vfx_Null_PartySpeech26
+    time: 105.2
+    encrypted: 1
+  - key: Sfx_Glitch
+    time: 106.2
+    encrypted: 0
+  soundType: 0
+  mixerOverride: {fileID: 24300008, guid: 8e457519e4422074591c1a5fd969be4f, type: 2}
+  subDuration: 118.77016
+  volumeMultiplier: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
+  lockSettings: 0
+  subtitle: 1
+  encrypted: 1
+  testLanguageClip: {fileID: 0}
+  frenchClip: {fileID: 0}
+  japaneseClip: {fileID: 0}
+  hasAnimation: 0
+  addToMemory: 0

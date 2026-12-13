@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e0c13172f0aec31c189a21a9ef24d55, type: 3}
+  m_Name: CR_Null
+  m_EditorClassIdentifier:
+  npcsToSpawn:
+  - {fileID: 114703437598541787, guid: 7d51c72d89648d347b21ee4f1b98a81b, type: 2}
+  npcSpawnPoints:
+  - x: 17
+    z: 16
+  potentialNpcs: []
+  potentialItems:
+  - selection: {fileID: 11400000, guid: 88e9c1258c8c1bc4ca4c3290e178cf3e, type: 2}
+    weight: 100
+  - selection: {fileID: 11400000, guid: e46242fbcdc3ca34097906ff7cd4b995, type: 2}
+    weight: 100
+  - selection: {fileID: 11400000, guid: d65f581ab368eef4ea119ba5852fd651, type: 2}
+    weight: 1
+  - selection: {fileID: 11400000, guid: 4665db1166f455844994001793776ef2, type: 2}
+    weight: 10
+  - selection: {fileID: 11400000, guid: a8f2cba5a84694947890e8b78e658a91, type: 2}
+    weight: 50
+  - selection: {fileID: 11400000, guid: a23a8da526da7c440a5bdd0f7d91aaef, type: 2}
+    weight: 10
+  - selection: {fileID: 11400000, guid: f0d62ad6a3a808f49bc9c04cdc84c185, type: 2}
+    weight: 25
+  totalPotentialNpcsToSpawn: 1
+  minLightColor: {r: 0.1882353, g: 0.1254902, b: 0.1254902, a: 1}
+  lightMode: 1
+  initialEventGap: 30
+  minEventGap: 45
+  maxEventGap: 180

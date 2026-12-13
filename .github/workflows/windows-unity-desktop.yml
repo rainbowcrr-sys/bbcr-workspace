@@ -1,0 +1,163 @@
+name: Windows BBCR 图形桌面（官方 1.1a 导出工程 + 4h 影子接力）
+# BBCR = Baldi's Basics Classic Remastered 1.1a（官方 Windows 包 AssetRipper 导出，
+# Unity 2020.3.38f1 / URP / 647 个脚本 / 5 个场景 / GMGSx 音色库，工程锁在 ProjectVersion.txt）。
+on:
+  workflow_dispatch:
+    inputs:
+      role:
+        description: "primary=首台；shadow=预热接力机"
+        required: true
+        default: primary
+        type: choice
+        options: [primary, shadow]
+permissions:
+  contents: write
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ secrets.PUSH_PAT }}
+      TUNNEL_TOKEN: ${{ secrets.TUNNEL_TOKEN }}
+      ROLE: ${{ inputs.role }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 装运行时（VNC / noVNC / cloudflared / Unity Hub）
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          choco install -y --no-progress tightvnc python3 git cloudflared unity-hub nssm 2>&1 | Select-Object -Last 20
+          git clone --depth 1 https://github.com/novnc/noVNC.git C:\novnc 2>&1 | Select-Object -Last 3
+          python -m pip install -q websockify 2>&1 | Select-Object -Last 3
+          python --version
+          cloudflared --version
+          nssm --version 2>&1 | Select-Object -First 2
+
+      - name: 装 Unity 2020.3.38f1 编辑器（BBCR 工程锁定版本）
+        continue-on-error: true
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $ed = "C:\Program Files\Unity\Hub\Editor\2020.3.38f1\Editor\Unity.exe"
+          $root = $env:GITHUB_WORKSPACE
+          New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
+          # 上次失败根因：C:\run 不存在，curl.exe 写文件报 (23) 并让整个 step exit 1
+          New-Item -ItemType Directory -Force C:\run | Out-Null
+
+          # 1) 先试 Hub headless
+          $hub = "C:\Program Files\Unity Hub\Unity Hub.exe"
+          if (Test-Path $hub) {
+            Write-Host "== Hub headless install =="
+            & $hub -- --headless install --version 2020.3.38f1 --changeset 8f5fde82e2dc 2>&1 | Select-Object -Last 20
+          }
+
+          # 2) 没落地就直接下官方安装器静默装（Hub 对 2019 老版本经常装不动）
+          if (-not (Test-Path $ed)) {
+            $url = "https://download.unity3d.com/download_unity/8f5fde82e2dc/Windows64EditorInstaller/UnitySetup64-2020.3.38f1.exe"
+            $exe = "C:\run\UnitySetup64-2020.3.38f1.exe"
+            Write-Host "== 直下官方安装器 $url =="
+            try {
+              $r = Invoke-WebRequest $url -UseBasicParsing -TimeoutSec 30 -Method Head
+              Write-Host "  HEAD 状态 $($r.StatusCode) 大小 $($r.Headers['Content-Length'])"
+            } catch { Write-Host "  HEAD 失败: $_" }
+            curl.exe -L --retry 2 --connect-timeout 30 -o $exe $url 2>&1 | Select-Object -Last 8
+            if (Test-Path $exe) {
+              $mb = [Math]::Round((Get-Item $exe).Length / 1MB, 1)
+              Write-Host "  安装器 $mb MB"
+              if ($mb -gt 100) {
+                Start-Process $exe -ArgumentList '/S','/D=C:\Program Files\Unity\Hub\Editor\2020.3.38f1' -Wait
+                Write-Host "  静默安装返回"
+              } else { Write-Host "  !! 下载内容不是安装器（可能被 CDN 拒绝）" }
+            }
+          }
+          Get-ChildItem "C:\Program Files\Unity\Hub\Editor" -ErrorAction SilentlyContinue | Select-Object Name
+          if (Test-Path $ed) { Write-Host "OK 2020.3.38f1 已落地" } else { Write-Host "WARN 2020.3.38f1 未落地，起 VNC 步骤会用兜底编辑器" }
+          $global:LASTEXITCODE = 0
+
+      - name: 全系统简体中文 + 自动登录（每台 VM / 接力机都执行）
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $root = $env:GITHUB_WORKSPACE
+          New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
+          & "$root\scripts\win-chinese.ps1"
+          & "$root\scripts\win-autologon.ps1"
+          $global:LASTEXITCODE = 0
+
+      - name: 还原 Unity 登录 / 许可 / 偏好（接力机自动导入最新）
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $root = $env:GITHUB_WORKSPACE
+          New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
+          & "$root\scripts\win-unity-state-restore.ps1"
+          $global:LASTEXITCODE = 0
+
+      - name: 起 VNC + noVNC + 快照 + 接力 + 隧道
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $root = $env:GITHUB_WORKSPACE
+          New-Item -ItemType Directory -Force C:\run | Out-Null
+          New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
+
+          & "$root\scripts\win-vnc-setup.ps1"
+          & "$root\scripts\novnc-patch.ps1"
+          # 锁屏可用策略 + 全部组件注册为 Windows 系统服务（每台 VM / 接力机都执行）
+          # 必须放在 vnc-setup 之后：它生成 C:\run\vnc-target.txt，websockify 服务要用
+          & "$root\scripts\win-lockpolicy.ps1"
+          & "$root\scripts\win-services.ps1"
+
+          # 直接用工程锁定的编辑器打开 BBCR 工程，并显式加载启动场景
+          # ClassicLauncher（EditorBuildSettings 的第 0 个场景），保证打开就有画面。
+          $cands = @(
+            "C:\Program Files\Unity\Hub\Editor\2020.3.38f1\Editor\Unity.exe",
+            "C:\Program Files\Unity\Editor\Unity.exe"
+          )
+          $ed = $null
+          foreach ($c in $cands) { if (Test-Path $c) { $ed = $c; break } }
+          if ($ed) {
+            Start-Process $ed -ArgumentList '-projectPath',"`"$root`"",'Assets/Scenes/ClassicLauncher.unity','-logFile',"`"$root\ci-logs\unity-editor.log`"" -WindowStyle Hidden
+            Write-Host "Unity 已启动: $ed  工程: $root"
+            "editor=$ed" | Out-File "$root\ci-logs\startup.txt" -Append
+          } else {
+            $hub = "C:\Program Files\Unity Hub\Unity Hub.exe"
+            if (Test-Path $hub) { Start-Process $hub -WindowStyle Hidden; Write-Host "Hub 已打开（Add 工程路径 $root）" }
+            "editor=none" | Out-File "$root\ci-logs\startup.txt" -Append
+          }
+
+          # noVNC / cloudflared / 守护 / 快照 / 接力 已由系统服务启动，不再手工拉进程
+          Start-Sleep -Seconds 10
+          try { $s=(Invoke-WebRequest http://localhost:6080/vnc.html -UseBasicParsing -TimeoutSec 10).StatusCode; "6080=$s" | Out-File "$root\ci-logs\startup.txt" -Append } catch { "6080=FAIL $_" | Out-File "$root\ci-logs\startup.txt" -Append }
+
+          $env:RFB_HOST="127.0.0.1"; $env:RFB_PORT="6080"; $env:RFB_TLS="0"
+          python "$root\scripts\probe_rfb.py" 2>&1 | Tee-Object -FilePath "$root\ci-logs\vnc-check.txt"
+          Remove-Item Env:RFB_HOST,Env:RFB_PORT,Env:RFB_TLS -ErrorAction SilentlyContinue
+
+          Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-language-pack.ps1" -WindowStyle Hidden
+          Write-Host "ROLE=$env:ROLE  全部组件已服务化"
+
+          # 影子机预热期不抢同一条隧道，等 10 分钟（旧机剩余寿命）再启用 cloudflared 服务
+          if ($env:ROLE -eq 'shadow') {
+            Write-Host "shadow 预热中，600s 后启用 cloudflared 服务"
+            Start-Sleep -Seconds 600
+            Set-Content 'C:\run\cloudflared-enabled.txt' -Value '1' -NoNewline
+            sc.exe config bbcr-cloudflared start= auto | Out-Null
+            Start-Service bbcr-cloudflared -ErrorAction SilentlyContinue
+            Write-Host "shadow 已接管隧道"
+          }
+
+          # 前台只做心跳保活：真正的存活保障在 bbcr-guard 服务（每 60 秒巡检）
+          Write-Host "===== 前台心跳（服务由 SCM 管理）====="
+          while ($true) {
+            Start-Sleep -Seconds 60
+            $svc = Get-Service | Where-Object { $_.Name -match 'vnc|tight|bbcr-' }
+            $line = "$(Get-Date -Format o) " + (($svc | ForEach-Object { "$($_.Name)=$($_.Status)" }) -join ' ')
+            Write-Host $line
+            $line | Out-File "$root\ci-logs\heartbeat.txt" -Append
+          }

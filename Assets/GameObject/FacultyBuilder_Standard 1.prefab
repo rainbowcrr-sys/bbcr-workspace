@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  - component: {fileID: 114618682377417806}
+  m_Layer: 0
+  m_Name: FacultyBuilder_Standard 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b2693fea4ee544aefa5e75ae2d09f40, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  decorations:
+  - selection: {fileID: 4730242686860875, guid: 070fe813a7d4b1a40a123c8ee4fdfef3, type: 2}
+    weight: 10
+  - selection: {fileID: 4730242686860875, guid: 92e7cab5cb5b5cd45b0136b139f575ca, type: 2}
+    weight: 5
+  decorSpawnChance: 20
+  spawnItems: 1
+  deskSpawner: {fileID: 114618682377417806}
+  windowObject: {fileID: 11400000, guid: d6d7d66b1d5efab4cbe41bdf4675f774, type: 2}
+  windowChance: 10
+--- !u!114 &114618682377417806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fea5297f9dc01c0a9c856632fe3045c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  environmentController: {fileID: 0}
+  prefab:
+  - selection: {fileID: 4884547391421755, guid: 0cebfbed47386b148a2d17ec4377e7fb, type: 2}
+    weight: 100
+  minRange: {x: 0, y: 0, z: 0}
+  maxRange: {x: 0, y: 0, z: 0}
+  minCount: 4
+  maxCount: 6
+  buildsPerFrame: 10
+  maxAttempts: 1000
+  spawnOnStart: 0
+  rotate: 1
+  center: 0
+  rotationIncrement: 90

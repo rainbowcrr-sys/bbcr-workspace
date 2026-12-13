@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43046debecfc7bf9ae6db8c2f46eca1, type: 3}
+  m_Name: CMC_Hair_3
+  m_EditorClassIdentifier:
+  useLocalVersion: 0
+  material: []
+  testMaterial: []
+  frenchMaterial: []
+  japaneseMaterial: []
+  baseTexture: {fileID: 2800000, guid: aae4d2a6d396a314eadb3fadc6a42c65, type: 3}
+  textData:
+  - textKey: PST_CMC_Hair5
+    position:
+      x: 34
+      z: 166
+    size:
+      x: 128
+      z: 26
+    font: {fileID: 11400000, guid: 7af1af83a37f36543bedbadd4c0062b6, type: 2}
+    fontSize: 18
+    color: {r: 0, g: 0, b: 0, a: 1}
+    style: 0
+    alignment: 257
+  - textKey: PST_CMC_Hair6
+    position:
+      x: 67
+      z: 84
+    size:
+      x: 32
+      z: 16
+    font: {fileID: 11400000, guid: d7eaf4697894be344a04d5437e2f12bc, type: 2}
+    fontSize: 12
+    color: {r: 0, g: 0, b: 0, a: 1}
+    style: 0
+    alignment: 257
+  - textKey: PST_CMC_Hair7
+    position:
+      x: 130
+      z: 64
+    size:
+      x: 48
+      z: 16
+    font: {fileID: 11400000, guid: d7eaf4697894be344a04d5437e2f12bc, type: 2}
+    fontSize: 12
+    color: {r: 0, g: 0, b: 0, a: 1}
+    style: 0
+    alignment: 257
+  multiPosterArray: []
+  loop: 0

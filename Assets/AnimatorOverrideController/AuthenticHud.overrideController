@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AuthenticHud
+  m_Controller: {fileID: 9100000, guid: 563f6bb78849b1741b87c066a090712f, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: b872f2d100252fd49b333b9f03878d61, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e1b4d65a96579984ca1d11496c2320d9, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: cd760cf7ecd660d4e82c294968a30411, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6a190199ab23b574aa1b054c37a6aabf, type: 2}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43046debecfc7bf9ae6db8c2f46eca1, type: 3}
+  m_Name: BullyPoster
+  m_EditorClassIdentifier:
+  useLocalVersion: 0
+  material:
+  - {fileID: 2100000, guid: 6b6ae3e772b36c84da58d70339ba69e2, type: 2}
+  testMaterial: []
+  frenchMaterial: []
+  japaneseMaterial: []
+  baseTexture: {fileID: 2800000, guid: c454000ae1b813c4f843fd14f1ea79a1, type: 3}
+  textData:
+  - textKey: PST_PRI_Bully1
+    position:
+      x: 48
+      z: 48
+    size:
+      x: 160
+      z: 32
+    font: {fileID: 11400000, guid: 7af1af83a37f36543bedbadd4c0062b6, type: 2}
+    fontSize: 18
+    color: {r: 0, g: 0, b: 0, a: 1}
+    style: 0
+    alignment: 514
+  - textKey: PST_PRI_Bully2
+    position:
+      x: 144
+      z: 96
+    size:
+      x: 96
+      z: 128
+    font: {fileID: 11400000, guid: d7eaf4697894be344a04d5437e2f12bc, type: 2}
+    fontSize: 12
+    color: {r: 0, g: 0, b: 0, a: 1}
+    style: 0
+    alignment: 514
+  multiPosterArray: []
+  loop: 0

@@ -1,0 +1,459 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e077c28c5f981d6ea72ae89ada6df53, type: 3}
+  m_Name: ClassicMusicRoom
+  m_EditorClassIdentifier:
+  spawnPoint: {x: 45, y: 5, z: 15}
+  spawnDirection: 0
+  levelSize:
+    x: 10
+    z: 10
+  tile:
+  - pos:
+      x: 1
+      z: 1
+    type: 12
+    roomId: 0
+  - pos:
+      x: 1
+      z: 2
+    type: 8
+    roomId: 0
+  - pos:
+      x: 1
+      z: 3
+    type: 8
+    roomId: 0
+  - pos:
+      x: 1
+      z: 4
+    type: 8
+    roomId: 0
+  - pos:
+      x: 1
+      z: 5
+    type: 8
+    roomId: 0
+  - pos:
+      x: 1
+      z: 6
+    type: 8
+    roomId: 0
+  - pos:
+      x: 1
+      z: 7
+    type: 8
+    roomId: 0
+  - pos:
+      x: 1
+      z: 8
+    type: 9
+    roomId: 0
+  - pos:
+      x: 2
+      z: 1
+    type: 4
+    roomId: 0
+  - pos:
+      x: 2
+      z: 2
+    type: 0
+    roomId: 0
+  - pos:
+      x: 2
+      z: 3
+    type: 0
+    roomId: 0
+  - pos:
+      x: 2
+      z: 4
+    type: 0
+    roomId: 0
+  - pos:
+      x: 2
+      z: 5
+    type: 0
+    roomId: 0
+  - pos:
+      x: 2
+      z: 6
+    type: 0
+    roomId: 0
+  - pos:
+      x: 2
+      z: 7
+    type: 0
+    roomId: 0
+  - pos:
+      x: 2
+      z: 8
+    type: 1
+    roomId: 0
+  - pos:
+      x: 3
+      z: 1
+    type: 4
+    roomId: 0
+  - pos:
+      x: 3
+      z: 2
+    type: 0
+    roomId: 0
+  - pos:
+      x: 3
+      z: 3
+    type: 0
+    roomId: 0
+  - pos:
+      x: 3
+      z: 4
+    type: 0
+    roomId: 0
+  - pos:
+      x: 3
+      z: 5
+    type: 0
+    roomId: 0
+  - pos:
+      x: 3
+      z: 6
+    type: 0
+    roomId: 0
+  - pos:
+      x: 3
+      z: 7
+    type: 0
+    roomId: 0
+  - pos:
+      x: 3
+      z: 8
+    type: 1
+    roomId: 0
+  - pos:
+      x: 4
+      z: 1
+    type: 4
+    roomId: 0
+  - pos:
+      x: 4
+      z: 2
+    type: 0
+    roomId: 0
+  - pos:
+      x: 4
+      z: 3
+    type: 0
+    roomId: 0
+  - pos:
+      x: 4
+      z: 4
+    type: 0
+    roomId: 0
+  - pos:
+      x: 4
+      z: 5
+    type: 0
+    roomId: 0
+  - pos:
+      x: 4
+      z: 6
+    type: 0
+    roomId: 0
+  - pos:
+      x: 4
+      z: 7
+    type: 0
+    roomId: 0
+  - pos:
+      x: 4
+      z: 8
+    type: 1
+    roomId: 0
+  - pos:
+      x: 5
+      z: 1
+    type: 4
+    roomId: 0
+  - pos:
+      x: 5
+      z: 2
+    type: 0
+    roomId: 0
+  - pos:
+      x: 5
+      z: 3
+    type: 0
+    roomId: 0
+  - pos:
+      x: 5
+      z: 4
+    type: 0
+    roomId: 0
+  - pos:
+      x: 5
+      z: 5
+    type: 0
+    roomId: 0
+  - pos:
+      x: 5
+      z: 6
+    type: 0
+    roomId: 0
+  - pos:
+      x: 5
+      z: 7
+    type: 0
+    roomId: 0
+  - pos:
+      x: 5
+      z: 8
+    type: 1
+    roomId: 0
+  - pos:
+      x: 6
+      z: 1
+    type: 4
+    roomId: 0
+  - pos:
+      x: 6
+      z: 2
+    type: 0
+    roomId: 0
+  - pos:
+      x: 6
+      z: 3
+    type: 0
+    roomId: 0
+  - pos:
+      x: 6
+      z: 4
+    type: 0
+    roomId: 0
+  - pos:
+      x: 6
+      z: 5
+    type: 0
+    roomId: 0
+  - pos:
+      x: 6
+      z: 6
+    type: 0
+    roomId: 0
+  - pos:
+      x: 6
+      z: 7
+    type: 0
+    roomId: 0
+  - pos:
+      x: 6
+      z: 8
+    type: 1
+    roomId: 0
+  - pos:
+      x: 7
+      z: 1
+    type: 6
+    roomId: 0
+  - pos:
+      x: 7
+      z: 2
+    type: 2
+    roomId: 0
+  - pos:
+      x: 7
+      z: 3
+    type: 2
+    roomId: 0
+  - pos:
+      x: 7
+      z: 4
+    type: 2
+    roomId: 0
+  - pos:
+      x: 7
+      z: 5
+    type: 2
+    roomId: 0
+  - pos:
+      x: 7
+      z: 6
+    type: 2
+    roomId: 0
+  - pos:
+      x: 7
+      z: 7
+    type: 2
+    roomId: 0
+  - pos:
+      x: 7
+      z: 8
+    type: 3
+    roomId: 0
+  rooms:
+  - name:
+    category: 0
+    type: 2
+    florMat: {fileID: 0}
+    wallMat: {fileID: 0}
+    ceilMat: {fileID: 0}
+    florTex: {fileID: 2800000, guid: e2aae56181f228541acad58bf947c977, type: 3}
+    wallTex: {fileID: 2800000, guid: ce863e4bc4628494eb412c4e61390192, type: 3}
+    ceilTex: {fileID: 2800000, guid: eb714aef7280b3441ba1cac4db006955, type: 3}
+    doorMats: {fileID: 0}
+    hasActivity: 0
+    offLimits: 0
+    activity:
+      prefab: {fileID: 0}
+      position: {x: 0, y: 0, z: 0}
+      direction: 0
+    roomFunction: {fileID: 0}
+    basicObjects: []
+    items: []
+    itemValue: 0
+  doors: []
+  exits: []
+  lights:
+  - prefab: {fileID: 4724804207875695, guid: a54449d4afa6d7947803ac62bec3fce9, type: 2}
+    position:
+      x: 2
+      z: 3
+    color: {r: 1, g: 0, b: 0, a: 0}
+    strength: 10
+  - prefab: {fileID: 4724804207875695, guid: a54449d4afa6d7947803ac62bec3fce9, type: 2}
+    position:
+      x: 4
+      z: 6
+    color: {r: 0, g: 1, b: 0, a: 0}
+    strength: 10
+  - prefab: {fileID: 4724804207875695, guid: a54449d4afa6d7947803ac62bec3fce9, type: 2}
+    position:
+      x: 6
+      z: 3
+    color: {r: 0, g: 0, b: 1, a: 0}
+    strength: 10
+  tbos: []
+  builders: []
+  posters:
+  - poster: {fileID: 11400000, guid: cba734067c3f1e146bf114c421af50d4, type: 2}
+    position:
+      x: 2
+      z: 8
+    direction: 0
+  - poster: {fileID: 11400000, guid: 56135cf8a7c6b5d4e83cca99b5690a7a, type: 2}
+    position:
+      x: 6
+      z: 8
+    direction: 0
+  - poster: {fileID: 11400000, guid: 989cd13c56f2b6a43a94cb6ac54df323, type: 2}
+    position:
+      x: 4
+      z: 8
+    direction: 0
+  windows: []
+  buttons:
+  - prefab: {fileID: 114703437598541787, guid: 08b9a32678cb6894c8a5c18cf76adb38, type: 2}
+    position:
+      x: 1
+      z: 2
+    direction: 3
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 2663941449533ae4bb375234c96cbf13, type: 2}
+    position:
+      x: 1
+      z: 3
+    direction: 3
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 104ae3967131f1b4989ba2c8650142e4, type: 2}
+    position:
+      x: 1
+      z: 4
+    direction: 3
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 9dc4bd328ac20c546974dcdc6f06b4f4, type: 2}
+    position:
+      x: 1
+      z: 5
+    direction: 3
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 22168163a15b0f44db24e135b8720f2a, type: 2}
+    position:
+      x: 1
+      z: 6
+    direction: 3
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 316691bc1a9522a42aa06296b63b9d5a, type: 2}
+    position:
+      x: 1
+      z: 7
+    direction: 3
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 0ee4ea875cd30954b9bb3d12b8b6c884, type: 2}
+    position:
+      x: 7
+      z: 7
+    direction: 1
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 0ef1790b1706ff5449e131f1866530f3, type: 2}
+    position:
+      x: 7
+      z: 6
+    direction: 1
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 3e4874b0375925e43bb98c952806b4df, type: 2}
+    position:
+      x: 7
+      z: 5
+    direction: 1
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 0fd7534f6c3f03748abb16a1301e1e5a, type: 2}
+    position:
+      x: 7
+      z: 4
+    direction: 1
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: f579413c5b779ae49b63543bf51b931a, type: 2}
+    position:
+      x: 7
+      z: 3
+    direction: 1
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 90953e5e3052ca545bacd36822f42f6e, type: 2}
+    position:
+      x: 7
+      z: 2
+    direction: 1
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 9cf684b6265b5dc4f8b143cd9b55cae4, type: 2}
+    position:
+      x: 1
+      z: 8
+    direction: 0
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: cbc44089765934f4e9c980b8a7775ac6, type: 2}
+    position:
+      x: 3
+      z: 8
+    direction: 0
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: 417d739eaa49c6e4cb5ec994559cd035, type: 2}
+    position:
+      x: 5
+      z: 8
+    direction: 0
+    receivers: []
+  - prefab: {fileID: 114703437598541787, guid: ca9d87f974f01984cb18385bd4ee59d1, type: 2}
+    position:
+      x: 7
+      z: 8
+    direction: 0
+    receivers: []
+  events: []

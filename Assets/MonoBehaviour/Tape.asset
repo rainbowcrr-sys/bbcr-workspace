@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3add3ca74f2ed53ea60d41744f548f, type: 3}
+  m_Name: Tape
+  m_EditorClassIdentifier:
+  item: {fileID: 114724804207875695, guid: fca718fcc9291f941b60f5989898a5ba, type: 2}
+  itemType: 17
+  itemSpriteSmall: {fileID: 21300000, guid: c2c5117c78b290b49988cecd10c39240, type: 2}
+  itemSpriteLarge: {fileID: 21300000, guid: daaec55016a9b3b459dfbe78379a4784, type: 2}
+  nameKey: Itm_Tape
+  descKey: Desc_Tape
+  cost: 40
+  price: 50

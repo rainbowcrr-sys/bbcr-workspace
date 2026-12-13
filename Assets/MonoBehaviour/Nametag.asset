@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3add3ca74f2ed53ea60d41744f548f, type: 3}
+  m_Name: Nametag
+  m_EditorClassIdentifier:
+  item: {fileID: 114703437598541787, guid: 8f04e69742494f54193c3f4d7ca59df9, type: 2}
+  itemType: 16
+  itemSpriteSmall: {fileID: 21300000, guid: 868c0de1fc52166478f18666af78017b, type: 2}
+  itemSpriteLarge: {fileID: 21300000, guid: ae04e35c07ba99e479ba5c5c1ef15065, type: 2}
+  nameKey: Itm_Nametag
+  descKey: Desc_Nametag
+  cost: 55
+  price: 50

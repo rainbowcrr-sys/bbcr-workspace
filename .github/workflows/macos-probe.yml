@@ -1,0 +1,43 @@
+name: macOS 桌面公网连通探测
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 查 CF 隧道 connector 状态
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          set +e
+          mkdir -p ci-logs
+          : > ci-logs/mac-probe.txt
+          curl -sL -m 45 -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/760487cc3d80a69a4b553b280df17f8b/cfd_tunnel?per_page=20" \
+            -o /tmp/t.json
+          python3 scripts/mac-cf-status.py | tee -a ci-logs/mac-probe.txt
+      - name: 从公网 curl 两个桌面域名
+        run: |
+          set +e
+          curl -sL -m 30 "https://macos-actions.rainbowcrrsys.de5.net/core/rfb.js" -o /tmp/rfb.js
+          if grep -q BBCR_FORCE_VNC_AUTH /tmp/rfb.js; then
+            echo "noVNC 补丁: OK（强制 type 2 VNC DES）" | tee -a ci-logs/mac-probe.txt
+          else
+            echo "noVNC 补丁: 缺失（会走 macOS ARD 要账号密码）" | tee -a ci-logs/mac-probe.txt
+          fi
+          for H in macos-actions.rainbowcrrsys.de5.net windows-actions.rainbowcrrsys.de5.net; do
+            C=$(curl -sL -m 30 -o /tmp/p.html -w '%{http_code}' "https://$H/vnc.html")
+            echo "$H/vnc.html -> $C  $(head -c 160 /tmp/p.html | tr '\n' ' ')" | tee -a ci-logs/mac-probe.txt
+          done
+      - name: 回传
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add -f ci-logs/mac-probe.txt || true
+          git commit -m "macOS 公网探测 [skip ci]" || true
+          git push origin HEAD:main || true
