@@ -44,7 +44,8 @@ $defs = @(
   @{ n='bbcr-cloudflared';exe=$cf;     args=@('tunnel','run','--token',$env:TUNNEL_TOKEN) },
   @{ n='bbcr-guard';      exe=$pwsh;   args=@('-NoProfile','-ExecutionPolicy','Bypass','-File',"$root\scripts\win-service-guard.ps1") },
   @{ n='bbcr-snapshot';   exe=$pwsh;   args=@('-NoProfile','-ExecutionPolicy','Bypass','-File',"$root\scripts\win-snapshot.ps1") },
-  @{ n='bbcr-handoff';    exe=$pwsh;   args=@('-NoProfile','-ExecutionPolicy','Bypass','-File',"$root\scripts\win-handoff.ps1") }
+  @{ n='bbcr-handoff';    exe=$pwsh;   args=@('-NoProfile','-ExecutionPolicy','Bypass','-File',"$root\scripts\win-handoff.ps1") },
+  @{ n='bbcr-audio';      exe=$python; args=@("$root\scripts\audio_bridge.py") }
 )
 
 foreach ($d in $defs) {

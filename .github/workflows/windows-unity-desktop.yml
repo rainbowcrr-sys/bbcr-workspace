@@ -70,6 +70,8 @@ jobs:
           # 必须放在 vnc-setup 之后：它生成 C:\run\vnc-target.txt，websockify 服务要用
           & "$root\scripts\win-lockpolicy.ps1"
           & "$root\scripts\win-services.ps1"
+          # 画面/操作/声音 一体化：单页 av.html + 虚拟声卡 + WebSocket 音频桥
+          & "$root\scripts\win-audio-setup.ps1"
 
           # noVNC / cloudflared / 守护 / 快照 / 接力 已由系统服务启动，不再手工拉进程
           Start-Sleep -Seconds 10

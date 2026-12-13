@@ -7,7 +7,7 @@ New-Item -ItemType Directory -Force "$root\ci-logs" | Out-Null
 function W($s) { "$(Get-Date -Format o) $s" | Out-File $log -Append }
 
 $cfEnabled = Test-Path 'C:\run\cloudflared-enabled.txt'
-$names = @('tvnserver','bbcr-novnc','bbcr-cloudflared','bbcr-guard','bbcr-snapshot','bbcr-handoff')
+$names = @('tvnserver','bbcr-novnc','bbcr-cloudflared','bbcr-guard','bbcr-snapshot','bbcr-handoff','bbcr-audio')
 
 # 1) 服务被关 / 被禁用 -> 拉回来（sc.exe start 非阻塞，不会挂起）
 foreach ($n in $names) {
@@ -39,6 +39,11 @@ if (-not $p6080) {
   W '  6080 无监听 -> 重启 bbcr-novnc'
   sc.exe stop bbcr-novnc | Out-Null; Start-Sleep -Seconds 2; sc.exe start bbcr-novnc | Out-Null
 }
+$p6081 = @(Get-NetTCPConnection -LocalPort 6081 -State Listen -ErrorAction SilentlyContinue)
+if (-not $p6081) {
+  W '  6081 无监听 -> 重启 bbcr-audio'
+  sc.exe stop bbcr-audio | Out-Null; Start-Sleep -Seconds 2; sc.exe start bbcr-audio | Out-Null
+}
 
 # 3) 锁屏/注销后回到可操作桌面
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) {
@@ -69,6 +74,12 @@ if ($LASTEXITCODE -eq 0) {
   if ($rev) { Set-Content $marker -Value $rev -NoNewline }
 }
 
+# 7) 音频转发未部署则部署（当前 VM 不重启，接力机开机也走这里）
+if (-not (Test-Path 'C:\run\bbcr-audio-ready')) {
+  W '  音频转发未部署 -> 执行 win-audio-setup.ps1'
+  & "$root\scripts\win-audio-setup.ps1" | Out-Null
+}
+
 $st = @(Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'vnc|tight|bbcr-' } |
        ForEach-Object { "$($_.Name)=$($_.Status)" })
-W "tick 5900=$([bool]$p5900) 6080=$([bool]$p6080) | $($st -join ' ')"
+W "tick 5900=$([bool]$p5900) 6080=$([bool]$p6080) 6081=$([bool]$p6081) | $($st -join ' ')"

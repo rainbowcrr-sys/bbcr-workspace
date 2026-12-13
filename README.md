@@ -11,3 +11,14 @@
 - 3h45：最后一次提交并自动拉起影子机；新机 checkout 最新 main 后开机自动还原，域名不变
 
 密钥由各机共有的 PAT 派生，公开仓库里只有密文。
+
+## 画面 + 操作 + 声音（一个网址）
+
+`https://windows-actions.rainbowcrrsys.de5.net/av.html`
+
+单页内嵌 noVNC（画面与鼠标键盘操作），点顶部「开启声音」后通过
+`wss://windows-actions.rainbowcrrsys.de5.net/audio` 接收 VM 系统声音，
+由浏览器 Web Audio 直接播放 PCM（48kHz/16bit/立体声），无转码、积压自动跳帧。
+VM 侧：Scream 虚拟声卡 UDP 组播 → `bbcr-audio` 服务（WebSocket 6081）→ 隧道 `/audio` 路径。
+`/audio` 由 Cloudflare Tunnel ingress 的 path 规则单独转发，与 6080 的 noVNC 互不干扰。
+浏览器自动播放策略要求点一下按钮，之后断线自动重连。
