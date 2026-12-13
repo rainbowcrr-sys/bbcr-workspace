@@ -47,4 +47,22 @@ jobs:
           echo "===== 页面 ====="
           curl -s -m 30 -o /dev/null -w "  /av.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/av.html"
           curl -s -m 30 -o /dev/null -w "  /vnc.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/vnc.html"
+          curl -s -m 30 -o /dev/null -w "  windows-actions /vnc.html -> %{http_code}\n" "https://windows-actions.rainbowcrrsys.de5.net/vnc.html" | tee -a ci-logs/ingress-fix.txt
+      - name: 回传
+        if: always()
+        run: |
+          mkdir -p ci-logs
+          {
+          echo "===== ingress 修复 $(date -u +%FT%TZ) ====="
+          cat /tmp/ah 2>/dev/null | head -c 400
+          echo
+          curl -s -m 30 -o /dev/null -w "  /av.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/av.html"
+          curl -s -m 30 -o /dev/null -w "  /vnc.html -> %{http_code}\n" "https://av-actions.rainbowcrrsys.de5.net/vnc.html"
           curl -s -m 30 -o /dev/null -w "  windows-actions /vnc.html -> %{http_code}\n" "https://windows-actions.rainbowcrrsys.de5.net/vnc.html"
+          } | tee -a ci-logs/ingress-fix.txt
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add -f ci-logs/ingress-fix.txt
+          git commit -m "ingress 修复结果 [skip ci]" || true
+          git -c rebase.autoStash=true pull --rebase origin main || true
+          git push origin HEAD:main || true
