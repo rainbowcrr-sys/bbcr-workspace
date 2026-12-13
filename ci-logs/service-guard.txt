@@ -910,3 +910,12 @@
 2026-12-13T12:08:48.3479441+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
 2026-12-13T12:09:02.5548747+00:00   脚本已更新 e17bb553c0f3c9f3a9d347e82f4bb10671e9d4ae -> 43769437e284cb53d4e967d01581108c0f10767d，重启快照服务加载新逻辑
 2026-12-13T12:09:05.0801078+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
+2026-12-13T15:35:18.0655757+00:00 guard 服务启动，每 60s 调 tick
+2026-12-13T15:35:18.2178359+00:00   bbcr-novnc 状态 StartPending -> 启动
+2026-12-13T15:35:18.2320547+00:00   bbcr-cloudflared 状态 StartPending -> 启动
+2026-12-13T15:35:18.2452878+00:00   bbcr-guard 状态 StartPending -> 启动
+2026-12-13T15:35:18.2604345+00:00   bbcr-snapshot 状态 StartPending -> 启动
+2026-12-13T15:35:18.2754847+00:00   bbcr-handoff 状态 StartPending -> 启动
+2026-12-13T15:35:18.2917918+00:00   bbcr-audio 状态 StartPending -> 启动
+2026-12-13T15:35:18.5631482+00:00   锁屏策略被改动 -> 修复 (PromptOnSecureDesktop= NoLockScreen=1)
+2026-12-13T15:35:19.1132946+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StopPending bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=StartPending bbcr-novnc=Running bbcr-snapshot=Running
