@@ -1,0 +1,36 @@
+name: 远程修复当前 VM（不关停、不重启）
+# 经 noVNC 的 WebSocket/RFB 通道注入键盘：修 git rebase 死锁 -> 拉最新脚本 -> 部署音频。
+# 不会取消任何 run、不会 dispatch 新 VM、不会改 Cloudflare 配置。
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: RFB 键盘注入
+        run: |
+          mkdir -p ci-logs
+          python3 scripts/rfb_inject.py 2>&1 | tee ci-logs/rfb-inject.txt
+      - name: 公网路径复核
+        run: |
+          {
+          curl -s -m 30 -o /dev/null -w "  /av.html -> %{http_code}\n" \
+            "https://windows-actions.rainbowcrrsys.de5.net/av.html"
+          curl -s -m 30 -o /dev/null -w "  /vnc.html -> %{http_code}\n" \
+            "https://windows-actions.rainbowcrrsys.de5.net/vnc.html"
+          curl -s -m 30 -o /dev/null -w "  /audio -> %{http_code}\n" \
+            "https://windows-actions.rainbowcrrsys.de5.net/audio"
+          } | tee -a ci-logs/rfb-inject.txt
+      - name: 回传日志
+        if: always()
+        run: |
+          git config user.email "bbcr-bot@users.noreply.github.com"
+          git config user.name "bbcr-bot"
+          git add -f ci-logs/rfb-inject.txt
+          git commit -m "RFB 注入诊断 [skip ci]" || true
+          git -c rebase.autoStash=true pull --rebase origin main || true
+          git push origin HEAD:main || true
