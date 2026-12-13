@@ -751,3 +751,23 @@
 2026-12-13T08:38:07.4385779+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-13T08:38:07.4409720+00:00 push:    d0b1243..dc21601  HEAD -> main
 2026-12-13T08:39:02.9638659+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-13T08:39:03.1623381+00:00 commit: [main 1a1aafb] auto snapshot 2026-12-13T08:39:03.1249320+00:00 [skip ci]
+2026-12-13T08:39:03.1639882+00:00 commit:  9 files changed, 60 insertions(+), 1 deletion(-)
+2026-12-13T08:39:03.1651169+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T083805.333.log
+2026-12-13T08:39:03.1662098+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261213T083900.625.log
+2026-12-13T08:39:03.1672622+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T083807.440.log
+2026-12-13T08:39:03.1682419+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261213T083900.625.log
+2026-12-13T08:39:03.4291476+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T08:39:03.4313623+00:00 pull:  * branch            main       -> FETCH_HEAD
+2026-12-13T08:39:03.4443742+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-13T08:39:03.4608691+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-13T08:39:03.4620775+00:00 pull: case, please try
+2026-12-13T08:39:03.4631597+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-13T08:39:03.4641134+00:00 pull: If that is not the case, please
+2026-12-13T08:39:03.4651125+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-13T08:39:03.4660838+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-13T08:39:03.4670283+00:00 pull: valuable there.
+2026-12-13T08:39:03.4679950+00:00 pull: 
+2026-12-13T08:39:04.6900915+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-13T08:39:04.6916341+00:00 push:    dc21601..1a1aafb  HEAD -> main
+2026-12-13T08:40:03.8185464+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
