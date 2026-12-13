@@ -1,6 +1,8 @@
-===== av-actions 探测 2026-12-13T15:36:42Z =====
+===== av-actions 探测 2026-12-13T15:42:32Z =====
   /av.html -> 200
   /vnc.html -> 200
-  /audio (WS, 未升级时应 400/426) -> 502
+  /audio 真实 WS 握手:
+    HTTP -> 000
+
 ===== 原 VM 入口（确认没被关停）=====
   windows-actions /vnc.html -> 200
