@@ -695,3 +695,5 @@
 2026-12-13T11:10:05.4746143+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
 2026-12-13T11:10:54.4694139+00:00   脚本已更新 d98acd13784f0531669374bdefea4ed085d98b22 -> ae57f45cdae4919dcce7e615a2514774598240ca，重启快照服务加载新逻辑
 2026-12-13T11:10:56.7442004+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
+2026-12-13T11:11:03.2003096+00:00   脚本已更新 ae57f45cdae4919dcce7e615a2514774598240ca -> 1676bece2a9ced611f03dd5e4e309dfc30a8f741，重启快照服务加载新逻辑
+2026-12-13T11:11:05.5391728+00:00 tick 5900=True 6080=True | bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=StartPending
