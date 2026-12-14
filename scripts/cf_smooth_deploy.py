@@ -42,11 +42,10 @@ for t in (tuns.get('result') or []):
 if not target:
     log(' !! 未找到指向 '+HOST+' 的隧道')
 else:
-    # 保留原有非 /audio 规则，最前面插入精确 /audio
-    rest=[x for x in cur_ing if not (x.get('hostname')==HOST and str(x.get('path','')).startswith('/audio'))]
-    ing=[{'hostname':HOST,'path':'/audio','service':'http://127.0.0.1:6081'}]+rest
-    if not any(x.get('service','').startswith('http_status') for x in ing):
-        ing.append({'service':'http_status:404'})
+    # 只保留一条正则 /audio 规则（IPv4），清掉旧的 localhost 重复项；其余统一 6080
+    ing=[{'hostname':HOST,'path':'^/audio/?$','service':'http://127.0.0.1:6081'},
+         {'hostname':HOST,'service':'http://127.0.0.1:6080'},
+         {'service':'http_status:404'}]
     o=call('PUT','/accounts/%s/cfd_tunnel/%s/configurations'%(ACC,target['id']),{'config':{'ingress':ing}})
     log(' PUT ingress',o.get('success'),errs(o))
     log(' ',json.dumps(ing,ensure_ascii=False))
@@ -69,16 +68,18 @@ parts.append(('--%s--\r\n'%bd).encode())
 o=call('PUT','/accounts/%s/workers/scripts/%s'%(ACC,SCRIPT),ctype='multipart/form-data; boundary='+bd,raw=b''.join(parts))
 log(' Worker PUT',o.get('success'),errs(o),str(o.get('raw',''))[:120])
 routes=call('GET','/zones/%s/workers/routes'%ZONE)
-found=[r for r in (routes.get('result') or []) if r.get('pattern')==PATTERN]
-if found:
-    o=call('PUT','/zones/%s/workers/routes/%s'%(ZONE,found[0]['id']),{'pattern':PATTERN,'script':SCRIPT})
-    log(' 更新路由',o.get('success'),errs(o))
-else:
-    o=call('POST','/zones/%s/workers/routes'%ZONE,{'pattern':PATTERN,'script':SCRIPT})
-    log(' 新建路由',o.get('success'),errs(o))
+log(' 现有路由',[(r.get('pattern'),r.get('script')) for r in (routes.get('result') or [])])
+for pat in [PATTERN, HOST+'/stream']:
+    found=[r for r in (routes.get('result') or []) if r.get('pattern')==pat]
+    if found:
+        o=call('PUT','/zones/%s/workers/routes/%s'%(ZONE,found[0]['id']),{'pattern':pat,'script':SCRIPT})
+        log(' 更新路由',pat,o.get('success'),errs(o))
+    else:
+        o=call('POST','/zones/%s/workers/routes'%ZONE,{'pattern':pat,'script':SCRIPT})
+        log(' 新建路由',pat,o.get('success'),errs(o))
 
 log('===== 公网验证 =====')
-time.sleep(15)
+time.sleep(30)
 def curl(u,extra=None,save='/tmp/sm.out'):
     cmd=['curl','-s','-m','30','-o',save,'-w','%{http_code}']
     if extra:cmd+=extra
