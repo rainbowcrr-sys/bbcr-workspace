@@ -12,6 +12,11 @@
 
 密钥由各机共有的 PAT 派生，公开仓库里只有密文。
 
+## 地盘（放文件 → 自动进仓库 → 接力机自动拉下来）
+
+VM 里把文件放进 `C:\Inbox`（桌面「地盘」快捷方式），5 分钟内自动提交到 `inbox/`；
+新 VM 开机 `checkout` 后反向同步回 `C:\Inbox`，换机后位置不变。单文件 < 95 MB。
+
 ## 画面 + 操作 + 声音（一个网址）
 
 `https://windows-actions.rainbowcrrsys.de5.net/av.html`

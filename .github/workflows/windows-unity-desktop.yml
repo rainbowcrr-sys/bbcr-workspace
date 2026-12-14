@@ -43,6 +43,13 @@ jobs:
           cloudflared --version
           nssm --version 2>&1 | Select-Object -First 2
 
+      - name: 还原地盘文件（接力机自动导入最新）
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          & "$env:GITHUB_WORKSPACE\scripts\win-inbox.ps1"
+          $global:LASTEXITCODE = 0
+
       - name: 全系统简体中文 + 自动登录（每台 VM / 接力机都执行）
         continue-on-error: true
         shell: pwsh

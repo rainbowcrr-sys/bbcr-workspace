@@ -19,10 +19,12 @@ W "snapshot 启动 workspace=$root"
 function Do-Snapshot {
   # 音频转发未部署则顺手部署（热更新重启本服务时立即生效）
   if (-not (Test-Path 'C:\run\bbcr-audio-ready')) { & "$root\scripts\win-audio-setup.ps1" | Out-Null }
+  # 地盘 C:\Inbox 的文件先同步进仓库 inbox/
+  & "$root\scripts\win-inbox.ps1" | Out-Null
   # 先把 Unity Hub 登录 / 许可证 / 偏好加密打包（每 5 分钟一次，随快照推回仓库）
   & "$root\scripts\win-unity-state-save.ps1" | Out-Null
-  # -f 覆盖 .gitignore 的忽略，保证诊断日志与状态包能回传
-  git add -A -f -- ci-logs unity-state 2>&1 | ForEach-Object { W "add: $_" }
+  # -f 覆盖 .gitignore 的忽略，保证诊断日志、状态包与地盘文件能回传
+  git add -A -f -- ci-logs unity-state inbox 2>&1 | ForEach-Object { W "add: $_" }
   $dirty = git status --porcelain
   if (-not $dirty) { W "无变更，跳过提交"; return }
   git commit -m "auto snapshot $(Get-Date -Format o) [skip ci]" 2>&1 | ForEach-Object { W "commit: $_" }

@@ -9,7 +9,8 @@ git config user.name  "bbcr-vm"
 git config pull.rebase true
 # 最终一次：登录/许可/偏好加密包 + 全部诊断数据
 & "$root\scripts\win-unity-state-save.ps1" | Out-Null
-git add -A -f -- ci-logs unity-state 2>$null
+& "$root\scripts\win-inbox.ps1" | Out-Null
+git add -A -f -- ci-logs unity-state inbox 2>$null
 git commit -m 'final handoff snapshot [skip ci]' 2>$null
 git -c rebase.autoStash=true pull --rebase origin main 2>$null
 git push origin HEAD:main 2>$null
