@@ -51,13 +51,7 @@ else:
     log(' ',json.dumps(ing,ensure_ascii=False))
 
 log('===== 部署 /stream/ 优化页 Worker =====')
-html=open(os.path.join(os.path.dirname(__file__),'smooth_page.html'),encoding='utf-8').read()
-PAGE='const H='+json.dumps(html)+''';
-export default { async fetch(request){
-  const p=new URL(request.url).pathname;
-  if(p==='/stream/'||p==='/stream') return new Response(H,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
-  return fetch(request);
-}};'''
+PAGE=open(os.path.join(os.path.dirname(__file__),'smooth_worker.js'),encoding='utf-8').read()
 meta={'main_module':'worker.js','compatibility_date':'2024-01-01'}
 bd='----bbcrSmooth7f3a';parts=[]
 parts.append(('--%s\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n%s\r\n'
@@ -90,15 +84,15 @@ def curl(u,extra=None,save='/tmp/sm.out'):
     except OSError:pass
     return r.stdout.strip(),b
 c,b=curl('https://'+HOST+'/stream/')
-log('  /stream/ ->',c,'含流畅版=',('流畅版' in b))
+log('  /stream/ ->',c,'原生noVNC=',('noVNC' in b or 'noVNC_loading' in b),'注入声音按钮=',('bbcrsnd' in b))
 c,b=curl('https://'+HOST+'/core/rfb.js')
 log('  /core/rfb.js ->',c,'(优化页依赖)')
 c,b=curl('https://'+HOST+'/vnc.html')
 log('  /vnc.html ->',c,'(原入口没坏)')
-c,b=curl('https://'+HOST+'/audio',['-H','Connection: Upgrade','-H','Upgrade: websocket',
+c,b=curl('https://'+HOST+'/audio',['--http1.1','-H','Connection: Upgrade','-H','Upgrade: websocket',
    '-H','Sec-WebSocket-Version: 13','-H','Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==',
    '-H','Origin: https://'+HOST])
-log('  /audio WS 握手 ->',c,b[:150].replace('\n',' '))
+log('  /audio WS 握手 ->',c,b[:200].replace('\n',' '))
 c,b=curl('https://'+HOST+'/upload/')
 log('  /upload/ ->',c,'(上传页没坏)')
 tok=os.environ.get('GITHUB_TOKEN') or PAT
