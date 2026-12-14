@@ -5,12 +5,12 @@
   [{"hostname": "windows-actions.rainbowcrrsys.de5.net", "path": "^/audio/?$", "service": "http://127.0.0.1:6081"}, {"hostname": "windows-actions.rainbowcrrsys.de5.net", "service": "http://127.0.0.1:6080"}, {"service": "http_status:404"}]
 ===== 部署 /stream/ 优化页 Worker =====
  Worker PUT True [] 
- 现有路由 [('rainbowcrrsys.de5.net/*', 'site-edge'), ('rainbowcrrsys.de5.net/api/weekly.json', 'community-weekly'), ('terminal.rainbowcrrsys.de5.net/*', 'panel-edge'), ('framework.rainbowcrrsys.de5.net/*', 'fw-site-edge'), ('fwterminal.rainbowcrrsys.de5.net/*', 'fw-panel-edge'), ('openclawterminal.rainbowcrrsys.de5.net/*', 'oc-panel-edge'), ('rainbowcrrsys.de5.net/windows-actions/*', 'bbcr-windows-actions-proxy'), ('windows-actions.rainbowcrrsys.de5.net/upload/*', 'bbcr-upload'), ('windows-actions.rainbowcrrsys.de5.net/stream/*', 'bbcr-smooth')]
+ 现有路由 [('rainbowcrrsys.de5.net/*', 'site-edge'), ('rainbowcrrsys.de5.net/api/weekly.json', 'community-weekly'), ('terminal.rainbowcrrsys.de5.net/*', 'panel-edge'), ('framework.rainbowcrrsys.de5.net/*', 'fw-site-edge'), ('fwterminal.rainbowcrrsys.de5.net/*', 'fw-panel-edge'), ('openclawterminal.rainbowcrrsys.de5.net/*', 'oc-panel-edge'), ('rainbowcrrsys.de5.net/windows-actions/*', 'bbcr-windows-actions-proxy'), ('windows-actions.rainbowcrrsys.de5.net/upload/*', 'bbcr-upload'), ('windows-actions.rainbowcrrsys.de5.net/stream/*', 'bbcr-smooth'), ('windows-actions.rainbowcrrsys.de5.net/stream', 'bbcr-smooth')]
  更新路由 windows-actions.rainbowcrrsys.de5.net/stream/* True []
- 新建路由 windows-actions.rainbowcrrsys.de5.net/stream True []
+ 更新路由 windows-actions.rainbowcrrsys.de5.net/stream True []
 ===== 公网验证 =====
-  /stream/ -> 200 含流畅版= True
+  /stream/ -> 200 原生noVNC= True 注入声音按钮= False
   /core/rfb.js -> 200 (优化页依赖)
   /vnc.html -> 200 (原入口没坏)
-  /audio WS 握手 -> 000 <!DOCTYPE html> <html lang="en" class="noVNC_loading"> <head>      <!--     noVNC example: simple example using default UI     Copyright (C) 2019 The 
+  /audio WS 握手 -> 101 <!DOCTYPE html> <html lang="en" class="noVNC_loading"> <head>      <!--     noVNC example: simple example using default UI     Copyright (C) 2019 The noVNC authors     noVNC is licensed under the MPL 
   /upload/ -> 200 (上传页没坏)
