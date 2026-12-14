@@ -49,7 +49,7 @@ const PAGE = String.raw`<!DOCTYPE html>
   <div class="stat"><span id="st">等待选择文件</span><span id="pct"></span></div>
   <ul id="list"></ul>
  </div>
- <div class="tip">提交由后端 Worker 用仓库令牌完成，前端不接触令牌。大文件自动分片，逐片显示正在提交的文件与分片；某片遇到 GitHub 临时 503 会自动退避重试，中断后再点开始提交从断点续传，不会重头，接力新 VM 开机自动合并回 C:\Inbox（桌面「地盘」）。同名文件会覆盖更新。</div>
+ <div class="tip">提交由后端 Worker 用仓库令牌完成，前端不接触令牌。大文件自动分片，逐片显示正在提交的文件与分片；某片遇到 GitHub 临时 503 会一直自动重试到成功，绝不中断，中断后再点开始提交从断点续传，不会重头，接力新 VM 开机自动合并回 C:\Inbox（桌面「地盘」）。同名文件会覆盖更新。</div>
 </div>
 <script>
 (function(){
@@ -87,19 +87,22 @@ const PAGE = String.raw`<!DOCTYPE html>
  function rawPost(url,obj,onp){return new Promise(function(res){
   var x=new XMLHttpRequest();x.open('POST',url);x.setRequestHeader('Content-Type','application/json');
   if(x.upload)x.upload.onprogress=function(e){if(e.lengthComputable&&onp)onp(e.loaded/e.total)};
-  x.onload=function(){try{res(JSON.parse(x.responseText))}catch(e){res({ok:false,error:'返回异常 '+x.status})}};
+  x.onload=function(){
+   if([400,401,403,413,414].indexOf(x.status)>=0){res({ok:false,fatal:true,error:'请求被拒 '+x.status});return}
+   try{res(JSON.parse(x.responseText))}catch(e){res({ok:false,error:'返回异常 '+x.status})}
+  };
   x.onerror=function(){res({ok:false,error:'网络错误'})};
   x.send(JSON.stringify(obj));
  })}
- // 单片最多 6 次退避重试：GitHub/CF 偶发 503 不再直接把整个文件判失败
+ // 临时 503/502/429 无限退避重试，绝不把整文件判失败；只有 4xx 明确拒绝才停
  function post(url,obj,onp,onretry){
   var tries=0;
   return (function attempt(){
    return rawPost(url,obj,onp).then(function(r){
-    if(r.ok||tries>=5)return r;
+    if(r.ok||r.fatal)return r;
     tries++;
     if(onretry)onretry(tries);
-    return sleep(Math.min(1000*Math.pow(2,tries-1),8000)).then(attempt);
+    return sleep(Math.min(1000*Math.pow(2,Math.min(tries-1,4)),20000)).then(attempt);
    });
   })();
  }
@@ -130,7 +133,7 @@ const PAGE = String.raw`<!DOCTYPE html>
     read(x.slice(a,b)).then(function(b64){
      return post('/upload/api/chunk',{name:name,index:cur,total:n,size:x.size,content:b64},
        function(p){setSt(k,'run','正在提交 '+(cur+1)+' / '+n+' 片…',Math.round((cur+p)/n*100))},
-       function(t){setSt(k,'run','第 '+(cur+1)+' 片临时失败，自动重试 '+t+'/5…',Math.round(cur/n*100));
+       function(t){setSt(k,'run','第 '+(cur+1)+' 片临时失败，自动重试 第 '+t+' 次…',Math.round(cur/n*100));
                    st.textContent='第 '+(cur+1)+' 片 503，正在自动重试'});
     }).then(function(r){
      if(!r.ok){fail('第 '+(cur+1)+' 片 '+(r.error||''));return}
