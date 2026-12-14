@@ -1,0 +1,17 @@
+name: 开上传页 windows-actions/upload（不动 VM）
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 部署 Worker + 路由 + 验证
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PUSH_PAT: ${{ secrets.PUSH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/cf_upload_deploy.py
