@@ -1,0 +1,8 @@
+===== 上传 Worker（含 secret_text GH_TOKEN）=====
+ PUT success= True errors= [] 
+===== 绑定路由 =====
+ 新建路由 True []
+===== 公网验证 =====
+  /upload/ -> 200 含地盘上传= True
+  /upload/api/list -> 200 {"ok":true,"items":[]}
+  原 /vnc.html -> 200 (确认没影响桌面)
