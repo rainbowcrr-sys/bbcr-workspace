@@ -21,3 +21,5 @@ __pycache__/
 !unity-state/*
 !inbox/
 !inbox/*
+!inbox/.chunks/
+!inbox/.chunks/**
