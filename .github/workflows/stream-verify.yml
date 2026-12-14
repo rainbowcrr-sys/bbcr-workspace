@@ -1,0 +1,43 @@
+name: 验证原生页注入 + 虚拟声卡深度诊断
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 公网抓完整 /stream/
+        run: |
+          H=windows-actions.rainbowcrrsys.de5.net
+          curl -s -m 30 "https://$H/stream/" -o /tmp/full.html -w "HTTP=%{http_code}\n"
+          python3 - <<'PY'
+          t=open('/tmp/full.html',encoding='utf-8',errors='ignore').read()
+          print('字节',len(t))
+          for k in ['noVNC_loading','bbcrsnd','UI.start','autoconnect','show_dot_cursor','rfb.js']:
+              print(' ',k,':',k in t)
+          PY
+      - name: 回传
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,subprocess
+          tok=os.environ['GH_TOKEN']
+          out=subprocess.run(['python3','-c','''
+t=open("/tmp/full.html",encoding="utf-8",errors="ignore").read()
+print("字节",len(t))
+for k in ["noVNC_loading","bbcrsnd","UI.start","autoconnect","show_dot_cursor","rfb.js"]:
+    print(" ",k,":",k in t)
+'''],capture_output=True,text=True).stdout.encode()
+          u='https://api.github.com/repos/rainbowcrr-sys/bbcr-workspace/contents/ci-logs/stream-verify.txt'
+          h={'Authorization':'Bearer '+tok,'User-Agent':'bbcr-verify','Content-Type':'application/json'}
+          try:cur=json.load(urllib.request.urlopen(urllib.request.Request(u+'?ref=main',headers=h),timeout=30));sha=cur.get('sha')
+          except Exception:sha=None
+          d={'message':'stream verify [skip ci]','content':base64.b64encode(out).decode(),'branch':'main'}
+          if sha:d['sha']=sha
+          try:json.load(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(d).encode(),headers=h,method='PUT'),timeout=45));print('回传 OK')
+          except urllib.error.HTTPError as e:print('回传失败',e.code)
+          PY
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
