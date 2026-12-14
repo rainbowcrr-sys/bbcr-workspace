@@ -15,7 +15,11 @@
 ## 地盘（放文件 → 自动进仓库 → 接力机自动拉下来）
 
 VM 里把文件放进 `C:\Inbox`（桌面「地盘」快捷方式），5 分钟内自动提交到 `inbox/`；
-新 VM 开机 `checkout` 后反向同步回 `C:\Inbox`，换机后位置不变。单文件 < 95 MB。
+新 VM 开机 `checkout` 后反向同步回 `C:\Inbox`，换机后位置不变。
+
+不限大小的上传：https://windows-actions.rainbowcrrsys.de5.net/upload/ —— 前端把文件切成 8 MB 分片，
+逐片提交到 `inbox/.chunks/<key>/`，完成后写 `manifest.json`；接力机开机 `win-inbox.ps1` 按清单流式合并回
+`C:\Inbox` 原文件名。仓库里只存分片，不再重复存完整副本。
 
 ## 画面 + 操作 + 声音（一个网址）
 
