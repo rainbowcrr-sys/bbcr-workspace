@@ -1,5 +1,11 @@
-POST -> 200 {"ok":true,"name":"__upload_selftest.txt","size":21,"commit":"fab5c8ad"}
-ok=True commit=fab5c8ad
-仓库校验 -> 200
-清理测试文件 -> 200
-RESULT PASS 提交链路可用
+chunk 1/2 -> HTTP 200 ok=True key=87a9cd08 
+chunk 2/2 -> HTTP 200 ok=True key=87a9cd08 
+finish -> HTTP 200 {"ok":true,"name":"__chunk_selftest.bin","total":2,"key":"87a9cd08"}
+清单 GET -> 200
+  name=__chunk_selftest.bin size=8400953 total=2 key=87a9cd08
+  分片 1 内容不符
+  分片逐片校验=False 合并后大小=0 预期=8400953
+RESULT FAIL
+清理 0001 -> 200
+清理 0002 -> 200
+清理 manifest.json -> 200
