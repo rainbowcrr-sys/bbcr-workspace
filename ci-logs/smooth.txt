@@ -2,12 +2,14 @@
  隧道列表 [('bbcr-macos-actions', 'down'), ('bbcr-windows-actions', 'healthy'), ('bbcr-windows-av', 'down')]
  命中 bbcr-windows-actions 4dc8908c-dab8-413b-9fa4-203f33a725d3 status healthy
  PUT ingress True []
-  [{"hostname": "windows-actions.rainbowcrrsys.de5.net", "path": "/audio", "service": "http://127.0.0.1:6081"}, {"path": "^/audio/?$", "service": "http://localhost:6081", "hostname": "windows-actions.rainbowcrrsys.de5.net"}, {"service": "http://localhost:6080", "hostname": "windows-actions.rainbowcrrsys.de5.net"}, {"service": "http_status:404"}]
+  [{"hostname": "windows-actions.rainbowcrrsys.de5.net", "path": "^/audio/?$", "service": "http://127.0.0.1:6081"}, {"hostname": "windows-actions.rainbowcrrsys.de5.net", "service": "http://127.0.0.1:6080"}, {"service": "http_status:404"}]
 ===== 部署 /stream/ 优化页 Worker =====
  Worker PUT True [] 
- 新建路由 True []
+ 现有路由 [('rainbowcrrsys.de5.net/*', 'site-edge'), ('rainbowcrrsys.de5.net/api/weekly.json', 'community-weekly'), ('terminal.rainbowcrrsys.de5.net/*', 'panel-edge'), ('framework.rainbowcrrsys.de5.net/*', 'fw-site-edge'), ('fwterminal.rainbowcrrsys.de5.net/*', 'fw-panel-edge'), ('openclawterminal.rainbowcrrsys.de5.net/*', 'oc-panel-edge'), ('rainbowcrrsys.de5.net/windows-actions/*', 'bbcr-windows-actions-proxy'), ('windows-actions.rainbowcrrsys.de5.net/upload/*', 'bbcr-upload'), ('windows-actions.rainbowcrrsys.de5.net/stream/*', 'bbcr-smooth')]
+ 更新路由 windows-actions.rainbowcrrsys.de5.net/stream/* True []
+ 新建路由 windows-actions.rainbowcrrsys.de5.net/stream True []
 ===== 公网验证 =====
-  /stream/ -> 404 含流畅版= False
+  /stream/ -> 200 含流畅版= True
   /core/rfb.js -> 200 (优化页依赖)
   /vnc.html -> 200 (原入口没坏)
   /audio WS 握手 -> 000 <!DOCTYPE html> <html lang="en" class="noVNC_loading"> <head>      <!--     noVNC example: simple example using default UI     Copyright (C) 2019 The 
