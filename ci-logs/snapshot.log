@@ -109,3 +109,19 @@
 2026-12-14T15:14:26.9678331+00:00 pull: 
 2026-12-14T15:14:28.3314914+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-14T15:14:28.3327622+00:00 push:    bfdb91cb..46d55607  HEAD -> main
+2026-12-14T15:19:28.4650954+00:00 add: warning: in the working copy of 'ci-logs/bbcr-cloudflared.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-14T15:19:28.6131290+00:00 commit: [main 5ea05e28] auto snapshot 2026-12-14T15:19:28.5495058+00:00 [skip ci]
+2026-12-14T15:19:28.6142519+00:00 commit:  8 files changed, 110 insertions(+), 1 deletion(-)
+2026-12-14T15:19:28.9449507+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T15:19:28.9461529+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-14T15:19:28.9634197+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-14T15:19:28.9644895+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-14T15:19:28.9651650+00:00 pull: case, please try
+2026-12-14T15:19:28.9657894+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-14T15:19:28.9663559+00:00 pull: If that is not the case, please
+2026-12-14T15:19:28.9669095+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-14T15:19:28.9674676+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-14T15:19:28.9681153+00:00 pull: valuable there.
+2026-12-14T15:19:28.9688219+00:00 pull: 
+2026-12-14T15:19:30.6330186+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T15:19:30.6339248+00:00 push:    46d55607..5ea05e28  HEAD -> main
