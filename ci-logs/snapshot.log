@@ -4008,3 +4008,22 @@
 2026-12-14T01:16:07.6807050+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-14T01:16:07.6829189+00:00 push:    b7c513ca..121bf917  HEAD -> main
 2026-12-14T01:17:05.6393154+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-14T01:17:05.7721055+00:00 add: warning: in the working copy of 'ci-logs/bbcr-audio.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-14T01:17:05.9022774+00:00 commit: [main 0cc156cc] auto snapshot 2026-12-14T01:17:05.8387921+00:00 [skip ci]
+2026-12-14T01:17:05.9042645+00:00 commit:  10 files changed, 79 insertions(+), 1 deletion(-)
+2026-12-14T01:17:05.9055050+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261214T011605.101.log
+2026-12-14T01:17:05.9066172+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261214T011607.683.log
+2026-12-14T01:17:06.3343669+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T01:17:06.3363720+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-14T01:17:06.3376812+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-14T01:17:06.3388947+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-14T01:17:06.3399148+00:00 pull: case, please try
+2026-12-14T01:17:06.3409794+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-14T01:17:06.3419592+00:00 pull: If that is not the case, please
+2026-12-14T01:17:06.3430896+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-14T01:17:06.3441138+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-14T01:17:06.3451278+00:00 pull: valuable there.
+2026-12-14T01:17:06.3461270+00:00 pull: 
+2026-12-14T01:17:07.7441266+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T01:17:07.7467953+00:00 push:    121bf917..0cc156cc  HEAD -> main
+2026-12-14T01:17:13.2727973+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
