@@ -62,8 +62,11 @@ try:
         for i in range(total):
             s2,p=api('GET',base+('%04d'%(i+1))+'?ref=main')
             if s2!=200: good=False; log('  分片 %d GET -> %s'%(i+1,s2)); break
-            d=base64.b64decode(p['content'])
-            if d!=chunk_bytes(i): good=False; log('  分片 %d 内容不符'%(i+1)); break
+            # Contents API 对 >1MB 文件返回 content 为空，必须走 git blob API
+            s3,bl=api('GET','/repos/%s/git/blobs/%s'%(REPO,p['sha']))
+            if s3!=200: good=False; log('  分片 %d blob GET -> %s'%(i+1,s3)); break
+            d=base64.b64decode(bl['content'])
+            if d!=chunk_bytes(i): good=False; log('  分片 %d 内容不符 (%d vs %d)'%(i+1,len(d),len(chunk_bytes(i)))); break
             merged+=d
         ok_parts=good and len(merged)==SIZE
         log('  分片逐片校验=%s 合并后大小=%s 预期=%s'%(ok_parts,len(merged),SIZE))
