@@ -60,12 +60,14 @@ if ($psd -ne 0 -or $nls -ne 1) {
   New-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization' -Name NoLockScreen -Value 1 -PropertyType DWord -Force | Out-Null
 }
 
-# 6) 热更新：仓库里的脚本有新版就拉下来并重启服务加载（不必重开 VM）
+# 6) 热更新：只比较 scripts/ 目录的实际版本，不受 inbox 分片提交干扰
 Set-Location $root
+git rebase --abort 2>$null
 $null = git -c rebase.autoStash=true pull --rebase origin main 2>&1
 if ($LASTEXITCODE -eq 0) {
   $marker = 'C:\run\scripts-rev.txt'
-  $rev = (git rev-parse HEAD 2>$null)
+  # 取最近一次真正改动 scripts/ 的提交，而不是 HEAD（大文件上传时 HEAD 每分钟都变）
+  $rev = (git log -1 --format=%H -- scripts 2>$null)
   $old = Get-Content $marker -ErrorAction SilentlyContinue
   if ($rev -and $old -and $rev -ne $old) {
     W "  脚本已更新 $old -> $rev，重启快照服务加载新逻辑"
@@ -75,10 +77,10 @@ if ($LASTEXITCODE -eq 0) {
 }
 
 # 7) 音频转发未部署/服务没了就补上（当前 VM 不重启，接力机开机也走这里）
+# 只补缺失的服务/页面；虚拟声卡驱动装不上属已知限制，不再每分钟重装服务
 if (-not (Get-Service -Name 'bbcr-audio' -ErrorAction SilentlyContinue) -or
-    -not (Test-Path 'C:\novnc\av.html') -or
-    -not (Test-Path 'C:\run\bbcr-driver-ok')) {
-  W '  音频转发未完全就绪 -> 执行 win-audio-setup.ps1'
+    -not (Test-Path 'C:\novnc\av.html')) {
+  W '  音频转发未就绪 -> 执行 win-audio-setup.ps1'
   & "$root\scripts\win-audio-setup.ps1" | Out-Null
 }
 
