@@ -83,6 +83,15 @@ if (-not (Get-Service -Name 'bbcr-audio' -ErrorAction SilentlyContinue) -or
   W '  音频转发未就绪 -> 执行 win-audio-setup.ps1'
   & "$root\scripts\win-audio-setup.ps1" | Out-Null
 }
+# 虚拟声卡定时重试（INF 版脚本），10 分钟一次，不阻塞 tick
+if (-not (Test-Path 'C:\run\bbcr-driver-ok')) {
+  $try = Get-Item 'C:\run\bbcr-driver-running' -ErrorAction SilentlyContinue
+  if (-not $try -or ((Get-Date) - $try.LastWriteTime).TotalMinutes -gt 10) {
+    Set-Content 'C:\run\bbcr-driver-running' -Value (Get-Date -Format o) -NoNewline
+    W '  虚拟声卡未就绪 -> 后台重试 INF 安装'
+    Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-audio-driver.ps1" -WindowStyle Hidden
+  }
+}
 
 $st = @(Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'vnc|tight|bbcr-' } |
        ForEach-Object { "$($_.Name)=$($_.Status)" })
