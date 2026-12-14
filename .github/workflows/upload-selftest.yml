@@ -12,5 +12,6 @@ jobs:
       - name: 提交一次并校验仓库
         env:
           PUSH_PAT: ${{ secrets.PUSH_PAT }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/upload_selftest.py
