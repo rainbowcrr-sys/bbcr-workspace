@@ -3,9 +3,8 @@ chunk 2/2 -> HTTP 200 ok=True key=87a9cd08
 finish -> HTTP 200 {"ok":true,"name":"__chunk_selftest.bin","total":2,"key":"87a9cd08"}
 清单 GET -> 200
   name=__chunk_selftest.bin size=8400953 total=2 key=87a9cd08
-  分片 1 内容不符
-  分片逐片校验=False 合并后大小=0 预期=8400953
-RESULT FAIL
+  分片逐片校验=True 合并后大小=8400953 预期=8400953
+RESULT PASS 大文件分片链路可用
 清理 0001 -> 200
 清理 0002 -> 200
 清理 manifest.json -> 200
