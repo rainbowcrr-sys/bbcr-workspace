@@ -6,3 +6,4 @@
   /upload/ -> 200 含地盘上传= True
   /upload/api/list -> 200 {"ok":true,"items":[{"name":"AnkerGames.url","size":46},{"name":"Run Me_.bat","size":819},{"name":"readme.txt","size":446}]}
   原 /vnc.html -> 200 (确认没影响桌面)
+  /upload/api/progress -> 200 {"ok":true,"count":42,"key":"dfab5aac"}
