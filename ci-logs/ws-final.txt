@@ -1,8 +1,22 @@
-===== 2026-12-13T15:57:38Z =====
+===== 2026-12-14T14:35:21Z =====
 --- /audio WS 握手 ---
-HTTP=000
+HTTP=530
+HTTP/2 530 
+date: Mon, 14 Dec 2026 14:35:21 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 17
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+referrer-policy: same-origin
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a69def44cfcee18c-DFW
+alt-svc: h3=":443"; ma=86400
+
+error code: 1033
+
 --- 普通 GET ---
-  /audio GET -> 502
-  /av.html -> 200
-  /vnc.html -> 200
+  /audio GET -> 530
+  /av.html -> 530
+  /vnc.html -> 530
   windows-actions /vnc.html -> 200
