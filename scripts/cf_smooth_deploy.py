@@ -51,7 +51,15 @@ else:
     log(' ',json.dumps(ing,ensure_ascii=False))
 
 log('===== 部署 /stream/ 优化页 Worker =====')
-PAGE=open(os.path.join(os.path.dirname(__file__),'smooth_worker.js'),encoding='utf-8').read()
+# 抓一份原生 vnc.html（eyeball 请求，非 Worker subrequest），剥掉旧注入块后内嵌进 Worker
+r=subprocess.run(['curl','-s','-m','30','https://'+HOST+'/vnc.html'],capture_output=True,text=True)
+raw=r.stdout or ''
+log(' 抓原生 vnc.html',len(raw),'字节')
+import re
+raw=re.sub(r'<!-- bbcr-inject-start -->.*?<!-- bbcr-inject-end -->','',raw,flags=re.S)
+TPL=open(os.path.join(os.path.dirname(__file__),'smooth_worker.js'),encoding='utf-8').read()
+PAGE=TPL.replace('__VNC_HTML__',json.dumps(raw,ensure_ascii=False))
+log(' Worker 脚本',len(PAGE),'字节（内嵌原生页）')
 meta={'main_module':'worker.js','compatibility_date':'2024-01-01'}
 bd='----bbcrSmooth7f3a';parts=[]
 parts.append(('--%s\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n%s\r\n'
@@ -63,7 +71,7 @@ o=call('PUT','/accounts/%s/workers/scripts/%s'%(ACC,SCRIPT),ctype='multipart/for
 log(' Worker PUT',o.get('success'),errs(o),str(o.get('raw',''))[:120])
 routes=call('GET','/zones/%s/workers/routes'%ZONE)
 log(' 现有路由',[(r.get('pattern'),r.get('script')) for r in (routes.get('result') or [])])
-for pat in [PATTERN, HOST+'/stream']:
+for pat in [PATTERN, HOST+'/stream', HOST+'/vnc.html']:
     found=[r for r in (routes.get('result') or []) if r.get('pattern')==pat]
     if found:
         o=call('PUT','/zones/%s/workers/routes/%s'%(ZONE,found[0]['id']),{'pattern':pat,'script':SCRIPT})
@@ -84,7 +92,9 @@ def curl(u,extra=None,save='/tmp/sm.out'):
     except OSError:pass
     return r.stdout.strip(),b
 c,b=curl('https://'+HOST+'/stream/')
-log('  /stream/ ->',c,'原生noVNC=',('noVNC' in b or 'noVNC_loading' in b),'注入声音按钮=',('bbcrsnd' in b))
+log('  /stream/ ->',c,'(302 到原生页)')
+c,b=curl('https://'+HOST+'/vnc.html')
+log('  /vnc.html ->',c,'原生UI=',('noVNC_loading' in b or 'noVNC' in b),'声音按钮=',('bbcrsnd' in b),'键盘按钮=',('bbcrkbd' in b),'自动连接=',('noVNC_connect_button' in b))
 c,b=curl('https://'+HOST+'/core/rfb.js')
 log('  /core/rfb.js ->',c,'(优化页依赖)')
 c,b=curl('https://'+HOST+'/vnc.html')
