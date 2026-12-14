@@ -3823,3 +3823,6 @@
 2026-12-14T07:12:07.9824228+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-14T07:12:47.0571805+00:00   脚本已更新 0760b7acdc140d64fe4d33301443df2c1e2e5ea2 -> 7447b7ccc5aaf9c6ffed77595cd076c5edf3dfac，重启快照服务加载新逻辑
 2026-12-14T07:12:49.0952913+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-14T07:12:51.8269282+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-14T07:13:02.7945317+00:00   脚本已更新 7447b7ccc5aaf9c6ffed77595cd076c5edf3dfac -> 29a85ff6a101733c564c7c9c33c020d686118760，重启快照服务加载新逻辑
+2026-12-14T07:13:04.8687823+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
