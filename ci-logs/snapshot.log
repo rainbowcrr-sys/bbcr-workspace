@@ -744,3 +744,7 @@
 2026-12-14T18:45:55.9282344+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-14T18:45:55.9291631+00:00 push:    27ccb7d3..343b5032  HEAD -> main
 2026-12-14T22:00:30.3933324+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-14T22:00:35.3820338+00:00 pull: fatal: could not reset --hard
+2026-12-14T22:00:35.3835223+00:00 pull: Created autostash: 44414c8f
+2026-12-14T22:00:37.1440291+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T22:00:37.1462016+00:00 push:    a3f25ffb..85242be0  HEAD -> main
