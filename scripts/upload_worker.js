@@ -49,7 +49,7 @@ const PAGE = String.raw`<!DOCTYPE html>
   <div class="stat"><span id="st">等待选择文件</span><span id="pct"></span></div>
   <ul id="list"></ul>
  </div>
- <div class="tip">提交由后端 Worker 用仓库令牌完成，前端不接触令牌。大文件自动分片，逐片显示正在提交的文件与分片；完成后写清单，接力新 VM 开机自动合并回 C:\Inbox（桌面「地盘」）。同名文件会覆盖更新。</div>
+ <div class="tip">提交由后端 Worker 用仓库令牌完成，前端不接触令牌。大文件自动分片，逐片显示正在提交的文件与分片；某片遇到 GitHub 临时 503 会自动退避重试，中断后再点开始提交从断点续传，不会重头，接力新 VM 开机自动合并回 C:\Inbox（桌面「地盘」）。同名文件会覆盖更新。</div>
 </div>
 <script>
 (function(){
@@ -83,21 +83,34 @@ const PAGE = String.raw`<!DOCTYPE html>
  function flat(x){return (x.webkitRelativePath||x.name).replace(/[\\\/]/g,'_')}
  function read(b){return new Promise(function(res,rej){var r=new FileReader();
   r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(b)})}
- function post(url,obj,onp){return new Promise(function(res){
+ function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+ function rawPost(url,obj,onp){return new Promise(function(res){
   var x=new XMLHttpRequest();x.open('POST',url);x.setRequestHeader('Content-Type','application/json');
   if(x.upload)x.upload.onprogress=function(e){if(e.lengthComputable&&onp)onp(e.loaded/e.total)};
   x.onload=function(){try{res(JSON.parse(x.responseText))}catch(e){res({ok:false,error:'返回异常 '+x.status})}};
   x.onerror=function(){res({ok:false,error:'网络错误'})};
   x.send(JSON.stringify(obj));
  })}
+ // 单片最多 6 次退避重试：GitHub/CF 偶发 503 不再直接把整个文件判失败
+ function post(url,obj,onp,onretry){
+  var tries=0;
+  return (function attempt(){
+   return rawPost(url,obj,onp).then(function(r){
+    if(r.ok||tries>=5)return r;
+    tries++;
+    if(onretry)onretry(tries);
+    return sleep(Math.min(1000*Math.pow(2,tries-1),8000)).then(attempt);
+   });
+  })();
+ }
  function oneFile(k){
   return new Promise(function(doneFile){
-   var x=files[k],name=flat(x),n=Math.ceil(x.size/CH),idx=0;
-   function fail(e){setSt(k,'bad','失败：'+e,0);doneFile(false)}
+   var x=files[k],name=flat(x),n=Math.ceil(x.size/CH),idx=x._idx||0;
+   function fail(e){x._idx=idx;setSt(k,'bad','失败：'+e,0);doneFile(false)}
    function step(){
     if(idx>=n){
      setSt(k,'run','写清单…',99);
-     post('/upload/api/finish',{name:name,total:n,size:x.size}).then(function(r){
+     post('/upload/api/finish',{name:name,total:n,size:x.size},null,function(t){setSt(k,'run','写清单重试 '+t+'…',99)}).then(function(r){
       if(r.ok){setSt(k,'ok','已提交 ✓ '+n+' 片',100);prog();doneFile(true)}
       else fail('清单 '+(r.error||'未知'));
      }).catch(function(e){fail('清单 '+e)});
@@ -107,12 +120,13 @@ const PAGE = String.raw`<!DOCTYPE html>
     setSt(k,'run','正在提交 '+(cur+1)+' / '+n+' 片…',Math.round(cur/n*100));
     st.textContent='正在提交 '+name+' · 第 '+(cur+1)+'/'+n+' 片';
     read(x.slice(a,b)).then(function(b64){
-     return post('/upload/api/chunk',{name:name,index:cur,total:n,size:x.size,content:b64},function(p){
-      setSt(k,'run','正在提交 '+(cur+1)+' / '+n+' 片…',Math.round((cur+p)/n*100));
-     });
+     return post('/upload/api/chunk',{name:name,index:cur,total:n,size:x.size,content:b64},
+       function(p){setSt(k,'run','正在提交 '+(cur+1)+' / '+n+' 片…',Math.round((cur+p)/n*100))},
+       function(t){setSt(k,'run','第 '+(cur+1)+' 片临时失败，自动重试 '+t+'/5…',Math.round(cur/n*100));
+                   st.textContent='第 '+(cur+1)+' 片 503，正在自动重试'});
     }).then(function(r){
      if(!r.ok){fail('第 '+(cur+1)+' 片 '+(r.error||''));return}
-     idx++;step();
+     idx++;x._idx=idx;step();
     }).catch(function(e){fail('第 '+(cur+1)+' 片 '+e)});
    }
    step();
@@ -173,10 +187,17 @@ async function put(env,path,b64,msg){
   else if(cur.status!==404)return {ok:false,error:'查询仓库失败 '+cur.status};
   const b={message:msg+' [skip ci]',content:b64,branch:'main'};
   if(sha)b.sha=sha;
-  const p=await gh(env,'PUT',path,b);
-  const j=await p.json();
-  if(p.status===200||p.status===201)return {ok:true,sha:(j.content&&j.content.sha||'').slice(0,8)};
-  return {ok:false,error:(j.message||('HTTP '+p.status)).slice(0,200)};
+  let last='';
+  for(let a=0;a<3;a++){
+    const p=await gh(env,'PUT',path,b);
+    let j={};try{j=await p.json()}catch(e){}
+    if(p.status===200||p.status===201)return {ok:true,sha:(j.content&&j.content.sha||'').slice(0,8)};
+    last=(j.message||('HTTP '+p.status)).slice(0,200);
+    // GitHub / CF 偶发 502/503/504/429 时退避重试，避免整片上传功亏一篑
+    if([429,500,502,503,504].indexOf(p.status)<0)break;
+    if(a<2)await new Promise(r=>setTimeout(r,600*(a+1)));
+  }
+  return {ok:false,error:last};
 }
 function b64enc(s){const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)}
 
