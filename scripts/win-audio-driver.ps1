@@ -20,7 +20,11 @@ else {
       Invoke-WebRequest $a.browser_download_url -OutFile 'C:\run\scream.zip' -TimeoutSec 120
       Expand-Archive 'C:\run\scream.zip' 'C:\run\scream' -Force
       # 必须装 INF，只 add-driver .sys 会被忽略（Added driver packages: 0）
-      $inf = @(Get-ChildItem 'C:\run\scream' -Recurse -Filter '*.inf' -ErrorAction SilentlyContinue)[0]
+      # 必须选 x64 目录的 INF：递归第一个是 arm64，x64 runner 装不上且签名校验会报证书过期
+      $infs = @(Get-ChildItem 'C:\run\scream' -Recurse -Filter '*.inf' -ErrorAction SilentlyContinue)
+      $inf = @($infs | Where-Object { $_.FullName -match '\\x64\\' })[0]
+      if (-not $inf) { $inf = @($infs | Where-Object { $_.FullName -notmatch '\\arm64\\' })[0] }
+      if (-not $inf) { $inf = $infs[0] }
       if ($inf) {
         W "  安装 INF: $($inf.FullName)"
         pnputil /add-driver "$($inf.FullName)" /install 2>&1 | ForEach-Object { W "  pnputil: $_" }
