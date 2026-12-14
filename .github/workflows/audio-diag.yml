@@ -1,0 +1,52 @@
+name: 主域音频通道诊断
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: curl -i 详细探测
+        run: |
+          H=windows-actions.rainbowcrrsys.de5.net
+          {
+          echo "===== $(date -u +%FT%TZ) ====="
+          echo "--- 普通 GET /audio ---"
+          curl -s -m 20 -i "https://$H/audio" | head -c 600
+          echo
+          echo "--- 带 Upgrade 头 ---"
+          curl -s -m 20 -i -H "Connection: Upgrade" -H "Upgrade: websocket" \
+            -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
+            -H "Origin: https://$H" "https://$H/audio" -o /tmp/a1 -w "HTTP=%{http_code}\n" || echo "curl rc=$?"
+          head -c 600 /tmp/a1
+          echo
+          echo "--- /audio/ 斜杠 ---"
+          curl -s -m 20 -o /dev/null -w "  /audio/ -> %{http_code}\n" "https://$H/audio/"
+          echo "--- /websockify 升级（对照，应 101）---"
+          curl -s -m 20 -i -H "Connection: Upgrade" -H "Upgrade: websocket" \
+            -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
+            "https://$H/websockify" -o /tmp/a2 -w "HTTP=%{http_code}\n" || echo "curl rc=$?"
+          head -c 400 /tmp/a2
+          } > /tmp/diag.txt 2>&1
+          cat /tmp/diag.txt
+      - name: 回传
+        if: always()
+        run: |
+          mkdir -p ci-logs
+          cp /tmp/diag.txt ci-logs/audio-diag.txt
+          python3 - <<'PY'
+          import os,json,base64,urllib.request,urllib.error
+          tok=os.environ['GH_TOKEN'];body=open('ci-logs/audio-diag.txt','rb').read()
+          u='https://api.github.com/repos/rainbowcrr-sys/bbcr-workspace/contents/ci-logs/audio-diag.txt'
+          h={'Authorization':'Bearer '+tok,'User-Agent':'bbcr-diag','Content-Type':'application/json'}
+          try:cur=json.load(urllib.request.urlopen(urllib.request.Request(u+'?ref=main',headers=h),timeout=30));sha=cur.get('sha')
+          except Exception:sha=None
+          d={'message':'audio diag [skip ci]','content':base64.b64encode(body).decode(),'branch':'main'}
+          if sha:d['sha']=sha
+          try:json.load(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(d).encode(),headers=h,method='PUT'),timeout=45));print('回传 OK')
+          except urllib.error.HTTPError as e:print('回传失败',e.code,e.read()[:200])
+          PY
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
