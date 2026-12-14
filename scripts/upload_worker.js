@@ -107,6 +107,14 @@ const PAGE = String.raw`<!DOCTYPE html>
   return new Promise(function(doneFile){
    var x=files[k],name=flat(x),n=Math.ceil(x.size/CH),idx=x._idx||0;
    function fail(e){x._idx=idx;setSt(k,'bad','失败：'+e,0);doneFile(false)}
+   // 先问服务端已有连续片号：刷新页面/换设备也能从断点续传，不重头
+   fetch('/upload/api/progress?name='+encodeURIComponent(name)).then(function(r){return r.json()})
+    .then(function(j){
+     if(j && j.ok && j.count>idx){idx=j.count;x._idx=idx;
+      setSt(k,'run','发现断点，从第 '+(idx+1)+' 片继续…',Math.round(idx/n*100));
+      st.textContent='断点续传：跳过已完成的 '+idx+' 片';}
+     step();
+    }).catch(function(){step()});
    function step(){
     if(idx>=n){
      setSt(k,'run','写清单…',99);
@@ -229,6 +237,17 @@ async function commit(request,env){ // 兼容旧直传（小文件）
   if(!r.ok)return json(r,502);
   return json({ok:true,name:name,commit:r.sha});
 }
+async function progress(env,name){
+  const key=keyOf(clean(name));
+  const r=await gh(env,'GET','/repos/'+REPO+'/contents/'+CHUNKS+key+'?ref=main');
+  if(r.status!==200)return json({ok:true,count:0,key:key});
+  const a=await r.json();
+  const nums=(a||[]).map(function(x){return x.name}).filter(function(n){return /^\d{4}$/.test(n)})
+                    .map(function(n){return parseInt(n,10)});
+  let c=0;const have=new Set(nums);
+  while(have.has(c+1))c++;
+  return json({ok:true,count:c,key:key});
+}
 async function list(env){
   const r=await gh(env,'GET','/repos/'+REPO+'/contents/'+DIR+'?ref=main');
   if(r.status!==200)return json({ok:false,items:[]});
@@ -244,5 +263,7 @@ export default { async fetch(request,env){
   if(request.method==='POST'&&p==='/upload/api/finish')return finish(request,env);
   if(request.method==='POST'&&p==='/upload/api/commit')return commit(request,env);
   if(request.method==='GET'&&p==='/upload/api/list')return list(env);
+  if(request.method==='GET'&&p==='/upload/api/progress')
+    return progress(env,new URL(request.url).searchParams.get('name')||'');
   return fetch(request);
 }};
