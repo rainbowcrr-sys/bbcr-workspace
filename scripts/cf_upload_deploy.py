@@ -71,6 +71,8 @@ c2,b2=curl('https://'+HOST+'/upload/api/list')
 log('  /upload/api/list ->',c2,b2[:200].replace('\n',' '))
 c3,b3=curl('https://'+HOST+'/vnc.html')
 log('  原 /vnc.html ->',c3,'(确认没影响桌面)')
+c4,b4=curl('https://'+HOST+'/upload/api/progress?name=Am-I-Nima-AnkerGames.zip')
+log('  /upload/api/progress ->',c4,b4[:200].replace('\n',' '))
 
 # 结果回传仓库
 tok=os.environ.get('GITHUB_TOKEN') or PAT
