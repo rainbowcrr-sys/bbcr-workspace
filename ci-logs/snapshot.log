@@ -3110,3 +3110,24 @@
 2026-12-14T00:49:03.8240580+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
 2026-12-14T00:49:03.9802975+00:00 add: warning: in the working copy of 'ci-logs/bbcr-audio.err.log', LF will be replaced by CRLF the next time Git touches it
 2026-12-14T00:49:05.5712636+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-14T00:49:05.7157292+00:00 add: warning: in the working copy of 'ci-logs/bbcr-audio.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-14T00:49:05.8494412+00:00 commit: [main d071fc09] auto snapshot 2026-12-14T00:49:05.7849186+00:00 [skip ci]
+2026-12-14T00:49:05.8516393+00:00 commit:  13 files changed, 96 insertions(+), 1 deletion(-)
+2026-12-14T00:49:05.8530325+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261214T004807.160.log
+2026-12-14T00:49:05.8541862+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261214T004903.266.log
+2026-12-14T00:49:05.8552823+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261214T004809.833.log
+2026-12-14T00:49:05.8564043+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261214T004903.981.log
+2026-12-14T00:49:06.3075314+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T00:49:06.3125864+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-14T00:49:06.3313653+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-14T00:49:06.3331999+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-14T00:49:06.3347393+00:00 pull: case, please try
+2026-12-14T00:49:06.3360583+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-14T00:49:06.3372700+00:00 pull: If that is not the case, please
+2026-12-14T00:49:06.3384044+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-14T00:49:06.3396121+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-14T00:49:06.3407950+00:00 pull: valuable there.
+2026-12-14T00:49:06.3419573+00:00 pull: 
+2026-12-14T00:49:07.7886032+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T00:49:07.7932983+00:00 push:    da04eced..d071fc09  HEAD -> main
+2026-12-14T00:50:05.6542572+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
