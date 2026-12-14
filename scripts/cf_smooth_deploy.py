@@ -80,7 +80,7 @@ def curl(u,extra=None,save='/tmp/sm.out'):
     cmd.append(u)
     r=subprocess.run(cmd,capture_output=True,text=True)
     b=''
-    try:b=open(save,encoding='utf-8',errors='ignore').read()[:400]
+    try:b=open(save,encoding='utf-8',errors='ignore').read()
     except OSError:pass
     return r.stdout.strip(),b
 c,b=curl('https://'+HOST+'/stream/')
