@@ -1,0 +1,17 @@
+name: 流畅体验收口（主隧道音频规则 + /stream 优化页）
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 部署并验证
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PUSH_PAT: ${{ secrets.PUSH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/cf_smooth_deploy.py
