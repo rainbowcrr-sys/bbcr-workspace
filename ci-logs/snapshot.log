@@ -5706,3 +5706,10 @@
 2026-12-14T02:05:08.0990488+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-14T02:05:08.1015840+00:00 push:    1169ad16..1791d09d  HEAD -> main
 2026-12-14T02:06:02.9630295+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-14T02:06:03.1170312+00:00 add: warning: in the working copy of 'ci-logs/bbcr-audio.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-14T02:06:03.2509062+00:00 commit: [main 9d24012e] auto snapshot 2026-12-14T02:06:03.1889408+00:00 [skip ci]
+2026-12-14T02:06:03.2528149+00:00 commit:  10 files changed, 69 insertions(+), 1 deletion(-)
+2026-12-14T02:06:03.2540870+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261214T020505.515.log
+2026-12-14T02:06:03.2552718+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261214T020508.102.log
+2026-12-14T02:06:03.6917503+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T02:06:04.6649836+00:00 snapshot 启动 workspace=D:\a\bbcr-workspace\bbcr-workspace
