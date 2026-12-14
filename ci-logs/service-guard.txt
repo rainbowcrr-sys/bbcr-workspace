@@ -2762,3 +2762,6 @@
 2026-12-14T00:35:01.7357494+00:00   bbcr-audio 状态 StartPending -> 启动
 2026-12-14T00:35:02.7938140+00:00   脚本已更新 423565ed91761ea066b201a33a5e94d272b7866a -> 91e65ce6e43c9ec86cd2a3edc7267f309b1692aa，重启快照服务加载新逻辑
 2026-12-14T00:35:04.8356126+00:00   音频转发未完全就绪 -> 执行 win-audio-setup.ps1
+2026-12-14T00:35:07.5581000+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StartPending bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-14T00:36:01.6080185+00:00   脚本已更新 91e65ce6e43c9ec86cd2a3edc7267f309b1692aa -> f5d1c277b4cf9918c9c7a4d0903574085694e9dd，重启快照服务加载新逻辑
+2026-12-14T00:36:01.7678777+00:00   bbcr-snapshot 状态 Stopped -> 启动
