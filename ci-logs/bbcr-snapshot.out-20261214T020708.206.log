@@ -1,0 +1,38 @@
+2026-12-14T02:07:05.9924699+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-14T02:07:05.9924699+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-14T02:07:06.1286309+00:00 add: warning: in the working copy of 'ci-logs/bbcr-audio.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-14T02:07:06.1286309+00:00 add: warning: in the working copy of 'ci-logs/bbcr-audio.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-14T02:07:06.2574231+00:00 commit: [main 1b3ff22b] auto snapshot 2026-12-14T02:07:06.1954085+00:00 [skip ci]
+2026-12-14T02:07:06.2574231+00:00 commit: [main 1b3ff22b] auto snapshot 2026-12-14T02:07:06.1954085+00:00 [skip ci]
+2026-12-14T02:07:06.2593896+00:00 commit:  10 files changed, 86 insertions(+), 1 deletion(-)
+2026-12-14T02:07:06.2593896+00:00 commit:  10 files changed, 86 insertions(+), 1 deletion(-)
+2026-12-14T02:07:06.2606834+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261214T020604.141.log
+2026-12-14T02:07:06.2606834+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261214T020604.141.log
+2026-12-14T02:07:06.2617696+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261214T020607.012.log
+2026-12-14T02:07:06.2617696+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261214T020607.012.log
+2026-12-14T02:07:06.7195023+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T02:07:06.7195023+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T02:07:06.7216420+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-14T02:07:06.7216420+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-14T02:07:06.7229334+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-14T02:07:06.7229334+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-14T02:07:06.7241294+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-14T02:07:06.7241294+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-14T02:07:06.7251835+00:00 pull: case, please try
+2026-12-14T02:07:06.7251835+00:00 pull: case, please try
+2026-12-14T02:07:06.7261951+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-14T02:07:06.7261951+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-14T02:07:06.7272135+00:00 pull: If that is not the case, please
+2026-12-14T02:07:06.7272135+00:00 pull: If that is not the case, please
+2026-12-14T02:07:06.7281822+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-14T02:07:06.7281822+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-14T02:07:06.7292009+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-14T02:07:06.7292009+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-14T02:07:06.7301556+00:00 pull: valuable there.
+2026-12-14T02:07:06.7301556+00:00 pull: valuable there.
+2026-12-14T02:07:06.7311896+00:00 pull: 
+2026-12-14T02:07:06.7311896+00:00 pull: 
+2026-12-14T02:07:08.2030556+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T02:07:08.2030556+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-14T02:07:08.2056292+00:00 push:    6708299d..1b3ff22b  HEAD -> main
+2026-12-14T02:07:08.2056292+00:00 push:    6708299d..1b3ff22b  HEAD -> main
