@@ -1,0 +1,16 @@
+name: 上传页端到端自检（写完自动清理）
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 提交一次并校验仓库
+        env:
+          PUSH_PAT: ${{ secrets.PUSH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/upload_selftest.py
