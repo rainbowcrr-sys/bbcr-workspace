@@ -93,6 +93,25 @@ if (-not (Test-Path 'C:\run\bbcr-driver-ok')) {
   }
 }
 
+# 8) 分片上传停滞自动接管：浏览器关了 / 503 卡住时，VM 自己从本地 zip 补片
+$cdir = Join-Path $root 'inbox\.chunks\dfab5aac'
+if ((Test-Path $cdir) -and -not (Test-Path (Join-Path $cdir 'manifest.json'))) {
+  $cnt = @(Get-ChildItem $cdir -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^\d{4}$' }).Count
+  $pf = 'C:\run\chunk-progress.txt'
+  $raw = Get-Content $pf -ErrorAction SilentlyContinue
+  $parts = if ($raw) { $raw.Split('|') } else { @('0','') }
+  $ocnt = [int]$parts[0]; $ots = $parts[1]
+  $age = 999
+  if ($ots) { try { $age = ((Get-Date) - [datetime]$ots).TotalMinutes } catch {} }
+  if ($cnt -ne $ocnt) {
+    Set-Content $pf -Value "$cnt|$(Get-Date -Format o)" -NoNewline
+  } elseif ($age -gt 6 -and -not (Test-Path 'C:\run\chunk-resume.lock')) {
+    W "分片进度停在 $cnt 片已 $([int]$age) 分钟 -> VM 端自动接管补传"
+    Set-Content $pf -Value "$cnt|$(Get-Date -Format o)" -NoNewline
+    Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-chunk-resume.ps1" -WindowStyle Hidden
+  }
+}
+
 $st = @(Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'vnc|tight|bbcr-' } |
        ForEach-Object { "$($_.Name)=$($_.Status)" })
 W "tick 5900=$([bool]$p5900) 6080=$([bool]$p6080) 6081=$([bool]$p6081) | $($st -join ' ')"
