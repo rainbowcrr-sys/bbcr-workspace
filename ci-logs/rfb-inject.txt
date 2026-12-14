@@ -1,13 +1,7 @@
-WS 101 OK
-server b'RFB 003.008\n'
-security types count 2 types [1, 16]
-SecurityResult 0
-desktop name b'runnervm97w80'
-剪贴板已写入命令 (182 字节)
-已请求打开命令提示符
-已粘贴并执行命令
-Win+R 兜底已注入
-DONE
-  /av.html -> 404
+  File "/home/runner/work/bbcr-workspace/bbcr-workspace/scripts/rfb_inject.py", line 108
+    cmd = r"""powershell -NoProfile -Command "cd 'd:\a\bbcr-workspace\bbcr-workspace'; git rebase --abort; Remove-Item -Recurse -Force '.git\rebase-merge','.git\rebase-apply' -ErrorAction SilentlyContinue; sc.exe stop bbcr-snapshot; sc.exe stop bbcr-guard; sc.exe start bbcr-guard; sc.exe start bbcr-snapshot"
+          ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 142)
+  /av.html -> 200
   /vnc.html -> 200
   /audio -> 502
