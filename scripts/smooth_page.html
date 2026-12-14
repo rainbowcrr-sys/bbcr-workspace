@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VM 桌面 · 流畅版</title>
+<style>
+ *{box-sizing:border-box} html,body{margin:0;height:100%;background:#000;overflow:hidden;
+   font-family:system-ui,"Microsoft YaHei",sans-serif;touch-action:none}
+ #bar{position:fixed;top:0;left:0;right:0;height:40px;z-index:9;display:flex;align-items:center;gap:6px;
+   background:#15171d;color:#eee;padding:0 8px;font-size:13px;overflow-x:auto;white-space:nowrap}
+ #bar button{border:0;border-radius:6px;background:#2b3342;color:#eee;padding:6px 9px;font-size:12px;flex:0 0 auto}
+ #bar button.on{background:#2b7cff} #bar button.ok{background:#2e9e5b}
+ #st{opacity:.7;font-size:11px;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+ #screen{position:fixed;top:40px;left:0;width:100%;height:calc(100% - 40px);background:#000;outline:none}
+ #screen canvas{outline:none}
+ #kbd{display:none;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#15171d;padding:6px;
+   display:none;flex-wrap:wrap;gap:4px}
+ #kbd input{flex:1 1 100%;background:#222834;border:1px solid #39435a;color:#fff;border-radius:6px;
+   padding:8px;font-size:16px}
+ #kbd button{border:0;border-radius:6px;background:#2b3342;color:#fff;padding:7px 10px;font-size:12px}
+</style></head><body>
+<div id="bar">
+ <button id="snd">开启声音</button>
+ <button id="paste">粘贴文字</button>
+ <button id="ctrl">Ctrl</button>
+ <button id="alt">Alt</button>
+ <button id="win">Win</button>
+ <button id="esc">Esc</button>
+ <button id="kbdBtn">键盘</button>
+ <span id="st">正在连接…</span>
+</div>
+<div id="screen" tabindex="0"></div>
+<div id="kbd"><input id="ti" placeholder="输入要送到 VM 的文字" autocomplete="off">
+ <button id="send">发送</button><button id="enter">回车</button><button id="closekbd">收起</button></div>
+<script type="module">
+const st=document.getElementById('st'),snd=document.getElementById('snd');
+let rfb=null,ctx=null,node=null,ring=null,rp=0,wp=0,N=48000*2,wsA=null;
+
+function fallback(){
+  st.textContent='精简客户端不可用，已切回原生页';
+  const f=document.createElement('iframe');
+  f.style.cssText='position:fixed;top:40px;left:0;width:100%;height:calc(100% - 40px);border:0;background:#000';
+  f.src='/vnc.html?autoconnect=1&resize=scale&quality=3&compression=9&show_dot_cursor=1';
+  document.body.appendChild(f);
+}
+try{
+  const RFB=(await import('/core/rfb.js')).default;
+  const el=document.getElementById('screen');
+  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/websockify';
+  rfb=new RFB(el,url,{});
+  // 跟手感的关键：光标本地画，不等服务端往返
+  rfb.showDotCursor=true;
+  rfb.qualityLevel=3;        // JPEG 质量压低，跨洋链路每帧更小
+  rfb.compressionLevel=9;    // tight 压缩拉满
+  rfb.scaleViewport=true;    // 只按屏幕大小缩放，不重绘大位图
+  rfb.clipViewport=false;
+  rfb.resizeSession=true;
+  rfb.addEventListener('connect',()=>{st.textContent='画面已连接 · 本地光标 / 低画质高压缩';el.focus()});
+  rfb.addEventListener('disconnect',()=>{st.textContent='画面断开，3 秒后重连';setTimeout(()=>location.reload(),3000)});
+  rfb.addEventListener('credentialsrequired',()=>rfb.sendCredentials({username:'',password:''}));
+}catch(e){st.textContent='模块加载失败: '+e.message;fallback()}
+
+/* ---------- 声音：裸 PCM，抖动缓冲约 60ms，积压丢旧帧不累积延迟 ---------- */
+function ensureAudio(){
+  if(ctx)return;
+  ring=new Float32Array(N*2);
+  ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000,latencyHint:'interactive'});
+  node=ctx.createScriptProcessor(1024,0,2);
+  node.onaudioprocess=function(e){
+    const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1);
+    for(let i=0;i<L.length;i++){
+      if(wp-rp<2){L[i]=0;R[i]=0;continue}
+      const k=(rp%N)*2;L[i]=ring[k];R[i]=ring[k+1];rp++;
+    }
+    if(wp-rp>9600)rp=wp-2400;   // 超过 50ms 积压直接跳过
+  };
+  node.connect(ctx.destination);
+}
+function startAudio(){
+  ensureAudio();ctx.resume();
+  const u=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/audio';
+  wsA=new WebSocket(u);wsA.binaryType='arraybuffer';
+  wsA.onopen=()=>{snd.textContent='声音已开';snd.className='ok';st.textContent='声音通道已连接（48k 立体声）'};
+  wsA.onmessage=ev=>{
+    if(!ctx)return;
+    const d=new Int16Array(ev.data),n=d.length/2;
+    for(let i=0;i<n;i++){const k=(wp%N)*2;ring[k]=d[i*2]/32768;ring[k+1]=d[i*2+1]/32768;wp++;}
+    if(wp-rp>N)rp=wp-N;
+  };
+  wsA.onerror=()=>{snd.textContent='声音失败';st.textContent='音频通道不可用（画面正常）'};
+  wsA.onclose=()=>{snd.className='';snd.textContent='开启声音';st.textContent='音频断开，3 秒后重连';setTimeout(()=>{if(snd.className==='ok'||snd.dataset.want==='1')startAudio()},3000)};
+}
+snd.onclick=()=>{snd.dataset.want='1';snd.textContent='连接中…';startAudio()};
+document.addEventListener('pointerdown',()=>{if(ctx&&ctx.state!=='running')ctx.resume()},true);
+
+/* ---------- 输入辅助 ---------- */
+const kbd=document.getElementById('kbd');
+document.getElementById('kbdBtn').onclick=()=>{kbd.style.display='flex';document.getElementById('ti').focus()};
+document.getElementById('closekbd').onclick=()=>{kbd.style.display='none'};
+function sendText(t,enter){
+  if(!rfb)return;
+  rfb.focus();
+  // clipboardPasteFrom 走 RFB 剪贴板，中文/长串不会丢键
+  try{rfb.clipboardPasteFrom(t)}catch(e){}
+  if(enter)rfb.sendKey(0xFF0D,'Enter',true),rfb.sendKey(0xFF0D,'Enter',false);
+}
+document.getElementById('send').onclick=()=>sendText(document.getElementById('ti').value,false);
+document.getElementById('enter').onclick=()=>sendText(document.getElementById('ti').value,true);
+document.getElementById('paste').onclick=async()=>{
+  try{const t=await navigator.clipboard.readText();sendText(t,false);st.textContent='已粘贴剪贴板文字'}
+  catch(e){document.getElementById('kbdBtn').click();st.textContent='请用键盘框输入'}
+};
+function mod(id,code,name){
+  const b=document.getElementById(id);let on=false;
+  b.onclick=()=>{if(!rfb)return;on=!on;rfb.sendKey(code,name,on);b.className=on?'on':'';
+    st.textContent=name+(on?' 按下（下一次点击生效）':' 松开')};
+}
+mod('ctrl',0xFFE3,'ControlLeft');mod('alt',0xFFE9,'AltLeft');mod('win',0xFFEB,'MetaLeft');
+document.getElementById('esc').onclick=()=>{if(rfb){rfb.sendKey(0xFF1B,'Escape',true);rfb.sendKey(0xFF1B,'Escape',false)}};
+</script></body></html>
