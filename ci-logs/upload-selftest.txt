@@ -1,5 +1,5 @@
-POST /upload/api/commit -> 403 error code: 1010
-
-ok=None commit=None
-仓库校验 -> 404 {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status"
-RESULT FAIL
+POST -> 200 {"ok":true,"name":"__upload_selftest.txt","size":21,"commit":"fab5c8ad"}
+ok=True commit=fab5c8ad
+仓库校验 -> 200
+清理测试文件 -> 200
+RESULT PASS 提交链路可用
