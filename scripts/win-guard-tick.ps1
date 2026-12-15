@@ -62,8 +62,9 @@ if ($psd -ne 0 -or $nls -ne 1) {
 
 # 6) 热更新：只比较 scripts/ 目录的实际版本，不受 inbox 分片提交干扰
 Set-Location $root
-git rebase --abort 2>$null
-$null = git -c rebase.autoStash=true pull --rebase origin main 2>&1
+Remove-Item -Recurse -Force '.git\rebase-merge','.git\rebase-apply','.git\index.lock' -ErrorAction SilentlyContinue
+$null = git fetch -q origin main 2>&1
+$null = git -c user.email=bbcr-bot@users.noreply.github.com -c user.name=bbcr-bot merge -q --no-edit -X ours origin/main 2>&1
 if ($LASTEXITCODE -eq 0) {
   $marker = 'C:\run\scripts-rev.txt'
   # 取最近一次真正改动 scripts/ 的提交，而不是 HEAD（大文件上传时 HEAD 每分钟都变）
@@ -109,6 +110,21 @@ if ((Test-Path $cdir) -and -not (Test-Path (Join-Path $cdir 'manifest.json'))) {
     W "分片进度停在 $cnt 片已 $([int]$age) 分钟 -> VM 端自动接管补传"
     Set-Content $pf -Value "$cnt|$(Get-Date -Format o)" -NoNewline
     Start-Process pwsh -ArgumentList '-NoProfile','-File',"$root\scripts\win-chunk-resume.ps1" -WindowStyle Hidden
+  }
+}
+
+# 9) 当前 VM 热补 IDM Edge 插件（新机开机脚本已自带，这里给已开机的机器补上）
+if (-not (Test-Path 'C:\run\idm-edge-ext-ok')) {
+  $crx = 'C:\Program Files (x86)\Internet Download Manager\IDMEdgeExt.crx'
+  if (Test-Path $crx) {
+    try {
+      $k = 'HKLM:\SOFTWARE\Microsoft\Edge\Extensions\ngpampappnmepgilojfohaspphelhikceh'
+      New-Item -Path $k -Force | Out-Null
+      New-ItemProperty -Path $k -Name 'path' -Value $crx -PropertyType String -Force | Out-Null
+      New-ItemProperty -Path $k -Name 'version' -Value '1.0.0' -PropertyType String -Force | Out-Null
+      Set-Content 'C:\run\idm-edge-ext-ok' -Value (Get-Date -Format o) -NoNewline
+      W '  IDM Edge 插件本地 crx 已注册'
+    } catch {}
   }
 }
 
