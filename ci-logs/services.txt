@@ -147,3 +147,12 @@
 2026-12-15T01:49:08.8127972+00:00 已注册服务 bbcr-audio (Automatic, 崩溃自重启)
 2026-12-15T01:49:08.8651740+00:00 shadow: cloudflared 设手动，600s 后由前台 step 启用
 2026-12-15T01:49:09.9043953+00:00   schtasks: SUCCESS: The scheduled task "BBCR-Guard" has successfully been created.
+2026-12-15T02:23:53.0962107+00:00 nssm=C:\ProgramData\Chocolatey\bin\nssm.exe
+2026-12-15T02:23:53.9361435+00:00 已注册服务 bbcr-novnc (Automatic, 崩溃自重启)
+2026-12-15T02:23:54.8100849+00:00 已注册服务 bbcr-cloudflared (Automatic, 崩溃自重启)
+2026-12-15T02:23:55.6397308+00:00 已注册服务 bbcr-guard (Automatic, 崩溃自重启)
+2026-12-15T02:23:56.4583721+00:00 已注册服务 bbcr-snapshot (Automatic, 崩溃自重启)
+2026-12-15T02:23:57.2725772+00:00 已注册服务 bbcr-handoff (Automatic, 崩溃自重启)
+2026-12-15T02:23:58.0735526+00:00 已注册服务 bbcr-audio (Automatic, 崩溃自重启)
+2026-12-15T02:23:58.1284975+00:00 shadow: cloudflared 设手动，600s 后由前台 step 启用
+2026-12-15T02:23:58.9053698+00:00   schtasks: SUCCESS: The scheduled task "BBCR-Guard" has successfully been created.
