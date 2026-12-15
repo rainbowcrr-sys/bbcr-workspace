@@ -182,3 +182,11 @@
 2026-12-15T18:44:25.1662228+00:00 已注册服务 bbcr-audio (Automatic, 崩溃自重启)
 2026-12-15T18:44:25.2147960+00:00 shadow: cloudflared 设手动，600s 后由前台 step 启用
 2026-12-15T18:44:26.1892440+00:00   schtasks: SUCCESS: The scheduled task "BBCR-Guard" has successfully been created.
+2026-12-15T18:44:31.1961670+00:00 ===== 服务状态（sc query，不等待）=====
+2026-12-15T18:44:31.2345008+00:00   bbcr-novnc           STATE              : 4  RUNNING
+2026-12-15T18:44:31.2495481+00:00   bbcr-cloudflared     STATE              : 1  STOPPED
+2026-12-15T18:44:31.2633686+00:00   bbcr-guard           STATE              : 4  RUNNING
+2026-12-15T18:44:31.2839539+00:00   bbcr-snapshot        STATE              : 4  RUNNING
+2026-12-15T18:44:31.3027514+00:00   bbcr-handoff         STATE              : 4  RUNNING
+2026-12-15T18:44:31.3258501+00:00   bbcr-audio           STATE              : 4  RUNNING
+2026-12-15T18:44:31.3278237+00:00 ===== 完成 =====
