@@ -17,12 +17,17 @@ Set-Content $lock -Value (Get-Date -Format o) -NoNewline
 $CH = 8 * 1048576
 $chunksRoot = Join-Path $root 'inbox\.chunks'
 try {
-  $dir = @(Get-ChildItem $chunksRoot -Directory -ErrorAction SilentlyContinue |
-           Where-Object { @(Get-ChildItem $_.FullName -File -Filter 'manifest.json' -ErrorAction SilentlyContinue).Count -eq 0 } |
-           Sort-Object LastWriteTime -Descending)[0]
-  if (-not $dir) { W 'no pending chunk dir, exit'; Remove-Item $lock -Force; exit }
+  $dirs = @(Get-ChildItem $chunksRoot -Directory -ErrorAction SilentlyContinue)
+  if ($dirs.Count -eq 0) { W 'no chunk dir at all, exit'; Remove-Item $lock -Force; exit }
+  $best = $null; $bestN = -1
+  foreach ($d in $dirs) {
+    $n = @(Get-ChildItem $d.FullName -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^\d{4}$' }).Count
+    W "dir $($d.Name) localChunks=$n manifest=$(Test-Path (Join-Path $d.FullName 'manifest.json'))"
+    if ($n -gt $bestN) { $bestN = $n; $best = $d }
+  }
+  $dir = $best
   $key = $dir.Name
-  W "resume key=$key dir=$($dir.FullName)"
+  W "resume key=$key dir=$($dir.FullName) localChunks=$bestN"
   $name = 'Am-I-Nima-AnkerGames.zip'
   $mf = Join-Path $dir.FullName 'manifest.json'
   if (Test-Path $mf) {
@@ -30,7 +35,7 @@ try {
   }
   $srcPath = Get-Content 'C:\run\chunk-source.txt' -ErrorAction SilentlyContinue
   if (-not $srcPath -or -not (Test-Path $srcPath)) {
-    $cands = @('C:\Inbox','C:\Users','D:\a','C:\run','C:\Downloads','C:\Temp')
+    $cands = @('C:\run\Am-I-Nima-AnkerGames.zip','C:\Inbox\Am-I-Nima-AnkerGames.zip','D:\a','C:\run','C:\Inbox','C:\Users')
     foreach ($c in $cands) {
       if (-not (Test-Path $c)) { continue }
       $hit = @(Get-ChildItem $c -Recurse -File -Filter '*.zip' -ErrorAction SilentlyContinue |
@@ -82,7 +87,7 @@ try {
 
   $inRepo = @(git ls-tree -r --name-only HEAD "inbox/.chunks/$key/" 2>$null | Where-Object { $_ -match '/\d{4}$' }).Count
   W "in repo: $inRepo/$total"
-  if ($inRepo -ge $total -and -not (Test-Path $mf)) {
+  if ($inRepo -ge $total) {
     $m = @{ name = $name; size = $src.Length; total = $total; chunkSize = $CH; key = $key; at = (Get-Date -Format o) }
     $json = $m | ConvertTo-Json -Compress
     [System.IO.File]::WriteAllText($mf, $json, (New-Object System.Text.UTF8Encoding($false)))
