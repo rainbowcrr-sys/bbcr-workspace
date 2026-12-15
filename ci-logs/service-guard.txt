@@ -5902,3 +5902,15 @@
 2026-12-15T03:23:02.7681322+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-15T03:23:47.5036921+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-15T03:24:02.7838493+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:24:48.0146395+00:00   虚拟声卡未就绪 -> 后台重试 INF 安装
+2026-12-15T03:24:48.0211372+00:00 分片进度停在 55 片已 6 分钟 -> VM 端自动接管补传
+2026-12-15T03:24:48.2900006+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:25:02.8359797+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:25:49.0498599+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:26:02.7934094+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:26:49.7237047+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:27:02.7923817+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:27:50.3302889+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:28:02.7452290+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:28:50.9587043+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-15T03:29:02.7973336+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
