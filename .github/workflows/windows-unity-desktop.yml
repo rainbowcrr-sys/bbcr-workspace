@@ -43,6 +43,14 @@ jobs:
           cloudflared --version
           nssm --version 2>&1 | Select-Object -First 2
 
+      - name: 装 IDM + Edge 插件 + 桌面上传页快捷方式（每台 VM / 接力机）
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          & "$env:GITHUB_WORKSPACE\scripts\win-idm-setup.ps1"
+          $global:LASTEXITCODE = 0
+
       - name: 还原地盘文件（接力机自动导入最新）
         shell: pwsh
         run: |
