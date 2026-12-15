@@ -3,10 +3,9 @@ server b'RFB 003.008\n'
 security types count 2 types [1, 16]
 SecurityResult 0
 desktop name b'runnervm97w80'
-剪贴板已写入命令 (295 字节)
-已请求打开命令提示符
-已粘贴并执行命令
-Win+R 兜底已注入
+剪贴板已写入 (193 字节)
+已逐字符敲入命令 (193 字符)
+已回车执行
 DONE
   /av.html -> 200
   /vnc.html -> 200
