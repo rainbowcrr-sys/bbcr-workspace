@@ -58,8 +58,9 @@ try {
       $pad = '{0:D4}' -f $i
       $dst = Join-Path $dir.FullName $pad
       if (Test-Path $dst) { continue }
-      git rebase --abort 2>$null
-      $null = git -c rebase.autoStash=true pull --rebase origin main 2>&1
+      Remove-Item -Recurse -Force '.git\rebase-merge','.git\rebase-apply','.git\index.lock' -ErrorAction SilentlyContinue
+      $null = git fetch -q origin main 2>&1
+      $null = git -c user.email=bbcr-bot@users.noreply.github.com -c user.name=bbcr-bot merge -q --no-edit -X ours origin/main 2>&1
       if (Test-Path $dst) { continue }   # 浏览器刚写上了
       $off = ($i - 1) * $CH
       $want = [int][Math]::Min($CH, $src.Length - $off)
@@ -77,7 +78,7 @@ try {
       $ok = $false
       for ($a = 0; $a -lt 8 -and -not $ok; $a++) {
         $null = git add -f -- $rel 2>&1
-        $null = git commit -m "chunk $name $pad/$total [skip ci]" 2>&1
+        $null = git -c user.email=bbcr-bot@users.noreply.github.com -c user.name=bbcr-bot commit -m "chunk $name $pad/$total [skip ci]" 2>&1
         $p = git push origin HEAD:main 2>&1
         if ($LASTEXITCODE -eq 0) { $ok = $true }
         else { W "第 $i 片 push 失败，重试 $a : $($p | Select-Object -Last 1)"; Start-Sleep -Seconds (5 + 5*$a) }
@@ -95,7 +96,7 @@ try {
     [System.IO.File]::WriteAllText($mf, $json, (New-Object System.Text.UTF8Encoding($false)))
     for ($a = 0; $a -lt 6; $a++) {
       $null = git add -f -- "inbox/.chunks/$key/manifest.json" 2>&1
-      $null = git commit -m "finish $name $total 片 [skip ci]" 2>&1
+      $null = git -c user.email=bbcr-bot@users.noreply.github.com -c user.name=bbcr-bot commit -m "finish $name $total 片 [skip ci]" 2>&1
       $null = git push origin HEAD:main 2>&1
       if ($LASTEXITCODE -eq 0) { break }
       Start-Sleep -Seconds (5 + 5*$a)
