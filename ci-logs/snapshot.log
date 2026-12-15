@@ -883,3 +883,19 @@
 2026-12-15T01:54:18.4144989+00:00 pull: 
 2026-12-15T01:54:19.9435946+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-15T01:54:19.9446425+00:00 push:    4d5f0661..52f4f4e7  HEAD -> main
+2026-12-15T01:59:20.8675845+00:00 commit: [main 7b888e71] auto snapshot 2026-12-15T01:59:20.6535240+00:00 [skip ci]
+2026-12-15T01:59:20.9140520+00:00 commit:  8 files changed, 41 insertions(+), 1 deletion(-)
+2026-12-15T01:59:20.9276887+00:00 commit:  create mode 100644 ci-logs/chunk-resume.txt
+2026-12-15T01:59:21.6872761+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T01:59:21.6908992+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-15T01:59:21.7239837+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-15T01:59:21.7322015+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-15T01:59:21.7332040+00:00 pull: case, please try
+2026-12-15T01:59:21.7340485+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-15T01:59:21.7349185+00:00 pull: If that is not the case, please
+2026-12-15T01:59:21.7357987+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-15T01:59:21.7365350+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-15T01:59:21.7375039+00:00 pull: valuable there.
+2026-12-15T01:59:21.7384697+00:00 pull: 
+2026-12-15T01:59:23.5582750+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T01:59:23.5718496+00:00 push:    52f4f4e7..7b888e71  HEAD -> main
