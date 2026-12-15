@@ -1,0 +1,34 @@
+2026-12-15T02:23:59.1157450+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-15T02:23:59.1157450+00:00 snapshot Æô¶¯ workspace=D:\a\bbcr-workspace\bbcr-workspace
+2026-12-15T02:24:03.5803387+00:00 commit: [main 81674965] auto snapshot 2026-12-15T02:24:03.4749211+00:00 [skip ci]
+2026-12-15T02:24:03.5803387+00:00 commit: [main 81674965] auto snapshot 2026-12-15T02:24:03.4749211+00:00 [skip ci]
+2026-12-15T02:24:03.5826569+00:00 commit:  26 files changed, 261 insertions(+), 182 deletions(-)
+2026-12-15T02:24:03.5826569+00:00 commit:  26 files changed, 261 insertions(+), 182 deletions(-)
+2026-12-15T02:24:03.5845130+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.err-20261215T022121.309.log
+2026-12-15T02:24:03.5845130+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.err-20261215T022121.309.log
+2026-12-15T02:24:03.5864538+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.out-20261215T022121.312.log
+2026-12-15T02:24:03.5864538+00:00 commit:  create mode 100644 ci-logs/bbcr-audio.out-20261215T022121.312.log
+2026-12-15T02:24:03.5880660+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.err-20261215T022121.315.log
+2026-12-15T02:24:03.5880660+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.err-20261215T022121.315.log
+2026-12-15T02:24:03.5896552+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.out-20261215T022121.316.log
+2026-12-15T02:24:03.5896552+00:00 commit:  create mode 100644 ci-logs/bbcr-guard.out-20261215T022121.316.log
+2026-12-15T02:24:03.5912033+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.err-20261215T022121.317.log
+2026-12-15T02:24:03.5912033+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.err-20261215T022121.317.log
+2026-12-15T02:24:03.5925838+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.out-20261215T022121.318.log
+2026-12-15T02:24:03.5925838+00:00 commit:  create mode 100644 ci-logs/bbcr-handoff.out-20261215T022121.318.log
+2026-12-15T02:24:03.5940321+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.err-20261215T022121.319.log
+2026-12-15T02:24:03.5940321+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.err-20261215T022121.319.log
+2026-12-15T02:24:03.5952317+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.out-20261215T022121.319.log
+2026-12-15T02:24:03.5952317+00:00 commit:  create mode 100644 ci-logs/bbcr-novnc.out-20261215T022121.319.log
+2026-12-15T02:24:03.5963896+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261215T022121.463.log
+2026-12-15T02:24:03.5963896+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.err-20261215T022121.463.log
+2026-12-15T02:24:03.5974447+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261215T022121.726.log
+2026-12-15T02:24:03.5974447+00:00 commit:  create mode 100644 ci-logs/bbcr-snapshot.out-20261215T022121.726.log
+2026-12-15T02:24:03.9462286+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T02:24:03.9462286+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T02:24:03.9481942+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-15T02:24:03.9481942+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-15T02:24:04.2127530+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-audio.out.log': Invalid argument
+2026-12-15T02:24:04.2127530+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-audio.out.log': Invalid argument
+2026-12-15T02:24:04.2966112+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-novnc.err.log': Invalid argument
+2026-12-15T02:24:04.2966112+00:00 pull: error: unable to unlink old 'ci-logs/bbcr-novnc.err.log': Invalid argument
