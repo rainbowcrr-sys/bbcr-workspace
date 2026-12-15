@@ -103,3 +103,39 @@
 2026-12-15T01:59:23.5582750+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
 2026-12-15T01:59:23.5718496+00:00 push:    52f4f4e7..7b888e71  HEAD -> main
 2026-12-15T01:59:23.5718496+00:00 push:    52f4f4e7..7b888e71  HEAD -> main
+2026-12-15T02:04:24.0547672+00:00 commit: [main d662e728] auto snapshot 2026-12-15T02:04:23.9666241+00:00 [skip ci]
+2026-12-15T02:04:24.0547672+00:00 commit: [main d662e728] auto snapshot 2026-12-15T02:04:23.9666241+00:00 [skip ci]
+2026-12-15T02:04:24.0562359+00:00 commit:  12 files changed, 125 insertions(+), 47 deletions(-)
+2026-12-15T02:04:24.0562359+00:00 commit:  12 files changed, 125 insertions(+), 47 deletions(-)
+2026-12-15T02:04:24.0570085+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.err-20261215T014556.334.log
+2026-12-15T02:04:24.0570085+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.err-20261215T014556.334.log
+2026-12-15T02:04:24.0581152+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.out-20261215T014556.336.log
+2026-12-15T02:04:24.0581152+00:00 commit:  create mode 100644 ci-logs/bbcr-cloudflared.out-20261215T014556.336.log
+2026-12-15T02:04:24.4092420+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T02:04:24.4092420+00:00 pull: From https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T02:04:24.4105197+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-15T02:04:24.4105197+00:00 pull:  * branch              main       -> FETCH_HEAD
+2026-12-15T02:04:24.4340753+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-15T02:04:24.4340753+00:00 pull: fatal: It seems that there is already a rebase-merge directory, and
+2026-12-15T02:04:24.4354974+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-15T02:04:24.4354974+00:00 pull: I wonder if you are in the middle of another rebase.  If that is the
+2026-12-15T02:04:24.4365859+00:00 pull: case, please try
+2026-12-15T02:04:24.4365859+00:00 pull: case, please try
+2026-12-15T02:04:24.4385704+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-15T02:04:24.4385704+00:00 pull: 	git rebase (--continue | --abort | --skip)
+2026-12-15T02:04:24.4394554+00:00 pull: If that is not the case, please
+2026-12-15T02:04:24.4394554+00:00 pull: If that is not the case, please
+2026-12-15T02:04:24.4404740+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-15T02:04:24.4404740+00:00 pull: 	rm -fr ".git/rebase-merge"
+2026-12-15T02:04:24.4418231+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-15T02:04:24.4418231+00:00 pull: and run me again.  I am stopping in case you still have something
+2026-12-15T02:04:24.4430860+00:00 pull: valuable there.
+2026-12-15T02:04:24.4430860+00:00 pull: valuable there.
+2026-12-15T02:04:24.4442281+00:00 pull: 
+2026-12-15T02:04:24.4442281+00:00 pull: 
+2026-12-15T02:04:25.8653678+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T02:04:25.8653678+00:00 push: To https://github.com/rainbowcrr-sys/bbcr-workspace
+2026-12-15T02:04:25.8678640+00:00 push:    7b888e71..d662e728  HEAD -> main
+2026-12-15T02:04:25.8678640+00:00 push:    7b888e71..d662e728  HEAD -> main
+2026-12-15T02:09:26.0831285+00:00 add: warning: in the working copy of 'ci-logs/bbcr-cloudflared.err.log', LF will be replaced by CRLF the next time Git touches it
+2026-12-15T02:09:26.0831285+00:00 add: warning: in the working copy of 'ci-logs/bbcr-cloudflared.err.log', LF will be replaced by CRLF the next time Git touches it
