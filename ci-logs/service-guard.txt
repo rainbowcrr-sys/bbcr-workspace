@@ -9853,3 +9853,14 @@
 2026-12-16T17:30:21.0656728+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-16T17:31:03.4116452+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-16T17:34:03.4363043+00:00 guard 服务启动，每 60s 调 tick
+2026-12-16T17:35:02.9324445+00:00   锁屏策略被改动 -> 修复 (PromptOnSecureDesktop= NoLockScreen=1)
+2026-12-16T17:35:03.5910208+00:00   IDM Edge 插件本地 crx 已注册
+2026-12-16T17:35:03.9154932+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:35:05.2519409+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:36:06.7561430+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:36:08.2244698+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:37:05.3091331+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:37:07.7856595+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:38:04.1199910+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:38:08.8179562+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-16T17:39:04.6166588+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
