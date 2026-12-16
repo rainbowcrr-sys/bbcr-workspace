@@ -1,0 +1,46 @@
+2026-12-16T10:07:59Z INF Starting tunnel tunnelID=4dc8908c-dab8-413b-9fa4-203f33a725d3
+2026-12-16T10:07:59Z INF Version 2026.12.0 (Checksum d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba)
+2026-12-16T10:07:59Z INF GOOS: windows, GOVersion: go1.27.4, GoArch: amd64
+2026-12-16T10:07:59Z INF Settings: map[token:*****]
+2026-12-16T10:07:59Z INF Environmental variables map[TUNNEL_MODE:main]
+2026-12-16T10:07:59Z INF cloudflared will not automatically update on Windows systems.
+2026-12-16T10:07:59Z INF Generated Connector ID: 817792b2-9480-4b6b-a076-bb8146f7a24b
+2026-12-16T10:07:59Z INF Initial protocol quic
+2026-12-16T10:07:59Z INF ICMP proxy will use 10.1.0.6 as source for IPv4
+2026-12-16T10:07:59Z INF ICMP proxy will use fe80::425c:ccfb:d298:9ddc in zone Ethernet 3 as source for IPv6
+2026-12-16T10:07:59Z INF ICMP proxy will use 10.1.0.6 as source for IPv4
+2026-12-16T10:07:59Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.57
+2026-12-16T10:07:59Z INF ICMP proxy will use fe80::425c:ccfb:d298:9ddc in zone Ethernet 3 as source for IPv6
+2026-12-16T10:07:59Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-12-16T10:07:59Z INF +-------------------------------------------------------------------------------------+
+2026-12-16T10:07:59Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-16T10:07:59Z INF +-------------------------------------------------------------------------------------+
+2026-12-16T10:07:59Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-16T10:07:59Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-16T10:07:59Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-16T10:07:59Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-16T10:07:59Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-16T10:07:59Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-16T10:07:59Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-16T10:07:59Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-16T10:07:59Z INF |                                                                                     |
+2026-12-16T10:07:59Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-16T10:07:59Z INF +-------------------------------------------------------------------------------------+
+2026-12-16T10:07:59Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 status=pass target=region1.v2.argotunnel.com
+2026-12-16T10:07:59Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 status=pass target=region2.v2.argotunnel.com
+2026-12-16T10:07:59Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 status=pass target=region1.v2.argotunnel.com
+2026-12-16T10:07:59Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 status=pass target=region2.v2.argotunnel.com
+2026-12-16T10:07:59Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 status=pass target=region1.v2.argotunnel.com
+2026-12-16T10:07:59Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 status=pass target=region2.v2.argotunnel.com
+2026-12-16T10:07:59Z INF precheck component="Cloudflare API" details="API is reachable" run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 status=pass target=api.cloudflare.com:443
+2026-12-16T10:07:59Z INF precheck complete hard_fail=false run_id=af3351f3-6f40-4836-9772-ce12d05e1ca5 suggested_protocol=quic
+2026-12-16T10:08:00Z INF Registered tunnel connection connIndex=0 connection=45e19da9-8e4a-45ff-be05-72da9c3e1d65 event=0 ip=198.41.192.57 location=iad16 protocol=quic
+2026-12-16T10:08:00Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.41.200.53
+2026-12-16T10:08:00Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-12-16T10:08:00Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-12-16T10:08:00Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"windows-actions.rainbowcrrsys.de5.net\",\"path\":\"^/audio/?$\",\"service\":\"http://127.0.0.1:6081\"},{\"hostname\":\"windows-actions.rainbowcrrsys.de5.net\",\"service\":\"http://127.0.0.1:6080\"},{\"service\":\"http_status:404\"}],\"warp-routing\":{\"enabled\":false}}" version=4
+2026-12-16T10:08:00Z INF Registered tunnel connection connIndex=1 connection=fd6ea7e3-0ee1-4b51-bbf2-14ab6eeef138 event=0 ip=198.41.200.53 location=iad20 protocol=quic
+2026-12-16T10:08:01Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=198.41.200.33
+2026-12-16T10:08:01Z INF Registered tunnel connection connIndex=2 connection=a05930fc-9496-4b54-8608-1ab9ea253546 event=0 ip=198.41.200.33 location=iad05 protocol=quic
+2026-12-16T10:08:02Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=198.41.192.67
+2026-12-16T10:08:02Z INF Registered tunnel connection connIndex=3 connection=a17a4682-49d9-4077-a8c5-14e140c95f45 event=0 ip=198.41.192.67 location=iad16 protocol=quic
