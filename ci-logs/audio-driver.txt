@@ -6048,3 +6048,13 @@
 2026-12-17T05:09:08.4265106+00:00   pnputil: Added driver packages:  0
 2026-12-17T05:09:12.5357834+00:00   !! 无虚拟声卡，系统声音无法转发（画面/操作不受影响）
 2026-12-17T05:09:12.5948531+00:00 ===== 驱动完成 =====
+2026-12-17T05:19:06.6003951+00:00 ===== 虚拟声卡安装 =====
+2026-12-17T05:19:08.1656887+00:00   下载 Scream4.0.zip
+2026-12-17T05:19:09.1167118+00:00   安装 INF: C:\run\scream\Install\driver\x64\Scream.inf
+2026-12-17T05:19:09.1506410+00:00   pnputil: Microsoft PnP Utility
+2026-12-17T05:19:09.1539906+00:00   pnputil: 
+2026-12-17T05:19:09.1562534+00:00   pnputil: Adding driver package:  Scream.inf
+2026-12-17T05:19:09.6028925+00:00   pnputil: Failed to add driver package: A required certificate is not within its validity period when verifying against the current system clock or the timestamp in the signed file.
+2026-12-17T05:19:09.6124984+00:00   pnputil: 
+2026-12-17T05:19:09.6160119+00:00   pnputil: Total driver packages:  1
+2026-12-17T05:19:09.6197068+00:00   pnputil: Added driver packages:  0
