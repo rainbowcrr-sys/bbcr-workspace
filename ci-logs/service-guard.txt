@@ -12395,3 +12395,5 @@
 2026-12-17T12:30:06.7432737+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-17T12:31:02.9029708+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-17T12:31:07.5152177+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-17T12:33:59.4919495+00:00 guard 服务启动，每 60s 调 tick
+2026-12-17T12:34:02.1828988+00:00   bbcr-audio 状态 StartPending -> 启动
