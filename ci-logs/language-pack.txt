@@ -444,3 +444,9 @@
 2026-12-17T16:57:20.7805667+00:00 ===== 后台语言包安装结束 =====
 2026-12-17T20:11:40.1845757+00:00 ===== 后台安装简体中文语言包 =====
 2026-12-17T20:11:40.5418193+00:00 尝试 Install-Language zh-CN
+2026-12-17T20:46:35.8499234+00:00   Microsoft.LanguagePackManagement.Powershell.Commands.InstalledLanguage
+2026-12-17T20:46:35.8553340+00:00 Install-Language 返回
+2026-12-17T20:46:35.8562210+00:00 安装 Language.Basic~~~zh-CN~0.0.1.0
+2026-12-17T20:46:41.2982272+00:00   Microsoft.Dism.Commands.ImageObject
+2026-12-17T20:46:41.2991414+00:00 Language.Basic~~~zh-CN~0.0.1.0 完成
+2026-12-17T20:46:41.2997127+00:00 安装 Language.OCR~~~zh-CN~0.0.1.0
