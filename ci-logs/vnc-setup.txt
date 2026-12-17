@@ -398,3 +398,23 @@ RfbPort              : 5900
   PID=4188 进程=tvnserver 地址=0.0.0.0
 websockify 目标: 10.1.0.13:5900
 ===== 完成 =====
+===== 查清 TightVNC 到底以什么身份在跑 =====
+服务: Name=tvnserver Display=TightVNC Server Status=Running StartType=Automatic
+5900 PID=8256 进程=tvnserver 路径=C:\Program Files\TightVNC\tvnserver.exe 监听地址=0.0.0.0
+已写 HKLM:\SOFTWARE\TightVNC\Server
+已写 HKCU:\SOFTWARE\TightVNC\Server
+已写 Registry::HKEY_USERS\.DEFAULT\Software\TightVNC\Server
+HKLM 关键值:
+
+AllowLoopback        : 1
+LoopbackOnly         : 0
+AcceptRfbConnections : 1
+UseVncAuthentication : 0
+RfbPort              : 5900
+
+
+已重启服务 tvnserver
+===== 重启后 5900 =====
+  PID=5476 进程=tvnserver 地址=0.0.0.0
+websockify 目标: 10.1.0.12:5900
+===== 完成 =====
