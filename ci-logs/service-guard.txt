@@ -12905,3 +12905,4 @@
 2026-12-17T16:18:03.7570811+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-17T16:18:57.1621891+00:00 分片进度停在 55 片已 6 分钟 -> VM 端自动接管补传
 2026-12-17T16:18:57.3282062+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-17T16:23:06.0338469+00:00 guard 服务启动，每 60s 调 tick
