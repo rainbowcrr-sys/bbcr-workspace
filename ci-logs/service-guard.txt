@@ -10892,3 +10892,6 @@
 2026-12-17T01:19:03.7824927+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-17T01:20:04.7019254+00:00   虚拟声卡未就绪 -> 后台重试 INF 安装
 2026-12-17T01:20:04.8653772+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-17T01:20:07.9384163+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Stopped bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-17T01:21:03.5391903+00:00   脚本已更新 34b28299ab546abcce10550ecf958db83a52fed734b28299ab546abcce10550ecf958db83a52fed7 -> 34b28299ab546abcce10550ecf958db83a52fed7，重启快照服务加载新逻辑
+2026-12-17T01:21:04.9716107+00:00   bbcr-snapshot 状态 Stopped -> 启动
