@@ -1777,3 +1777,6 @@
 2026-12-18T01:01:03.2050673+00:00 dir dfab5aac localChunks=55 manifest=False
 2026-12-18T01:01:03.2147320+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
 2026-12-18T01:01:03.3232330+00:00 !! local zip not found, exit
+2026-12-18T01:07:03.9244212+00:00 dir dfab5aac localChunks=55 manifest=False
+2026-12-18T01:07:03.9335364+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
+2026-12-18T01:07:04.0002598+00:00 !! local zip not found, exit
