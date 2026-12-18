@@ -322,3 +322,21 @@
 2026-12-18T07:34:42.5110729+00:00   默认 html 关联: MSEdgeHTM
 2026-12-18T07:34:42.5128888+00:00   Edge 存在: True
 2026-12-18T07:34:42.5137394+00:00 ===== 完成 =====
+2026-12-18T11:21:57.3323957+00:00 ===== IDM / Edge 插件 / 桌面快捷方式 =====
+2026-12-18T11:21:57.3435376+00:00   choco 安装 internet-download-manager ...
+2026-12-18T11:22:09.8579926+00:00   choco: Installing internet-download-manager...
+2026-12-18T11:22:09.8593321+00:00   choco: internet-download-manager has been installed.
+2026-12-18T11:22:09.8600132+00:00   choco:   internet-download-manager may be able to be automatically uninstalled.
+2026-12-18T11:22:09.8606879+00:00   choco:  The install of internet-download-manager was successful.
+2026-12-18T11:22:09.8612047+00:00   choco:   Software installed as 'exe', install location is likely default.
+2026-12-18T11:22:09.8618010+00:00   choco: 
+2026-12-18T11:22:09.8624092+00:00   choco: Chocolatey installed 2/2 packages. 
+2026-12-18T11:22:09.8629070+00:00   choco:  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-18T11:22:09.8816417+00:00   IDM 装好: C:\Program Files (x86)\Internet Download Manager\IDMan.exe
+2026-12-18T11:22:09.8970873+00:00   Edge 策略已写：强制安装 IDM Integration Module (ngpampappnmepgilojfohaspphelhikceh)
+2026-12-18T11:22:09.9015661+00:00   IDM 自带扩展文件: C:\Program Files (x86)\Internet Download Manager\IDMEdgeExt.crx
+2026-12-18T11:22:09.9147416+00:00   桌面快捷方式: C:\Users\runneradmin\Desktop\上传到仓库.url -> https://windows-actions.rainbowcrrsys.de5.net/upload/
+2026-12-18T11:22:09.9166556+00:00   桌面快捷方式: C:\Users\Public\Desktop\上传到仓库.url -> https://windows-actions.rainbowcrrsys.de5.net/upload/
+2026-12-18T11:22:09.9204722+00:00   默认 html 关联: MSEdgeHTM
+2026-12-18T11:22:09.9217984+00:00   Edge 存在: True
+2026-12-18T11:22:09.9223755+00:00 ===== 完成 =====
