@@ -1,5 +1,0 @@
-WebSocket server settings:
-  - Listen on :6080
-  - Web server. Web root: C:\novnc
-  - No SSL/TLS support (no cert file)
-  - proxying from :6080 to 172.23.240.1:5900
