@@ -2437,3 +2437,6 @@
 2026-12-19T09:08:09.0178909+00:00 dir dfab5aac localChunks=55 manifest=False
 2026-12-19T09:08:12.4279559+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
 2026-12-19T09:08:18.9931013+00:00 source C:\Users\runneradmin\Downloads\Compressed\Am-I-Nima-AnkerGames.zip 3131059377 bytes -> 374 chunks
+2026-12-19T09:22:03.1865200+00:00 dir dfab5aac localChunks=55 manifest=False
+2026-12-19T09:22:03.1919478+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
+2026-12-19T09:22:04.0795637+00:00 !! local zip not found, exit
