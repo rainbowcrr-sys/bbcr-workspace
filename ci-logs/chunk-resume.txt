@@ -2365,3 +2365,8 @@
 2026-12-19T07:07:00.6561761+00:00 dir dfab5aac localChunks=55 manifest=False
 2026-12-19T07:07:01.2377800+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
 2026-12-19T07:07:02.4180839+00:00 source C:\Users\runneradmin\Downloads\Compressed\Am-I-Nima-AnkerGames.zip 3131059377 bytes -> 374 chunks
+2026-12-19T07:12:23.9195288+00:00 exception: Cannot convert argument "val2", with value: "2669685937", for "Min" to type "System.Int32": "Cannot convert value "2669685937" to type "System.Int32". Error: "Value was either too large or too small for an Int32.""
+2026-12-19T07:13:11.0262869+00:00 dir dfab5aac localChunks=55 manifest=False
+2026-12-19T07:13:11.0879691+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
+2026-12-19T07:13:11.1967952+00:00 source C:\Users\runneradmin\Downloads\Compressed\Am-I-Nima-AnkerGames.zip 3131059377 bytes -> 374 chunks
+2026-12-19T07:13:29.7291646+00:00 exception: Cannot convert argument "val2", with value: "2669685937", for "Min" to type "System.Int32": "Cannot convert value "2669685937" to type "System.Int32". Error: "Value was either too large or too small for an Int32.""
