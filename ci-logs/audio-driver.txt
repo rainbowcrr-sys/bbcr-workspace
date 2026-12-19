@@ -8698,3 +8698,9 @@
 2026-12-19T04:11:33.2011798+00:00   pnputil: 已添加驱动程序包数:  0
 2026-12-19T04:11:37.3131999+00:00   !! 无虚拟声卡，系统声音无法转发（画面/操作不受影响）
 2026-12-19T04:11:37.3402350+00:00 ===== 驱动完成 =====
+2026-12-19T04:20:11.3898250+00:00   pnputil: Failed to add driver package: A required certificate is not within its validity period when verifying against the current system clock or the timestamp in the signed file.
+2026-12-19T04:20:11.4024237+00:00   pnputil: 
+2026-12-19T04:20:11.4036585+00:00   pnputil: Total driver packages:  1
+2026-12-19T04:20:11.4051771+00:00   pnputil: Added driver packages:  0
+2026-12-19T04:20:15.5624807+00:00   !! 无虚拟声卡，系统声音无法转发（画面/操作不受影响）
+2026-12-19T04:20:15.7826278+00:00 ===== 驱动完成 =====
