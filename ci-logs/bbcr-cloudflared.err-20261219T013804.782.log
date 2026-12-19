@@ -1,0 +1,46 @@
+2026-12-18T11:32:53Z INF Starting tunnel tunnelID=4dc8908c-dab8-413b-9fa4-203f33a725d3
+2026-12-18T11:32:53Z INF Version 2026.12.2 (Checksum 6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264)
+2026-12-18T11:32:53Z INF GOOS: windows, GOVersion: go1.27.5, GoArch: amd64
+2026-12-18T11:32:53Z INF Settings: map[token:*****]
+2026-12-18T11:32:53Z INF Environmental variables map[TUNNEL_MODE:main]
+2026-12-18T11:32:53Z INF cloudflared will not automatically update on Windows systems.
+2026-12-18T11:32:53Z INF Generated Connector ID: 1fe1bdd7-d7b0-4f94-902c-874fd77b4a94
+2026-12-18T11:32:54Z INF Initial protocol quic
+2026-12-18T11:32:54Z INF ICMP proxy will use 10.1.0.100 as source for IPv4
+2026-12-18T11:32:54Z INF ICMP proxy will use fe80::9611:434d:4c0:f477 in zone Ethernet 3 as source for IPv6
+2026-12-18T11:32:54Z INF ICMP proxy will use 10.1.0.100 as source for IPv4
+2026-12-18T11:32:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-18T11:32:54Z INF ICMP proxy will use fe80::9611:434d:4c0:f477 in zone Ethernet 3 as source for IPv6
+2026-12-18T11:32:54Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-12-18T11:32:54Z INF +-------------------------------------------------------------------------------------+
+2026-12-18T11:32:54Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-18T11:32:54Z INF +-------------------------------------------------------------------------------------+
+2026-12-18T11:32:54Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-18T11:32:54Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-18T11:32:54Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-18T11:32:54Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-18T11:32:54Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-18T11:32:54Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-18T11:32:54Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-18T11:32:54Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-18T11:32:54Z INF |                                                                                     |
+2026-12-18T11:32:54Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-18T11:32:54Z INF +-------------------------------------------------------------------------------------+
+2026-12-18T11:32:54Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 status=pass target=region1.v2.argotunnel.com
+2026-12-18T11:32:54Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 status=pass target=region2.v2.argotunnel.com
+2026-12-18T11:32:54Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 status=pass target=region1.v2.argotunnel.com
+2026-12-18T11:32:54Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 status=pass target=region2.v2.argotunnel.com
+2026-12-18T11:32:54Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 status=pass target=region1.v2.argotunnel.com
+2026-12-18T11:32:54Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 status=pass target=region2.v2.argotunnel.com
+2026-12-18T11:32:54Z INF precheck component="Cloudflare API" details="API is reachable" run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 status=pass target=api.cloudflare.com:443
+2026-12-18T11:32:54Z INF precheck complete hard_fail=false run_id=3cf4712f-f6b9-43b5-af38-e13a524f7f71 suggested_protocol=quic
+2026-12-18T11:32:54Z INF Registered tunnel connection connIndex=0 connection=bcdb723c-4a58-4483-be00-01bc82a73334 event=0 ip=198.41.192.67 key_exchange=X25519MLKEM768 location=sea11 protocol=quic signature_algorithm=ECDSA
+2026-12-18T11:32:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=1 event=0 ip=198.41.200.13
+2026-12-18T11:32:54Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-12-18T11:32:54Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-12-18T11:32:54Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"windows-actions.rainbowcrrsys.de5.net\", \"path\":\"^/audio/?$\", \"service\":\"http://127.0.0.1:6081\"}, {\"hostname\":\"windows-actions.rainbowcrrsys.de5.net\", \"service\":\"http://127.0.0.1:6080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=4
+2026-12-18T11:32:54Z INF Registered tunnel connection connIndex=1 connection=b9220a39-c802-4927-83ab-cd972c63a3f6 event=0 ip=198.41.200.13 key_exchange=X25519MLKEM768 location=sea08 protocol=quic signature_algorithm=ECDSA
+2026-12-18T11:32:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=2 event=0 ip=198.41.200.73
+2026-12-18T11:32:55Z INF Registered tunnel connection connIndex=2 connection=263b225d-a93b-4c28-8bfc-52e69ede5f18 event=0 ip=198.41.200.73 key_exchange=X25519MLKEM768 location=sea09 protocol=quic signature_algorithm=ECDSA
+2026-12-18T11:32:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.192.47
+2026-12-18T11:32:56Z INF Registered tunnel connection connIndex=3 connection=dd158d00-8f24-45e4-815e-d5439a8ce2cd event=0 ip=198.41.192.47 key_exchange=X25519MLKEM768 location=sea10 protocol=quic signature_algorithm=ECDSA

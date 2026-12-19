@@ -15975,3 +15975,14 @@
 2026-12-18T15:18:10.5168536+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-18T15:19:03.2951904+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
 2026-12-18T15:19:11.1894220+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=Running bbcr-cloudflared=Running bbcr-guard=Running bbcr-handoff=Running bbcr-novnc=Running bbcr-snapshot=Running
+2026-12-19T01:39:47.0098647+00:00 guard 服务启动，每 60s 调 tick
+2026-12-19T01:39:47.2099810+00:00   bbcr-novnc 状态 StartPending -> 启动
+2026-12-19T01:39:47.2190077+00:00   bbcr-cloudflared 状态 StartPending -> 启动
+2026-12-19T01:39:47.2273644+00:00   bbcr-guard 状态 StartPending -> 启动
+2026-12-19T01:39:47.2349947+00:00   bbcr-snapshot 状态 StartPending -> 启动
+2026-12-19T01:39:47.2427597+00:00   bbcr-handoff 状态 StartPending -> 启动
+2026-12-19T01:39:47.2504742+00:00   bbcr-audio 状态 StopPending -> 启动
+2026-12-19T01:39:47.4286021+00:00   锁屏策略被改动 -> 修复 (PromptOnSecureDesktop= NoLockScreen=1)
+2026-12-19T01:39:47.8167671+00:00   虚拟声卡未就绪 -> 后台重试 INF 安装
+2026-12-19T01:39:47.8660032+00:00   IDM Edge 插件本地 crx 已注册
+2026-12-19T01:39:47.9514573+00:00 tick 5900=True 6080=True 6081=True | bbcr-audio=StopPending bbcr-cloudflared=StartPending bbcr-guard=StartPending bbcr-handoff=StartPending bbcr-novnc=StartPending bbcr-snapshot=StartPending
