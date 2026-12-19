@@ -2288,3 +2288,7 @@
 2026-12-19T04:48:01.0740059+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
 2026-12-19T04:48:01.1220487+00:00 source C:\Users\runneradmin\Downloads\Compressed\Am-I-Nima-AnkerGames.zip 3131059377 bytes -> 374 chunks
 2026-12-19T04:48:03.4824434+00:00 exception: 无法将参数“val2”转换为类型“2669685937”，其值为“Min”，用于“System.Int32”：“无法将值 "2669685937" 转换为类型 "System.Int32"。错误:“Value was either too large or too small for an Int32.””
+2026-12-19T04:54:03.2336968+00:00 dir dfab5aac localChunks=55 manifest=False
+2026-12-19T04:54:03.2402712+00:00 resume key=dfab5aac dir=D:\a\bbcr-workspace\bbcr-workspace\inbox\.chunks\dfab5aac localChunks=55
+2026-12-19T04:54:03.2528622+00:00 source C:\Users\runneradmin\Downloads\Compressed\Am-I-Nima-AnkerGames.zip 3131059377 bytes -> 374 chunks
+2026-12-19T04:54:05.4424366+00:00 exception: 无法将参数“val2”转换为类型“2669685937”，其值为“Min”，用于“System.Int32”：“无法将值 "2669685937" 转换为类型 "System.Int32"。错误:“Value was either too large or too small for an Int32.””
